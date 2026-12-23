@@ -1,0 +1,403 @@
+{
+ "contact": {
+  "whatsapp": "96170578475",
+  "instagram": "",
+  "facebook": ""
+ },
+ "images": {
+  "p-berry": "img/p-berry.jpg",
+  "p-bows": "img/p-bows.jpg",
+  "p-heart": "img/p-heart.jpg",
+  "p-cup": "img/p-cup.jpg",
+  "p-tray": "img/p-tray.jpg",
+  "p-drip": "img/p-drip.jpg",
+  "p-box": "img/p-box.jpg",
+  "p-stack": "img/p-stack.jpg"
+ },
+ "texts": {
+  "t001": {
+   "ar": "الرئيسية",
+   "en": "Home"
+  },
+  "t002": {
+   "ar": "التشكيلة",
+   "en": "Collection"
+  },
+  "t003": {
+   "ar": "شغلنا",
+   "en": "Our work"
+  },
+  "t004": {
+   "ar": "النظافة والجودة",
+   "en": "Hygiene and quality"
+  },
+  "t005": {
+   "ar": "مين نحنا",
+   "en": "About"
+  },
+  "t006": {
+   "ar": "احجز",
+   "en": "Order"
+  },
+  "t007": {
+   "ar": "أسئلة وأجوبة",
+   "en": "FAQ"
+  },
+  "t008": {
+   "ar": "تواصل معنا",
+   "en": "Contact"
+  },
+  "t009": {
+   "ar": "منعمل العيد،",
+   "en": "We make a birthday."
+  },
+  "t010": {
+   "ar": "إنت بس تمنّى",
+   "en": "Just make a wish"
+  },
+  "t011": {
+   "ar": "اطلب هلق",
+   "en": "Order now"
+  },
+  "t012": {
+   "ar": "كيك",
+   "en": "Cakes"
+  },
+  "t013": {
+   "ar": "كب كيك",
+   "en": "Cupcakes"
+  },
+  "t014": {
+   "ar": "كوكيز",
+   "en": "Cookies"
+  },
+  "t015": {
+   "ar": "توصيل",
+   "en": "Delivery"
+  },
+  "t016": {
+   "ar": "استلام من المحل",
+   "en": "Pickup"
+  },
+  "t017": {
+   "ar": "التشكيلة",
+   "en": "The collection"
+  },
+  "t018": {
+   "ar": "لكل مناسبة حلوها",
+   "en": "Something sweet for every occasion"
+  },
+  "t019": {
+   "ar": "الكيك",
+   "en": "Cakes"
+  },
+  "t020": {
+   "ar": "لأعياد الميلاد وكل مناسبة",
+   "en": "For birthdays and every occasion"
+  },
+  "t021": {
+   "ar": "حبّة لكل واحد",
+   "en": "One for everyone"
+  },
+  "t022": {
+   "ar": "للضيافة أو للهدية",
+   "en": "To share or to gift"
+  },
+  "t023": {
+   "ar": "حلويات وقطع",
+   "en": "Sweets and slices"
+  },
+  "t024": {
+   "ar": "وكمان أشيا حلوة غيرها",
+   "en": "And more sweet things"
+  },
+  "t025": {
+   "ar": "مين نحنا",
+   "en": "About us"
+  },
+  "t026": {
+   "ar": "محل حلويات، كل شي فيه معمول بحب",
+   "en": "A sweet shop, made with love"
+  },
+  "t027": {
+   "ar": "منعمل كيك وكب كيك وكوكيز وحلويات تانية. خبّرنا شو بدك عالواتساب، واستلم من المحل أو منوصّلك.",
+   "en": "We make cakes, cupcakes, cookies and other sweets. Tell us what you want on WhatsApp, then pick it up or have it delivered."
+  },
+  "t028": {
+   "ar": "أفكار",
+   "en": "Inspiration"
+  },
+  "t029": {
+   "ar": "تصاميم بتلهمك",
+   "en": "Designs to inspire you"
+  },
+  "t030": {
+   "ar": "طوابق بيضا",
+   "en": "White tiers"
+  },
+  "t031": {
+   "ar": "توت وشوكولا",
+   "en": "Berries and chocolate"
+  },
+  "t032": {
+   "ar": "دريب ذهبي",
+   "en": "Gold drip"
+  },
+  "t033": {
+   "ar": "كوكيز بالمربى",
+   "en": "Jam cookies"
+  },
+  "t034": {
+   "ar": "الصور توضيحية.",
+   "en": "Photos are illustrative."
+  },
+  "t035": {
+   "ar": "قبل ما تطلب، تمنّى",
+   "en": "Before you order, make a wish"
+  },
+  "t036": {
+   "ar": "الطلب",
+   "en": "Order"
+  },
+  "t037": {
+   "ar": "اطلب اللي بدك ياه",
+   "en": "Place your order"
+  },
+  "t038": {
+   "ar": "شو بدك تطلب؟",
+   "en": "What would you like?"
+  },
+  "t039": {
+   "ar": "كيك",
+   "en": "Cake"
+  },
+  "t040": {
+   "ar": "حلويات تانية",
+   "en": "Other sweets"
+  },
+  "t041": {
+   "ar": "اسمك",
+   "en": "Your name"
+  },
+  "t042": {
+   "ar": "التصميم",
+   "en": "Design"
+  },
+  "t043": {
+   "ar": "التاريخ المطلوب *",
+   "en": "Date needed *"
+  },
+  "t044": {
+   "ar": "الكمية أو عدد الأشخاص *",
+   "en": "Quantity or number of people *"
+  },
+  "t045": {
+   "ar": "النكهة",
+   "en": "Flavor"
+  },
+  "t046": {
+   "ar": "الكتابة المطلوبة",
+   "en": "Writing or message"
+  },
+  "t047": {
+   "ar": "توصيل أو استلام",
+   "en": "Delivery or pickup"
+  },
+  "t048": {
+   "ar": "استلام من المحل",
+   "en": "Pickup from the shop"
+  },
+  "t049": {
+   "ar": "عنوان التوصيل",
+   "en": "Delivery address"
+  },
+  "t050": {
+   "ar": "عندك صورة للتصميم؟ أرفقها بالواتساب. والسعر منتفق عليه هونيك.",
+   "en": "Have a design photo? Attach it in WhatsApp. The price is agreed there too."
+  },
+  "t051": {
+   "ar": "عبّي التاريخ والكمية.",
+   "en": "Please fill in the date and quantity."
+  },
+  "t052": {
+   "ar": "ابعت عالواتساب",
+   "en": "Send on WhatsApp"
+  },
+  "t053": {
+   "ar": "أسئلة وأجوبة",
+   "en": "Questions"
+  },
+  "t054": {
+   "ar": "كيف بحجز؟",
+   "en": "How do I book?"
+  },
+  "t055": {
+   "ar": "عبّي النموذج واكبس «ابعت عالواتساب»، وبعدين ابعت الرسالة.",
+   "en": "Fill in the form, tap Send on WhatsApp, then send the message."
+  },
+  "t056": {
+   "ar": "قديش السعر؟",
+   "en": "How much does it cost?"
+  },
+  "t057": {
+   "ar": "السعر منتفق عليه عالواتساب.",
+   "en": "We agree on the price on WhatsApp."
+  },
+  "t058": {
+   "ar": "فيني ابعت صورة لتصميم؟",
+   "en": "Can I send a design photo?"
+  },
+  "t059": {
+   "ar": "إيه، أرفقها بمحادثة الواتساب.",
+   "en": "Yes, attach it in the WhatsApp chat."
+  },
+  "t060": {
+   "ar": "في توصيل؟",
+   "en": "Do you deliver?"
+  },
+  "t061": {
+   "ar": "في توصيل وفي استلام من المحل.",
+   "en": "We offer delivery and shop pickup."
+  },
+  "t062": {
+   "ar": "وين المحل؟",
+   "en": "Where is the shop?"
+  },
+  "t063": {
+   "ar": "بددي، الكورة، لبنان. رابط الخريطة بآخر الصفحة.",
+   "en": "In Dedde, Koura, Lebanon. The map link is at the bottom of the page."
+  },
+  "t064": {
+   "ar": "من الفكرة للعلبة",
+   "en": "From idea to box"
+  },
+  "t065": {
+   "ar": "كل طلب إله تفاصيله، وهيك منشتغل عليه.",
+   "en": "Every order has its own details. This is how we work on it."
+  },
+  "t066": {
+   "ar": "منسمع فكرتك",
+   "en": "We hear your idea"
+  },
+  "t067": {
+   "ar": "بتبعتلنا المناسبة والتاريخ وأي صورة بتحبها.",
+   "en": "You send the occasion, the date and any photo you like."
+  },
+  "t068": {
+   "ar": "منتفق عالتفاصيل",
+   "en": "We agree on the details"
+  },
+  "t069": {
+   "ar": "النكهة والتصميم والكتابة والسعر، كله عالواتساب.",
+   "en": "Flavor, design, writing and price, all on WhatsApp."
+  },
+  "t070": {
+   "ar": "منحضّر طلبك",
+   "en": "We make your order"
+  },
+  "t071": {
+   "ar": "منخبزه ومنزيّنه على ذوقك.",
+   "en": "We bake and decorate it the way you asked."
+  },
+  "t072": {
+   "ar": "بتستلم أو منوصّل",
+   "en": "Pickup or delivery"
+  },
+  "t073": {
+   "ar": "من المحل بددي، أو لعندك.",
+   "en": "From our shop in Dedde, or to your door."
+  },
+  "t074": {
+   "ar": "نظافة منهتم فيها متل الطعمة",
+   "en": "Clean work matters as much as taste"
+  },
+  "t075": {
+   "ar": "اللي منقدّمه إلك منحضّره متل ما منحضّره لأهل بيتنا.",
+   "en": "We prepare your order as we would for our own family."
+  },
+  "t076": {
+   "ar": "إيدين نظيفة",
+   "en": "Clean hands"
+  },
+  "t077": {
+   "ar": "منغسل الإيدين ومنستعمل الكفوف وقت التحضير.",
+   "en": "We wash our hands and use gloves while preparing."
+  },
+  "t078": {
+   "ar": "مكان مرتّب",
+   "en": "A tidy kitchen"
+  },
+  "t079": {
+   "ar": "منعقّم سطوح الشغل والأدوات.",
+   "en": "We sanitize work surfaces and tools."
+  },
+  "t080": {
+   "ar": "مكوّنات طازة",
+   "en": "Fresh ingredients"
+  },
+  "t081": {
+   "ar": "منتأكد من المكوّنات وتواريخها قبل الاستعمال.",
+   "en": "We check ingredients and their dates before use."
+  },
+  "t082": {
+   "ar": "تغليف محكم",
+   "en": "Sealed packaging"
+  },
+  "t083": {
+   "ar": "منحط الطلب بعلبة بتحميه بالطريق.",
+   "en": "Your order is boxed to protect it on the way."
+  },
+  "t084": {
+   "ar": "عندك حساسية من شي؟ خبّرنا قبل الطلب.",
+   "en": "Have an allergy? Tell us before ordering."
+  },
+  "t085": {
+   "ar": "منحب نسمع منك",
+   "en": "We would love to hear from you"
+  },
+  "t086": {
+   "ar": "واتساب",
+   "en": "WhatsApp"
+  },
+  "t087": {
+   "ar": "اتصال",
+   "en": "Call us"
+  },
+  "t088": {
+   "ar": "إنستغرام",
+   "en": "Instagram"
+  },
+  "t089": {
+   "ar": "قريباً",
+   "en": "Coming soon"
+  },
+  "t090": {
+   "ar": "فيسبوك",
+   "en": "Facebook"
+  },
+  "t091": {
+   "ar": "العنوان",
+   "en": "Find us"
+  },
+  "t092": {
+   "ar": "ددي، الكورة، لبنان",
+   "en": "Dedde, Koura, Lebanon"
+  },
+  "t093": {
+   "ar": "ددي، الكورة، لبنان. في توصيل وفي استلام من المحل.",
+   "en": "Dedde, Koura, Lebanon. Delivery and shop pickup."
+  },
+  "t094": {
+   "ar": "افتح عالخريطة",
+   "en": "Open in Maps"
+  },
+  "t095": {
+   "ar": "بدي متل هيدا",
+   "en": "I want one like this"
+  },
+  "t096": {
+   "ar": "سكّر",
+   "en": "Close"
+  }
+ }
+}

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wish in Layers</title>
+<meta name="claude:search" content="A sweet shop website (cakes, cupcakes, cookies) in olive and cream with a full-width photo banner, a collection, pages on how orders are made, hygiene and contact, and WhatsApp ordering. English and Arabic.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{--o:#6B8035;--f:#2c3618;--c:#FAF4E4;--p:#f6efdd;--l:#2c361826;--head:'Cormorant Garamond','Amiri',serif;--body:'Jost','IBM Plex Sans Arabic',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+body{background:var(--c);color:var(--f);font:300 16px/1.85 var(--body)}
+img{display:block;max-width:100%}[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:300;line-height:1.2}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-weight:400;line-height:1.5}
+h2{font-size:42px}
+section{padding:84px 24px}
+.in{max-width:640px;margin:auto}
+.kick{display:block;font-size:12px;color:var(--o);margin-bottom:10px}
+html[dir=ltr] .kick,html[dir=ltr] .btn,html[dir=ltr] .menu a,html[dir=ltr] label{letter-spacing:.18em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--f);color:var(--c);border:1px solid var(--f);border-radius:0;padding:14px 30px;font:400 12px var(--body);text-decoration:none;cursor:pointer;text-align:center}
+.btn.line{background:none;color:inherit;border-color:currentColor}
+.top{position:sticky;top:0;z-index:12;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 20px;background:var(--c);border-bottom:1px solid var(--l)}
+.top .brand{font:30px/1 Sacramento,cursive;color:var(--f);text-decoration:none;white-space:nowrap;direction:ltr}
+#menu summary{list-style:none;cursor:pointer;width:26px}
+#menu summary i{display:block;height:1px;background:var(--f);margin:7px 0}
+.menu{position:fixed;left:0;right:0;top:61px;height:calc(100dvh - 61px);background:var(--f);color:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.menu a{text-decoration:none;font-size:13px}
+#lang{justify-self:end;background:none;border:0;font:400 13px var(--body);color:var(--f);cursor:pointer}
+.hero{text-align:center;padding:34px 24px 80px}
+.arch{max-width:420px;margin:0 auto 34px;border:1px solid var(--o);border-radius:999px 999px 0 0;padding:10px}
+.arch img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:55% 50%;border-radius:999px 999px 0 0}
+.hero h1{font-size:clamp(44px,12vw,76px);line-height:1.08}
+.hero h1 em{display:block;font:400 1.15em/1 Sacramento,cursive;color:var(--o)}
+html[dir=rtl] .hero h1{font-size:clamp(36px,10vw,60px)}
+html[dir=rtl] .hero h1 em{font-family:Amiri,serif;font-style:normal;line-height:1.5}
+.hero p{margin:18px auto 28px;max-width:300px}
+.col{display:grid;gap:56px;max-width:640px;margin:44px auto 0}
+.col a{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:end;text-decoration:none}
+.col a:nth-child(even) img{order:2}
+.col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}
+.col div{border-bottom:1px solid var(--l);padding-bottom:12px}
+.col h3{font-size:28px}.col p{font-size:13px}
+.story{background:var(--f);color:var(--c);text-align:center}
+.story h2{max-width:420px;margin:0 auto 22px;font-size:34px}
+.story .kick{color:#c7d498}
+.story img{width:100%;max-width:520px;margin:44px auto 0;aspect-ratio:4/3;object-fit:cover}
+.look{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:36px auto 0}
+.look button{border:0;background:none;padding:0;cursor:pointer;font:400 20px var(--head);color:var(--f);text-align:start}
+.look button:nth-child(even){margin-top:46px}
+.look img{width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:8px}
+.fine{font-size:12px;opacity:.7;text-align:center;margin-top:34px}
+.wishbox{background:var(--o);color:var(--c);text-align:center}
+#candle{background:none;border:0;cursor:pointer;color:var(--c);display:block;margin:20px auto 6px}
+.flame{transform-origin:40px 46px;animation:fl .6s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.9,1.1) rotate(4deg)}}
+.smoke{opacity:0}.out .flame{display:none}
+.out .smoke{animation:sm 2.4s ease-out forwards}
+@keyframes sm{15%{opacity:.8}to{opacity:0;transform:translateY(-24px)}}
+.bit{display:none}
+#wish{min-height:3.7em}
+.make{text-align:center;border-bottom:1px solid var(--l)}
+form{display:grid;gap:26px;max-width:460px;margin:40px auto 0}
+label{display:grid;font-size:11px;color:var(--o)}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--l);border-radius:0;padding:8px 0;font:300 17px var(--body);color:var(--f)}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--o)}
+.note,#err{font-size:13px;text-align:center}#err{color:#a0291c}
+.faq{background:var(--p)}
+.faq details{border-bottom:1px solid var(--l);padding:18px 0}
+.faq summary{list-style:none;cursor:pointer;font:500 21px var(--head);display:flex;justify-content:space-between}
+.faq summary::after{content:"+"}.faq details[open] summary::after{content:"−"}
+footer{background:var(--f);color:var(--c);text-align:center;padding:72px 24px 40px}
+footer img{width:150px;margin:0 auto 26px}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:34px 0;font-size:13px}
+.foot a{text-decoration:none}
+#view{position:fixed;inset:0;z-index:30;background:#1c2310f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;color:var(--c)}
+#view img{max-height:60vh;width:min(420px,100%);object-fit:contain}
+#view .btn{background:var(--c);color:var(--f);border-color:var(--c)}
+#view .btn.line{background:none;color:var(--c)}
+#builder{display:none;max-width:480px;margin:auto;padding:20px;text-align:center}
+#builder h2{margin:18px 0 6px}
+body.build>*{display:none!important}
+body.build>#builder,body.build>#defs{display:block!important}
+body.build>.fly{display:block!important}
+#stage{width:100%;margin-top:16px;border:1px solid var(--o);border-radius:999px 999px 0 0;background:var(--p);touch-action:manipulation}
+.tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 22px}
+.tray button{border:0;background:none;min-width:62px;padding:4px;font:300 12px var(--body);color:var(--f);cursor:grab;touch-action:none;user-select:none}
+.tray svg{display:block;margin:auto}
+.sw{display:block;width:34px;height:34px;margin:4px auto;border-radius:50%}
+.fly{position:fixed;pointer-events:none;z-index:20;transform:translate(-50%,-50%)}
+.drop{animation:dr .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes dr{from{transform:translateY(-50px);opacity:0}}
+.row{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+#builder label{text-align:start;margin-bottom:22px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gred" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff6a5c"/><stop offset="1" stop-color="#a5121f"/></radialGradient><radialGradient id="gcho" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8d5a3b"/><stop offset="1" stop-color="#3b1f12"/></radialGradient><radialGradient id="gpink" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe1e6"/><stop offset="1" stop-color="#d9707a"/></radialGradient><radialGradient id="ggold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#c9962b"/></radialGradient>
+<linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".25" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient><symbol id="d-straw" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 36C11 30 6 22 7 16c1-5 8-6 13-3 5-3 12-2 13 3 1 6-4 14-13 20Z" fill="#e9a3a0"/><path d="M20 13l-7-4 5 0 2-5 2 5 5 0Z" fill="#b9ca8c"/><path d="M14 20v1M20 23v1M26 20v1M17 28v1M23 28v1"/></symbol><symbol id="d-cherry" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24Q18 10 30 5M27 25Q25 14 30 5"/><circle cx="13" cy="29" r="7" fill="#e9a3a0"/><circle cx="28" cy="30" r="7" fill="#e9a3a0"/><path d="M10 27q1-2 3-2"/></symbol><symbol id="d-choc" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="7" width="20" height="27" rx="3" fill="#c89a76"/><path d="M20 7v27M10 16h20M10 25h20"/></symbol><symbol id="d-candle" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="15" width="6" height="22" rx="2" fill="#faf4e4"/><path d="M17 22l6-4M17 29l6-4"/><path d="M20 3c4 5 4 9 0 9s-4-4 0-9Z" fill="#f2d27c"/></symbol><symbol id="d-flower" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="11" rx="5.5" ry="8" fill="#f6d9d6" transform="rotate(0 20 20)"/><ellipse cx="20" cy="11" rx="5.5" ry="8" fill="#f6d9d6" transform="rotate(72 20 20)"/><ellipse cx="20" cy="11" rx="5.5" ry="8" fill="#f6d9d6" transform="rotate(144 20 20)"/><ellipse cx="20" cy="11" rx="5.5" ry="8" fill="#f6d9d6" transform="rotate(216 20 20)"/><ellipse cx="20" cy="11" rx="5.5" ry="8" fill="#f6d9d6" transform="rotate(288 20 20)"/><circle cx="20" cy="20" r="4" fill="#f2d27c"/></symbol><symbol id="d-heart" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34C9 26 5 19 7 13s10-7 13 0c3-7 11-6 13 0s-2 13-13 21Z" fill="#e9a3a0"/></symbol><symbol id="d-star" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4q3 13 16 16-13 3-16 16-3-13-16-16 13-3 16-16Z" fill="#f2d27c"/></symbol><symbol id="d-crown" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 30L5 13l9 7 6-12 6 12 9-7-2 17Z" fill="#f2d27c"/><path d="M7 34h26"/></symbol><symbol id="d-bow" viewBox="0 0 40 40" fill="none" stroke="#3d4b1c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20C12 9 4 11 5 19s9 10 15 1c6 9 14 7 15-1S28 9 20 20Z" fill="#f6d9d6"/><path d="M18 22l-6 13M22 22l6 13"/><circle cx="20" cy="20" r="3" fill="#faf4e4"/></symbol><symbol id="ic-cup" viewBox="0 0 64 64" fill="none" stroke="#3d4b1c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 38h30l-4 18H21Z" fill="#e6cfa4"/><path d="M24 42l2 11M32 42v11M40 42l-2 11"/><path d="M16 38c-4-6 2-11 7-10-2-6 4-10 9-8 1-6 11-4 9 3 6-1 9 5 6 8 4 2 3 6-1 7Z" fill="#f6d9d6"/><circle cx="34" cy="13" r="3.5" fill="#e9a3a0"/><path d="M34 9q1-4 5-5"/></symbol><symbol id="ic-cookie" viewBox="0 0 64 64" fill="none" stroke="#3d4b1c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="28" r="17" fill="#ecd3a6"/><circle cx="40" cy="39" r="15" fill="#e6c28a"/><ellipse cx="20" cy="22" rx="2.4" ry="1.9" fill="#8a5a3b"/><ellipse cx="31" cy="19" rx="2.4" ry="1.9" fill="#8a5a3b"/><ellipse cx="19" cy="34" rx="2.4" ry="1.9" fill="#8a5a3b"/><ellipse cx="36" cy="34" rx="2.4" ry="1.9" fill="#8a5a3b"/><ellipse cx="45" cy="42" rx="2.4" ry="1.9" fill="#8a5a3b"/><ellipse cx="36" cy="47" rx="2.4" ry="1.9" fill="#8a5a3b"/></symbol></defs></svg>
+<div class="prog"></div>
+<div class="top">
+  <details id="menu"><summary aria-label="menu"><i></i><i></i></summary><div class="menu"><a href="#home" data-en="Home" data-k="t001">الرئيسية</a><a href="#collection" data-en="Collection" data-k="t002">التشكيلة</a><a href="#work" data-en="Our work" data-k="t003">شغلنا</a><a href="#clean" data-en="Hygiene and quality" data-k="t004">النظافة والجودة</a><a href="#story" data-en="About" data-k="t005">مين نحنا</a><a href="#book" data-en="Order" data-k="t006">احجز</a><a href="#faq" data-en="FAQ" data-k="t007">أسئلة وأجوبة</a><a href="#contact" data-en="Contact" data-k="t008">تواصل معنا</a></div></details>
+  <a class="brand" href="#home">Wish in Layers</a>
+  <button id="lang" type="button">English</button>
+</div>
+<header class="hero" id="home">
+  <div class="bg" aria-hidden="true"><div class="slides"><img class="p-berry" src="img/p-berry.jpg" alt=""><img class="p-bows" src="img/p-bows.jpg" alt=""><img class="p-stack" src="img/p-stack.jpg" alt=""><img class="p-drip" src="img/p-drip.jpg" alt=""></div><div class="slides"><img class="p-bows" src="img/p-bows.jpg" alt=""><img class="p-stack" src="img/p-stack.jpg" alt=""><img class="p-drip" src="img/p-drip.jpg" alt=""><img class="p-berry" src="img/p-berry.jpg" alt=""></div><div class="slides"><img class="p-stack" src="img/p-stack.jpg" alt=""><img class="p-drip" src="img/p-drip.jpg" alt=""><img class="p-berry" src="img/p-berry.jpg" alt=""><img class="p-bows" src="img/p-bows.jpg" alt=""></div></div>
+  <div class="txt">
+  <h1><span data-en="We make a birthday." data-k="t009">منعمل العيد،</span><em data-en="Just make a wish" data-k="t010">إنت بس تمنّى</em></h1>
+  <a class="btn" href="#book" data-en="Order now" data-k="t011">اطلب هلق</a>
+  </div>
+</header>
+<div class="mq" aria-hidden="true"><div><span data-en="Cakes" data-k="t012">كيك</span><i></i><span data-en="Cupcakes" data-k="t013">كب كيك</span><i></i><span data-en="Cookies" data-k="t014">كوكيز</span><i></i><span data-en="Delivery" data-k="t015">توصيل</span><i></i><span data-en="Pickup" data-k="t016">استلام من المحل</span><i></i><span data-en="Cakes" data-k="t012">كيك</span><i></i><span data-en="Cupcakes" data-k="t013">كب كيك</span><i></i><span data-en="Cookies" data-k="t014">كوكيز</span><i></i><span data-en="Delivery" data-k="t015">توصيل</span><i></i><span data-en="Pickup" data-k="t016">استلام من المحل</span><i></i><span data-en="Cakes" data-k="t012">كيك</span><i></i><span data-en="Cupcakes" data-k="t013">كب كيك</span><i></i><span data-en="Cookies" data-k="t014">كوكيز</span><i></i><span data-en="Delivery" data-k="t015">توصيل</span><i></i><span data-en="Pickup" data-k="t016">استلام من المحل</span><i></i></div></div>
+<section id="collection" style="border-top:1px solid var(--l)"><div class="in"><span class="kick" data-en="The collection" data-k="t017">التشكيلة</span><h2 data-en="Something sweet for every occasion" data-k="t018">لكل مناسبة حلوها</h2></div>
+  <div class="col"><a href="#book" data-v="0"><img src="img/p-bows.jpg" alt=""><div><h3 data-en="Cakes" data-k="t019">الكيك</h3><p data-en="For birthdays and every occasion" data-k="t020">لأعياد الميلاد وكل مناسبة</p></div></a><a href="#book" data-v="1"><img src="img/p-cup.jpg" alt=""><div><h3 data-en="Cupcakes" data-k="t013">كب كيك</h3><p data-en="One for everyone" data-k="t021">حبّة لكل واحد</p></div></a><a href="#book" data-v="2"><img src="img/p-box.jpg" alt=""><div><h3 data-en="Cookies" data-k="t014">كوكيز</h3><p data-en="To share or to gift" data-k="t022">للضيافة أو للهدية</p></div></a><a href="#book" data-v="3"><img src="img/p-stack.jpg" alt=""><div><h3 data-en="Sweets and slices" data-k="t023">حلويات وقطع</h3><p data-en="And more sweet things" data-k="t024">وكمان أشيا حلوة غيرها</p></div></a></div>
+</section>
+<section class="story" id="story"><span class="kick" data-en="About us" data-k="t025">مين نحنا</span><h2 data-en="A sweet shop, made with love" data-k="t026">محل حلويات، كل شي فيه معمول بحب</h2>
+  <p class="in" data-en="We make cakes, cupcakes, cookies and other sweets. Tell us what you want on WhatsApp, then pick it up or have it delivered." data-k="t027">منعمل كيك وكب كيك وكوكيز وحلويات تانية. خبّرنا شو بدك عالواتساب، واستلم من المحل أو منوصّلك.</p>
+  <img src="img/p-tray.jpg" alt="">
+</section>
+<section id="moments"><div class="in"><span class="kick" data-en="Inspiration" data-k="t028">أفكار</span><h2 data-en="Designs to inspire you" data-k="t029">تصاميم بتلهمك</h2></div>
+  <div class="look"><button type="button" data-ar="طوابق بيضا" data-d="White tiers"><img src="img/p-bows.jpg" alt="White tiers"><span data-en="White tiers" data-k="t030">طوابق بيضا</span></button><button type="button" data-ar="توت وشوكولا" data-d="Berries and chocolate"><img src="img/p-berry.jpg" alt="Berries and chocolate"><span data-en="Berries and chocolate" data-k="t031">توت وشوكولا</span></button><button type="button" data-ar="دريب ذهبي" data-d="Gold drip"><img src="img/p-drip.jpg" alt="Gold drip"><span data-en="Gold drip" data-k="t032">دريب ذهبي</span></button><button type="button" data-ar="كوكيز بالمربى" data-d="Jam cookies"><img src="img/p-box.jpg" alt="Jam cookies"><span data-en="Jam cookies" data-k="t033">كوكيز بالمربى</span></button></div>
+  <p class="fine" data-en="Photos are illustrative." data-k="t034">الصور توضيحية.</p>
+</section>
+<section class="wishbox"><h2 data-en="Before you order, make a wish" data-k="t035">قبل ما تطلب، تمنّى</h2>
+  <button id="candle" type="button" aria-label="candle">
+    <svg class="wax" viewBox="0 0 200 340" aria-hidden="true">
+      <defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="86" x2="116" y1="0" y2="0"><stop offset="0" stop-color="#b0832a"/><stop offset=".45" stop-color="#ffeeb0"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
+      
+      <path d="M100 100C84 124 118 146 100 172S84 220 100 244S112 272 100 289" fill="none" stroke="url(#au)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M100 100C84 124 118 146 100 172S84 220 100 244S112 272 100 289" fill="none" stroke="#fff8d6" stroke-width="2" stroke-linecap="round" opacity=".8" transform="translate(-2 0)"/>
+      <path d="M100 98v-16" stroke="#6b4a1c" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#f4c6c8" stroke="#d99398" stroke-width="1.2" stroke-linejoin="round"><path d="M101 244c-14-18-36-16-34-2s22 12 34 2ZM101 244c14-18 36-16 34-2s-22 12-34 2Z"/><path d="M99 247c-4 14-12 24-22 30l11 1 2 9c8-12 12-24 12-38ZM104 247c4 14 12 24 22 30l-11 1-2 9c-8-12-11-26-11-38Z"/><circle cx="101" cy="244" r="6"/></g>
+      <path class="sp" style="animation-delay:0s" transform="translate(42 120) scale(1)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-0.7s" transform="translate(160 160) scale(0.8)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-1.3s" transform="translate(52 218) scale(0.6)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-1.8s" transform="translate(154 82) scale(0.55)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/>
+    </svg>
+    <span class="glow2"></span><span class="fire"></span>
+    <svg class="puff" viewBox="0 0 40 100" aria-hidden="true"><path class="smoke" d="M20 98c-12-14 12-24 0-40S30 30 20 14 24 6 22 2" fill="none" stroke="#b9bda8" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </button>
+  <p id="wish" role="status"></p>
+</section>
+<section id="book"><div class="in" style="text-align:center"><span class="kick" data-en="Order" data-k="t036">الطلب</span><h2 data-en="Place your order" data-k="t037">اطلب اللي بدك ياه</h2></div>
+  <form id="f" novalidate>
+    <label><span data-en="What would you like?" data-k="t038">شو بدك تطلب؟</span><select id="kind"><option data-en="Cake" data-k="t039">كيك</option><option data-en="Cupcakes" data-k="t013">كب كيك</option><option data-en="Cookies" data-k="t014">كوكيز</option><option data-en="Other sweets" data-k="t040">حلويات تانية</option></select></label>
+    <label><span data-en="Your name" data-k="t041">اسمك</span><input id="name"></label>
+    <label><span data-en="Design" data-k="t042">التصميم</span><input id="design"></label>
+    <label><span data-en="Date needed *" data-k="t043">التاريخ المطلوب *</span><input id="date" type="date"></label>
+    <label><span data-en="Quantity or number of people *" data-k="t044">الكمية أو عدد الأشخاص *</span><input id="people" type="number" min="1" inputmode="numeric"></label>
+    <label><span data-en="Flavor" data-k="t045">النكهة</span><input id="flavor"></label>
+    <label><span data-en="Writing or message" data-k="t046">الكتابة المطلوبة</span><input id="text"></label>
+    <label><span data-en="Delivery or pickup" data-k="t047">توصيل أو استلام</span><select id="how"><option data-en="Pickup from the shop" data-k="t048">استلام من المحل</option><option data-en="Delivery" data-k="t015">توصيل</option></select></label>
+    <label id="addrBox" hidden><span data-en="Delivery address" data-k="t049">عنوان التوصيل</span><input id="addr"></label>
+    <p class="note" data-en="Have a design photo? Attach it in WhatsApp. The price is agreed there too." data-k="t050">عندك صورة للتصميم؟ أرفقها بالواتساب. والسعر منتفق عليه هونيك.</p>
+    <p id="err" role="alert" hidden data-en="Please fill in the date and quantity." data-k="t051">عبّي التاريخ والكمية.</p>
+    <a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/96170578475" data-en="Send on WhatsApp" data-k="t052">ابعت عالواتساب</a>
+    <p class="note">WhatsApp: <bdi dir="ltr">+961 70 578 475</bdi></p>
+  </form>
+</section>
+<section class="faq" id="faq"><div class="in"><h2 data-en="Questions" data-k="t053">أسئلة وأجوبة</h2>
+  <details><summary data-en="How do I book?" data-k="t054">كيف بحجز؟</summary><p data-en="Fill in the form, tap Send on WhatsApp, then send the message." data-k="t055">عبّي النموذج واكبس «ابعت عالواتساب»، وبعدين ابعت الرسالة.</p></details>
+  <details><summary data-en="How much does it cost?" data-k="t056">قديش السعر؟</summary><p data-en="We agree on the price on WhatsApp." data-k="t057">السعر منتفق عليه عالواتساب.</p></details>
+  <details><summary data-en="Can I send a design photo?" data-k="t058">فيني ابعت صورة لتصميم؟</summary><p data-en="Yes, attach it in the WhatsApp chat." data-k="t059">إيه، أرفقها بمحادثة الواتساب.</p></details>
+  <details><summary data-en="Do you deliver?" data-k="t060">في توصيل؟</summary><p data-en="We offer delivery and shop pickup." data-k="t061">في توصيل وفي استلام من المحل.</p></details>
+  <details><summary data-en="Where is the shop?" data-k="t062">وين المحل؟</summary><p data-en="In Dedde, Koura, Lebanon. The map link is at the bottom of the page." data-k="t063">بددي، الكورة، لبنان. رابط الخريطة بآخر الصفحة.</p></details>
+</div></section>
+<section class="page" data-page="work" id="work"><div class="in"><div class="phead"><img src="img/p-berry.jpg" alt=""><div><span class="kick" data-en="Our work" data-k="t003">شغلنا</span><h2 data-en="From idea to box" data-k="t064">من الفكرة للعلبة</h2></div></div><p class="lead2" data-en="Every order has its own details. This is how we work on it." data-k="t065">كل طلب إله تفاصيله، وهيك منشتغل عليه.</p><ol class="steps"><li class="rv2"><h3 data-en="We hear your idea" data-k="t066">منسمع فكرتك</h3><p data-en="You send the occasion, the date and any photo you like." data-k="t067">بتبعتلنا المناسبة والتاريخ وأي صورة بتحبها.</p></li><li class="rv2"><h3 data-en="We agree on the details" data-k="t068">منتفق عالتفاصيل</h3><p data-en="Flavor, design, writing and price, all on WhatsApp." data-k="t069">النكهة والتصميم والكتابة والسعر، كله عالواتساب.</p></li><li class="rv2"><h3 data-en="We make your order" data-k="t070">منحضّر طلبك</h3><p data-en="We bake and decorate it the way you asked." data-k="t071">منخبزه ومنزيّنه على ذوقك.</p></li><li class="rv2"><h3 data-en="Pickup or delivery" data-k="t072">بتستلم أو منوصّل</h3><p data-en="From our shop in Dedde, or to your door." data-k="t073">من المحل بددي، أو لعندك.</p></li></ol><p class="pcta"><a class="btn" href="#book" data-en="Order now" data-k="t011">اطلب هلق</a></p></div></section>
+<section class="page" data-page="clean" id="clean"><div class="in"><div class="phead"><img src="img/p-tray.jpg" alt=""><div><span class="kick" data-en="Hygiene and quality" data-k="t004">النظافة والجودة</span><h2 data-en="Clean work matters as much as taste" data-k="t074">نظافة منهتم فيها متل الطعمة</h2></div></div><p class="lead2" data-en="We prepare your order as we would for our own family." data-k="t075">اللي منقدّمه إلك منحضّره متل ما منحضّره لأهل بيتنا.</p><ol class="steps"><li class="rv2"><h3 data-en="Clean hands" data-k="t076">إيدين نظيفة</h3><p data-en="We wash our hands and use gloves while preparing." data-k="t077">منغسل الإيدين ومنستعمل الكفوف وقت التحضير.</p></li><li class="rv2"><h3 data-en="A tidy kitchen" data-k="t078">مكان مرتّب</h3><p data-en="We sanitize work surfaces and tools." data-k="t079">منعقّم سطوح الشغل والأدوات.</p></li><li class="rv2"><h3 data-en="Fresh ingredients" data-k="t080">مكوّنات طازة</h3><p data-en="We check ingredients and their dates before use." data-k="t081">منتأكد من المكوّنات وتواريخها قبل الاستعمال.</p></li><li class="rv2"><h3 data-en="Sealed packaging" data-k="t082">تغليف محكم</h3><p data-en="Your order is boxed to protect it on the way." data-k="t083">منحط الطلب بعلبة بتحميه بالطريق.</p></li></ol><p class="lead2" data-en="Have an allergy? Tell us before ordering." data-k="t084">عندك حساسية من شي؟ خبّرنا قبل الطلب.</p><p class="pcta"><a class="btn" href="#book" data-en="Order now" data-k="t011">اطلب هلق</a></p></div></section>
+<section class="page" data-page="contact" id="contact"><div class="in"><span class="kick" data-en="Contact" data-k="t008">تواصل معنا</span><h2 data-en="We would love to hear from you" data-k="t085">منحب نسمع منك</h2><div class="ccs"><a class="cc" href="https://wa.me/96170578475" target="_blank" rel="noopener"><h3 data-en="WhatsApp" data-k="t086">واتساب</h3><p><bdi dir="ltr">+961 70 578 475</bdi></p></a><a class="cc" href="tel:+96170578475" target="_blank" rel="noopener"><h3 data-en="Call us" data-k="t087">اتصال</h3><p><bdi dir="ltr">+961 70 578 475</bdi></p></a><div class="cc soon" id="ig"><h3 data-en="Instagram" data-k="t088">إنستغرام</h3><p data-en="Coming soon" data-k="t089">قريباً</p></div><div class="cc soon" id="fb"><h3 data-en="Facebook" data-k="t090">فيسبوك</h3><p data-en="Coming soon" data-k="t089">قريباً</p></div><a class="cc" href="https://maps.app.goo.gl/19raCqnjwArJuZoK8?g_st=ac" target="_blank" rel="noopener"><h3 data-en="Find us" data-k="t091">العنوان</h3><p data-en="Dedde, Koura, Lebanon" data-k="t092">ددي، الكورة، لبنان</p></a></div></div></section>
+<footer id="find"><img src="img/logo.png" alt="Wish in Layers">
+  <p data-en="Dedde, Koura, Lebanon. Delivery and shop pickup." data-k="t093">ددي، الكورة، لبنان. في توصيل وفي استلام من المحل.</p>
+  <p style="margin-top:24px"><a class="btn line" target="_blank" rel="noopener" href="https://maps.app.goo.gl/19raCqnjwArJuZoK8?g_st=ac" data-en="Open in Maps" data-k="t094">افتح عالخريطة</a></p>
+  <div class="foot"><a href="#home" data-en="Home" data-k="t001">الرئيسية</a><a href="#collection" data-en="Collection" data-k="t002">التشكيلة</a><a href="#work" data-en="Our work" data-k="t003">شغلنا</a><a href="#clean" data-en="Hygiene and quality" data-k="t004">النظافة والجودة</a><a href="#story" data-en="About" data-k="t005">مين نحنا</a><a href="#book" data-en="Order" data-k="t006">احجز</a><a href="#faq" data-en="FAQ" data-k="t007">أسئلة وأجوبة</a><a href="#contact" data-en="Contact" data-k="t008">تواصل معنا</a></div>
+  <p>WhatsApp <a href="https://wa.me/96170578475" target="_blank" rel="noopener"><bdi dir="ltr">+961 70 578 475</bdi></a></p>
+</footer>
+<div id="view" hidden role="dialog" aria-modal="true"><img id="vimg" alt=""><button class="btn" id="vwant" type="button" data-en="I want one like this" data-k="t095">بدي متل هيدا</button><button class="btn line" id="vclose" type="button" data-en="Close" data-k="t096">سكّر</button></div>
+<style>
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--o);transform-origin:left;transform:scaleX(0);z-index:40}
+.mq{overflow:hidden;direction:ltr;border-block:1px solid var(--l);padding:14px 0}
+.mq div{display:flex;width:max-content;align-items:center;white-space:nowrap;font:300 24px var(--head);animation:mq 30s linear infinite}
+.mq i{width:6px;height:6px;border:1px solid var(--o);transform:rotate(45deg);margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.arch{overflow:hidden}.arch>div{overflow:hidden;border-radius:999px 999px 0 0}
+.arch img{animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.12)}}
+.hero h1>span,.hero h1>em{display:block;animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1>em{animation-delay:.35s}.hero p,.hero .btn{animation:up 1s .6s both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.col .art{display:block;width:100%;aspect-ratio:3/4;border-radius:999px 999px 0 0}.col a:nth-child(even) .art{order:2}
+.col img,.look img{transition:clip-path 1.2s cubic-bezier(.7,0,.2,1),transform .5s}
+.col a.rv:not(.on) img,.look .rv:not(.on) img{clip-path:inset(100% 0 0 0)}
+.col a:active img,.look button:active img{transform:scale(.96)}
+.btn{transition:background .3s,color .3s,transform .2s}.btn:active{transform:scale(.96)}
+.menu a{animation:up .6s both}.menu a:nth-child(2){animation-delay:.05s}.menu a:nth-child(3){animation-delay:.1s}.menu a:nth-child(4){animation-delay:.15s}.menu a:nth-child(5){animation-delay:.2s}.menu a:nth-child(6){animation-delay:.25s}.menu a:nth-child(7){animation-delay:.3s}
+#candle{filter:drop-shadow(0 0 18px #ffe6a855);transition:filter 1s}#candle.out{filter:none}
+.wishbox{transition:background 1.2s}.wishbox.night{background:var(--f)}
+.bit{display:block;position:absolute;width:5px;height:5px;border-radius:50%;background:#f1d58a;pointer-events:none;animation:rise 2.6s ease-out forwards}
+@keyframes rise{to{transform:translate(var(--x),var(--y));opacity:0}}
+.wishbox{position:relative;overflow:hidden}
+body.build>.prog,body.build>.bit{display:none!important}
+</style>
+<style>
+.hero{background:radial-gradient(circle at 50% 30%,#8ba24c,#6B8035 55%,#4c5b24);color:var(--c);padding-bottom:64px}
+.hero h1 em{color:#f6e7b0}.hero .btn{background:var(--c);color:var(--f);border-color:var(--c)}
+.stage{position:relative;max-width:420px;margin:0 auto 26px}
+.stage .arch{margin:0 22px;border-color:#faf4e4aa}
+.slides{position:relative;aspect-ratio:4/5}
+.slides img{position:absolute;inset:0;height:100%;aspect-ratio:auto;opacity:0;animation:slide 16s infinite}
+.slides img:nth-child(1){animation-delay:-1s}.slides img:nth-child(2){animation-delay:3s}.slides img:nth-child(3){animation-delay:7s}.slides img:nth-child(4){animation-delay:11s}
+@keyframes slide{0%{opacity:0;transform:scale(1)}6%,25%{opacity:1}31%,100%{opacity:0;transform:scale(1.14)}}
+.float{position:absolute;z-index:2;filter:drop-shadow(0 12px 10px #0005);animation:bob 3.5s ease-in-out infinite alternate}
+.f1{width:92px;left:-6px;bottom:8%}.f2{width:64px;right:-4px;top:30%;animation-delay:-1.2s}.f3{width:78px;right:-6px;bottom:-14px;animation-delay:-2s}.f4{width:50px;left:0;top:16%;animation-delay:-.6s}
+@keyframes bob{to{translate:0 -14px;rotate:8deg}}
+@media (prefers-reduced-motion:reduce){.slides img:first-child{opacity:1}}
+</style>
+<style>
+.tw{position:absolute;z-index:2;fill:none;stroke:#f6e7b0;stroke-width:1.2;stroke-linecap:round;animation:tw 3s ease-in-out infinite alternate}
+.t1{width:30px;left:0;top:18%}.t2{width:18px;right:2px;top:44%;animation-delay:-1.4s}.t3{width:58px;right:-8px;bottom:-22px;animation:none}
+@keyframes tw{from{opacity:.35;transform:scale(.75)}}
+#stage g{filter:none!important}
+</style>
+<style>
+.wishbox{background:var(--c);color:var(--f);padding-inline:18px}
+.wishbox.night{background:#232b13;color:var(--c)}
+.wishbox h2{font-size:34px}
+#candle,#candle.out{position:relative;display:block;width:100%;max-width:400px;aspect-ratio:4/5;margin:28px auto 18px;padding:0;border-radius:999px 999px 20px 20px;overflow:hidden;filter:none;box-shadow:0 30px 50px -28px #2c3618aa}
+#candle img{width:100%;height:100%;object-fit:cover;filter:brightness(.88) saturate(1.05);transition:filter 1s}
+#candle.out img{filter:brightness(.55) saturate(.8)}
+.fire{position:absolute;left:46.5%;top:16.6%;width:4.6%;aspect-ratio:1/2.3;translate:-50% -96%;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 76%,#fff 0 22%,#ffe9a0 42%,#ffb23c 68%,#ff7a1800 100%);box-shadow:0 0 14px 4px #ffc45c88;transform-origin:50% 100%;animation:fire .18s ease-in-out infinite alternate;transition:opacity .25s,scale .25s}
+.glow2{position:absolute;left:46.5%;top:12%;width:80%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#ffd27a66,#ffd27a00 65%);mix-blend-mode:screen;animation:gl2 1.4s ease-in-out infinite alternate;transition:opacity .5s}
+@keyframes fire{0%{transform:scale(1,1) rotate(-2deg)}100%{transform:scale(.9,1.09) rotate(3deg)}}
+@keyframes gl2{to{transform:scale(1.08);filter:brightness(.85)}}
+#candle.out .fire{opacity:0;scale:.2}#candle.out .glow2{opacity:0}
+.puff{position:absolute;left:46.5%;top:16.6%;width:10%;translate:-50% -100%;overflow:visible}
+.puff .smoke{stroke:#fff}
+#wish{font:400 24px/1.5 var(--head);min-height:3em}
+</style>
+<style>
+#candle,#candle.out{width:min(240px,66vw);aspect-ratio:200/340;border-radius:0;overflow:visible;box-shadow:none;margin:56px auto 14px}
+.wax{display:block;width:100%;height:100%;overflow:visible}
+.fire{left:51%;top:25%;width:14%;translate:-50% -97%}
+.glow2{left:51%;top:19%;width:125%;mix-blend-mode:normal;background:radial-gradient(circle,#ffcf6a66,#ffcf6a00 68%)}
+.puff{left:51%;top:24%;width:20%}
+.puff .smoke{stroke:#b9bda8}
+</style>
+<style>
+.fire{left:50%;top:25%}.glow2{left:50%}.puff{left:50%}
+.sp{animation:sp 1.8s ease-in-out infinite alternate;transform-box:view-box}
+@keyframes sp{from{opacity:.2}}
+</style>
+<style>
+.hero{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:calc(100vh - 61px);height:calc(100svh - 61px);min-height:420px;padding:0;margin:0;background:#232b13;color:#FAF4E4;overflow:hidden}
+.hero .bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr;gap:2px}
+.hero .slides{position:relative;overflow:hidden;aspect-ratio:auto;height:100%;min-width:0}
+.hero .slides+.slides{display:none}
+.hero .slides img{width:100%;height:100%;object-fit:cover}
+.hero .slides .p-berry{object-position:50% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#161c0a22 30%,#161c0a99 68%,#161c0ae6);pointer-events:none}
+.hero .txt{position:relative;z-index:1;text-align:center;padding:0 20px clamp(36px,8vh,90px);max-width:1000px}
+.hero h1,html[lang=en] .hero h1{font-size:clamp(38px,min(10vw,10vh),92px);line-height:1.1;margin:0 0 26px;text-shadow:0 2px 24px #0008}
+.hero h1 em,html[lang=en] .hero h1 em{color:#f6e7b0;font-size:1.25em;line-height:1.15}
+.hero .btn{margin:0;background:#FAF4E4;border-color:#FAF4E4;color:#2c3618}
+html[lang=en] .hero h1 em{font-size:1.4em}
+@media (max-height:500px){.hero{min-height:300px}.hero .txt{padding-bottom:18px}.hero h1,html[lang=en] .hero h1{font-size:32px;margin-bottom:12px}.hero .btn{padding:9px 24px}}
+@media (min-width:700px){.hero .bg{grid-template-columns:1fr 1fr}.hero .slides+.slides{display:block}.hero .slides+.slides+.slides{display:none}}
+@media (min-width:1100px){.hero .bg{grid-template-columns:1fr 1fr 1fr}.hero .slides+.slides+.slides{display:block}}
+</style>
+<style>
+.page{display:none;padding-top:0;text-align:center;min-height:70vh}
+body[data-view]>header.hero,body[data-view]>.mq,body[data-view]>section:not(.page){display:none!important}
+body[data-view=work]>.page[data-page=work],body[data-view=clean]>.page[data-page=clean],body[data-view=contact]>.page[data-page=contact]{display:block;animation:up .6s both}
+.page[data-page=contact]{padding-top:64px}
+.phead{position:relative;margin:0 -24px;height:44vh;min-height:260px;display:flex;align-items:flex-end;justify-content:center;color:#FAF4E4}
+.phead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.phead div{position:relative;padding:0 24px 28px}.phead .kick{color:#f6e7b0}
+.lead2{margin:28px auto;max-width:440px}
+.steps{list-style:none;padding:0;counter-reset:n;max-width:440px;margin:auto}
+.steps li{counter-increment:n;padding:26px 0;border-top:1px solid var(--l)}
+.steps li::before{content:counter(n);display:block;font:400 46px/1 Sacramento,cursive;color:var(--o)}
+.steps h3{font-size:28px;margin:6px 0}
+.pcta{margin-top:30px}
+.ccs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px}
+.cc{display:block;text-decoration:none;border:1px solid var(--l);border-radius:120px 120px 14px 14px;padding:38px 14px 22px;background:var(--p)}
+.cc h3{font-size:28px}.cc.soon{opacity:.6}
+</style>
+<script>
+// Content edited in the CMS (content.json) replaces the built-in text and photos.
+try{
+  const x=new XMLHttpRequest();x.open('GET','content.json?'+Date.now(),false);x.send();
+  const C=JSON.parse(x.responseText);
+  document.querySelectorAll('[data-k]').forEach(e=>{const t=C.texts[e.dataset.k];if(t){e.textContent=t.ar;e.dataset.en=t.en;}});
+  document.querySelectorAll('img[src^="img/"]').forEach(i=>{const n=i.getAttribute('src').slice(4,-4),v=C.images[n];if(v)i.src=v;});
+  const c=C.contact,num=(c.whatsapp||'').replace(/\D/g,'');
+  if(num&&num!=='96170578475'){
+    document.querySelectorAll('a[href*="96170578475"]').forEach(a=>a.href=a.href.replace('96170578475',num));
+    document.querySelectorAll('bdi').forEach(b=>b.textContent='+'+num);
+    window.WA=num;
+  }
+  [['ig',c.instagram],['fb',c.facebook]].forEach(([id,u])=>{const d=document.getElementById(id);if(d&&/^https:\/\//.test(u||'')){const a=document.createElement('a');a.className='cc';a.href=u;a.target='_blank';a.rel='noopener';a.append(d.firstChild);d.replaceWith(a);}});
+}catch(e){}
+</script>
+<script>
+const $=i=>document.getElementById(i),els=[...document.querySelectorAll('[data-en]')];
+els.forEach(e=>e.dataset.a=e.textContent);
+let en=false,picked=null;
+function msg(){
+  const L=en?['Hello, I would like to order','Name','Design','Date','Quantity / people','Flavor','Writing','Method','Address']
+            :['مرحبا، بدي اطلب','الاسم','التصميم','التاريخ','الكمية / العدد','النكهة','الكتابة','الاستلام','العنوان'];
+  const d=$('how').selectedIndex===1;
+  $('addrBox').hidden=!d;
+  const v=['name','design','date','people','flavor','text'].map(i=>$(i).value.trim());
+  v.push($('how').value,d?$('addr').value.trim():'');
+  const t=[L[0]+': '+$('kind').value,...v.map((x,i)=>x&&L[i+1]+': '+x).filter(Boolean)].join('\n');
+  $('send').href='https://wa.me/'+(window.WA||'96170578475')+'?text='+encodeURIComponent(t);
+}
+$('lang').onclick=()=>{
+  en=!en;
+  document.documentElement.lang=en?'en':'ar';
+  document.documentElement.dir=en?'ltr':'rtl';
+  els.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.a);
+  $('lang').textContent=en?'العربية':'English';
+  if(picked)$('design').value=en?picked.dataset.d:picked.dataset.ar;
+  msg();
+};
+$('design').addEventListener('input',()=>picked=null);
+$('f').addEventListener('input',()=>{$('err').hidden=true;msg()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+const n=new Date();$('date').min=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('send').onclick=e=>{
+  msg();
+  if(!$('date').value||$('date').value<$('date').min||!(+$('people').value>0)){e.preventDefault();$('err').hidden=false}
+};
+const T={idle:['تمنّى أمنية… واكبس عالشمعة','Make a wish… and tap the candle'],out:['انطفت! اكبس كمان مرة لتضويها','Out! Tap again to relight']};
+let state='idle';
+const say=k=>{state=k;$('wish').textContent=T[k][en?1:0]};
+function setOut(off){
+  $('candle').classList.toggle('out',off);say(off?'out':'idle');
+  if(off)for(let i=0;i<60;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}%;background:${['#FAF4E4','#ffc94d','#d9707a','#8fa84f'][i%4]};animation-delay:${Math.random()*.7}s`;document.body.append(b);setTimeout(()=>b.remove(),3300)}
+}
+$('candle').onclick=()=>setOut(!$('candle').classList.contains('out'));
+new MutationObserver(()=>say(state)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+say('idle');
+document.querySelectorAll('.look button').forEach(b=>b.onclick=()=>{shown=b;$('vimg').src=b.querySelector('img').src;$('view').hidden=false});
+let shown;
+$('vclose').onclick=()=>$('view').hidden=true;
+$('vwant').onclick=()=>{$('view').hidden=true;picked=shown;$('kind').selectedIndex=shown.dataset.d==='Jam cookies'?2:0;$('design').value=en?shown.dataset.d:shown.dataset.ar;msg();location.hash='book'};
+addEventListener('keydown',e=>e.key==='Escape'&&($('view').hidden=true));
+document.querySelectorAll('.col a').forEach(c=>c.addEventListener('click',()=>{$('kind').selectedIndex=+c.dataset.v;msg()}));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+msg();
+
+const box=$('candle').closest('section');
+new MutationObserver(()=>{
+  const out=$('candle').classList.contains('out');box.classList.toggle('night',out);
+  document.querySelectorAll('.bit').forEach(b=>b.remove());
+  if(out)for(let i=0;i<40;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:50%;top:40%;--x:${(Math.random()-.5)*340}px;--y:${-Math.random()*200+60}px;animation-delay:${Math.random()*.4}s`;box.append(b)}
+}).observe($('candle'),{attributes:true,attributeFilter:['class']});
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rv.unobserve(e.target)}}),{threshold:.01,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('section h2,.col a,.look button,.story img').forEach(e=>{e.classList.add('rv');rv.observe(e)});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('scroll',()=>{
+  document.querySelector('.prog').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`;
+},{passive:true});
+document.querySelectorAll('.menu a').forEach(l=>l.addEventListener('click',()=>$('menu').open=false));
+const PAGES=['work','clean','contact'];
+function route(){
+  const h=location.hash.slice(1),p=PAGES.includes(h);
+  if(p)document.body.dataset.view=h;else delete document.body.dataset.view;
+  if(p)scrollTo({top:0,behavior:'instant'});else if(h&&$(h))$(h).scrollIntoView();
+}
+addEventListener('hashchange',route);route();
+$('lang').onclick(); // English first
+</script>
+</body>
+</html>

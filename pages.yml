@@ -1,0 +1,607 @@
+media: img
+content:
+  - name: site
+    label: الموقع
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: contact
+        label: التواصل
+        type: object
+        fields:
+          - { name: whatsapp, label: "رقم الواتساب (مع رمز البلد)", type: string }
+          - { name: instagram, label: "رابط إنستغرام", type: string }
+          - { name: facebook, label: "رابط فيسبوك", type: string }
+      - name: images
+        label: الصور
+        type: object
+        fields:
+          - { name: p-berry, label: "كيك توت وشوكولا", type: image }
+          - { name: p-bows, label: "كيك طوابق", type: image }
+          - { name: p-heart, label: "كيك قلوب", type: image }
+          - { name: p-cup, label: "كب كيك", type: image }
+          - { name: p-tray, label: "كيك فريز", type: image }
+          - { name: p-drip, label: "كيك ذهبي", type: image }
+          - { name: p-box, label: "كوكيز", type: image }
+          - { name: p-stack, label: "براونيز", type: image }
+      - name: texts
+        label: النصوص
+        type: object
+        fields:
+          - name: t001
+            label: "الرئيسية"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t002
+            label: "التشكيلة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t003
+            label: "شغلنا"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t004
+            label: "النظافة والجودة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t005
+            label: "مين نحنا"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t006
+            label: "احجز"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t007
+            label: "أسئلة وأجوبة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t008
+            label: "تواصل معنا"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t009
+            label: "منعمل العيد،"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t010
+            label: "إنت بس تمنّى"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t011
+            label: "اطلب هلق"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t012
+            label: "كيك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t013
+            label: "كب كيك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t014
+            label: "كوكيز"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t015
+            label: "توصيل"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t016
+            label: "استلام من المحل"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t017
+            label: "التشكيلة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t018
+            label: "لكل مناسبة حلوها"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t019
+            label: "الكيك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t020
+            label: "لأعياد الميلاد وكل مناسبة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t021
+            label: "حبّة لكل واحد"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t022
+            label: "للضيافة أو للهدية"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t023
+            label: "حلويات وقطع"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t024
+            label: "وكمان أشيا حلوة غيرها"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t025
+            label: "مين نحنا"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t026
+            label: "محل حلويات، كل شي فيه معمول بحب"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t027
+            label: "منعمل كيك وكب كيك وكوكيز وحلويات تانية. خبّرنا شو بدك عالوات"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t028
+            label: "أفكار"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t029
+            label: "تصاميم بتلهمك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t030
+            label: "طوابق بيضا"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t031
+            label: "توت وشوكولا"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t032
+            label: "دريب ذهبي"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t033
+            label: "كوكيز بالمربى"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t034
+            label: "الصور توضيحية."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t035
+            label: "قبل ما تطلب، تمنّى"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t036
+            label: "الطلب"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t037
+            label: "اطلب اللي بدك ياه"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t038
+            label: "شو بدك تطلب؟"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t039
+            label: "كيك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t040
+            label: "حلويات تانية"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t041
+            label: "اسمك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t042
+            label: "التصميم"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t043
+            label: "التاريخ المطلوب *"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t044
+            label: "الكمية أو عدد الأشخاص *"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t045
+            label: "النكهة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t046
+            label: "الكتابة المطلوبة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t047
+            label: "توصيل أو استلام"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t048
+            label: "استلام من المحل"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t049
+            label: "عنوان التوصيل"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t050
+            label: "عندك صورة للتصميم؟ أرفقها بالواتساب. والسعر منتفق عليه هونيك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t051
+            label: "عبّي التاريخ والكمية."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t052
+            label: "ابعت عالواتساب"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t053
+            label: "أسئلة وأجوبة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t054
+            label: "كيف بحجز؟"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t055
+            label: "عبّي النموذج واكبس «ابعت عالواتساب»، وبعدين ابعت الرسالة."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t056
+            label: "قديش السعر؟"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t057
+            label: "السعر منتفق عليه عالواتساب."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t058
+            label: "فيني ابعت صورة لتصميم؟"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t059
+            label: "إيه، أرفقها بمحادثة الواتساب."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t060
+            label: "في توصيل؟"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t061
+            label: "في توصيل وفي استلام من المحل."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t062
+            label: "وين المحل؟"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t063
+            label: "بددي، الكورة، لبنان. رابط الخريطة بآخر الصفحة."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t064
+            label: "من الفكرة للعلبة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t065
+            label: "كل طلب إله تفاصيله، وهيك منشتغل عليه."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t066
+            label: "منسمع فكرتك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t067
+            label: "بتبعتلنا المناسبة والتاريخ وأي صورة بتحبها."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t068
+            label: "منتفق عالتفاصيل"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t069
+            label: "النكهة والتصميم والكتابة والسعر، كله عالواتساب."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t070
+            label: "منحضّر طلبك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t071
+            label: "منخبزه ومنزيّنه على ذوقك."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t072
+            label: "بتستلم أو منوصّل"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t073
+            label: "من المحل بددي، أو لعندك."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t074
+            label: "نظافة منهتم فيها متل الطعمة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t075
+            label: "اللي منقدّمه إلك منحضّره متل ما منحضّره لأهل بيتنا."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t076
+            label: "إيدين نظيفة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t077
+            label: "منغسل الإيدين ومنستعمل الكفوف وقت التحضير."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t078
+            label: "مكان مرتّب"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t079
+            label: "منعقّم سطوح الشغل والأدوات."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t080
+            label: "مكوّنات طازة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t081
+            label: "منتأكد من المكوّنات وتواريخها قبل الاستعمال."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t082
+            label: "تغليف محكم"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t083
+            label: "منحط الطلب بعلبة بتحميه بالطريق."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t084
+            label: "عندك حساسية من شي؟ خبّرنا قبل الطلب."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t085
+            label: "منحب نسمع منك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t086
+            label: "واتساب"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t087
+            label: "اتصال"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t088
+            label: "إنستغرام"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t089
+            label: "قريباً"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t090
+            label: "فيسبوك"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t091
+            label: "العنوان"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t092
+            label: "ددي، الكورة، لبنان"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t093
+            label: "ددي، الكورة، لبنان. في توصيل وفي استلام من المحل."
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t094
+            label: "افتح عالخريطة"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t095
+            label: "بدي متل هيدا"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
+          - name: t096
+            label: "سكّر"
+            type: object
+            fields:
+              - { name: ar, label: عربي, type: string }
+              - { name: en, label: English, type: string }
