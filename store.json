@@ -1,0 +1,106 @@
+{
+ "contact": {
+  "whatsapp": "96170578475",
+  "instagram": "",
+  "facebook": "",
+  "map": "https://maps.app.goo.gl/19raCqnjwArJuZoK8?g_st=ac"
+ },
+ "hero": {
+  "title": {
+   "ar": "تمنّى أمنية، ونحنا منخبزها",
+   "en": "Make a wish. We bake it."
+  },
+  "sub": {
+   "ar": "كيك وكب كيك وكوكيز من ددي، الكورة",
+   "en": "Cakes, cupcakes and cookies from Dedde, Koura"
+  },
+  "image": "https://images.pexels.com/photos/18613262/pexels-photo-18613262.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1500",
+  "image2": "https://images.pexels.com/photos/38774006/pexels-photo-38774006.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1500",
+  "image3": "https://images.pexels.com/photos/4981623/pexels-photo-4981623.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1500"
+ },
+ "custom": {
+  "title": {
+   "ar": "عندك تصميم ببالك؟",
+   "en": "Got a design in mind?"
+  },
+  "text": {
+   "ar": "ابعتلنا الصورة عالواتساب ومنحكي بالتفاصيل.",
+   "en": "Send us the photo on WhatsApp and we will talk details."
+  },
+  "image": "https://images.pexels.com/photos/11712500/pexels-photo-11712500.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900"
+ },
+ "products": [
+  {
+   "name_ar": "كيك فواكه وشوكولا",
+   "name_en": "Berry chocolate cake",
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/18613262/pexels-photo-18613262.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "كيك قلوب",
+   "name_en": "Heart cakes",
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/38774006/pexels-photo-38774006.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "كيك ذهبي",
+   "name_en": "Golden drip cake",
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/5691261/pexels-photo-5691261.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "كيك طوابق",
+   "name_en": "Tiered cake",
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/11712500/pexels-photo-11712500.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "كيك ملوّن للأولاد",
+   "name_en": "Colourful party cake",
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/33759172/pexels-photo-33759172.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "كب كيك زهري",
+   "name_en": "Pink cupcakes",
+   "category": "cup",
+   "image": "https://images.pexels.com/photos/11128671/pexels-photo-11128671.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "كب كيك ملوّن",
+   "name_en": "Rainbow cupcakes",
+   "category": "cup",
+   "image": "https://images.pexels.com/photos/4981623/pexels-photo-4981623.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "كوكيز بالمربى",
+   "name_en": "Jam cookies",
+   "category": "cookie",
+   "image": "https://images.pexels.com/photos/40687778/pexels-photo-40687778.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "كوكيز بالشوكولا",
+   "name_en": "Chocolate chip cookies",
+   "category": "cookie",
+   "image": "https://images.pexels.com/photos/8081573/pexels-photo-8081573.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "علبة ضيافة",
+   "name_en": "Butter cookie box",
+   "category": "cookie",
+   "image": "https://images.pexels.com/photos/5985991/pexels-photo-5985991.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "براونيز",
+   "name_en": "Brownies",
+   "category": "sweet",
+   "image": "https://images.pexels.com/photos/13072133/pexels-photo-13072133.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  },
+  {
+   "name_ar": "قطع شوكولا",
+   "name_en": "Chocolate slices",
+   "category": "sweet",
+   "image": "https://images.pexels.com/photos/10249461/pexels-photo-10249461.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000"
+  }
+ ]
+}
