@@ -88,6 +88,25 @@ dialog .btn{display:block;margin-top:20px}.err{color:var(--berry);font-weight:70
 .bar:not([hidden]){animation:up .5s cubic-bezier(.2,1.4,.4,1)}@keyframes up{from{transform:translateY(120%)}}
 dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opacity:0;transform:translateY(60px)}}
 .bit{position:fixed;left:0;top:0;width:7px;height:17px;border-radius:9px;pointer-events:none;z-index:20}
+
+/* candle */
+.wishbox{position:relative;overflow:hidden;text-align:center;padding:30px 20px 50px;transition:background 1.2s,color 1.2s}
+.wishbox.night{background:#232b13;color:var(--cream)}
+#candle{position:relative;display:block;width:min(240px,66vw);aspect-ratio:200/340;margin:40px auto 14px;-webkit-tap-highlight-color:transparent}
+.wax{width:100%;height:100%;display:block}
+.fire{position:absolute;left:50%;top:25%;width:14%;aspect-ratio:1/2.3;translate:-50% -97%;border-radius:50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 76%,#fff 0 22%,#ffe9a0 42%,#ffb23c 68%,#ff7a1800 100%);box-shadow:0 0 14px 4px #ffc45c88;transform-origin:50% 100%;animation:fire .18s ease-in-out infinite alternate;transition:opacity .25s,scale .25s}
+@keyframes fire{to{transform:scale(.9,1.1) rotate(4deg)}}
+.glow2{position:absolute;left:50%;top:19%;width:125%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffcf6a66,#ffcf6a00 68%);animation:glow 1.4s ease-in-out infinite alternate;transition:opacity .5s}
+@keyframes glow{to{transform:scale(1.08);filter:brightness(.85)}}
+#candle.out .fire{opacity:0;scale:.2}#candle.out .glow2{opacity:0}
+.puff{position:absolute;left:50%;top:24%;width:20%;translate:-50% -100%;overflow:visible;pointer-events:none}
+.smoke{opacity:0}.puff .smoke{stroke:#b9bda8}.out .smoke{animation:smoke 2.4s ease-out forwards}
+@keyframes smoke{15%{opacity:.8}to{opacity:0;transform:translateY(-24px)}}
+.sp{animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.3}}
+#wish{font:400 26px/1.5 Gloock,'El Messiri',serif;min-height:3em}
+.speck{position:absolute;left:50%;top:40%;width:6px;height:6px;border-radius:50%;background:#f1d58a;pointer-events:none;animation:speck 2.4s ease-out forwards}
+@keyframes speck{from{opacity:0}20%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y))}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.arch img.on{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
@@ -96,6 +115,21 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 <svg aria-hidden="true" class="drip" viewBox="0 0 1280 110" preserveAspectRatio="none"><path fill="#6B8035" d="M0 0V20V50a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V69a18 18 0 0 0 36 0V32c0-18 28-18 28 0V35a18 18 0 0 0 36 0V32c0-18 28-18 28 0V57a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V77a18 18 0 0 0 36 0V32c0-18 28-18 28 0V40a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V62a18 18 0 0 0 36 0V32c0-18 28-18 28 0V32a18 18 0 0 0 36 0V32c0-18 28-18 28 0V72a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V54a18 18 0 0 0 36 0V32c0-18 28-18 28 0V37a18 18 0 0 0 36 0V32c0-18 28-18 28 0V66a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V59a18 18 0 0 0 36 0V32c0-18 28-18 28 0V43a18 18 0 0 0 36 0V32c0-18 28-18 28 0V28a18 18 0 0 0 36 0V32c0-18 28-18 28 0V0Z"/></svg>
 <div class="ribbon" aria-hidden="true"><div id="rib"></div></div>
 <main><section class="crave" id="crave"><h2 data-s="crave"></h2><div class="cats" id="cats"></div></section>
+<section class="wishbox" id="wishbox"><h2 data-s="wishh"></h2>
+<button id="candle" type="button" aria-pressed="false">
+<svg class="wax" viewBox="0 0 200 340" aria-hidden="true">
+      <defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="86" x2="116" y1="0" y2="0"><stop offset="0" stop-color="#b0832a"/><stop offset=".45" stop-color="#ffeeb0"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
+      
+      <path d="M100 100C84 124 118 146 100 172S84 220 100 244S112 272 100 289" fill="none" stroke="url(#au)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M100 100C84 124 118 146 100 172S84 220 100 244S112 272 100 289" fill="none" stroke="#fff8d6" stroke-width="2" stroke-linecap="round" opacity=".8" transform="translate(-2 0)"/>
+      <path d="M100 98v-16" stroke="#6b4a1c" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#f4c6c8" stroke="#d99398" stroke-width="1.2" stroke-linejoin="round"><path d="M101 244c-14-18-36-16-34-2s22 12 34 2ZM101 244c14-18 36-16 34-2s-22 12-34 2Z"/><path d="M99 247c-4 14-12 24-22 30l11 1 2 9c8-12 12-24 12-38ZM104 247c4 14 12 24 22 30l-11 1-2 9c-8-12-11-26-11-38Z"/><circle cx="101" cy="244" r="6"/></g>
+      <path class="sp" style="animation-delay:0s" transform="translate(42 120) scale(1)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-0.7s" transform="translate(160 160) scale(0.8)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-1.3s" transform="translate(52 218) scale(0.6)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-1.8s" transform="translate(154 82) scale(0.55)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/>
+    </svg>
+<span class="glow2"></span><span class="fire"></span>
+<svg class="puff" viewBox="0 0 40 100" aria-hidden="true"><path class="smoke" d="M20 98c-12-14 12-24 0-40S30 30 20 14 24 6 22 2" fill="none" stroke="#b9bda8" stroke-width="2.5" stroke-linecap="round"/></svg>
+</button>
+<p id="wish" role="status"></p></section>
 <div class="scal" style="--k:#F6C9CF"></div>
 <section class="shelf" id="sweets"><div class="sh"><div><h2 data-s="tap"></h2><button class="all" id="all" data-s="all" hidden></button></div><p data-s="tapp"></p></div><div class="g" id="grid"></div></section>
 <section class="own" id="design"><div class="ph"><div><img id="d1" alt="" loading="lazy"></div><div><img id="d2" alt="" loading="lazy"></div></div><div><h2 id="dt"></h2><p id="dp"></p><button class="btn" id="custom" data-s="send1"></button></div></section>
@@ -108,7 +142,7 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 <label id="al" hidden><span data-s="addr"></span><input id="addr" autocomplete="street-address"></label><label><span data-s="notes"></span><textarea id="notes" rows="3"></textarea></label>
 <p class="err" id="err" role="alert" hidden></p><a class="btn" id="send" target="_blank" rel="noopener" href="#" data-s="wa2"></a></form></dialog>
 <script>
-const S={n1:['الحلويات','Sweets'],n2:['تصميمك','Your design'],n3:['مطبخنا','Our kitchen'],n4:['وين نحنا','Find us'],choose:['نقّي حلوياتك','Choose your sweets'],crave:['شو جايي ع بالك؟','What are you craving?'],tap:['اكبس عاللي بتحبه','Tap what you love'],tapp:['ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.','Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there.'],all:['فرجيني الكل','Show all'],send1:['ابعتلنا تصميمك','Send us your design'],place:['ددي، الكورة','Dedde, Koura'],wa:['اطلب عالواتساب','Order on WhatsApp'],view:['شوف الطلب','View order'],yours:['طلبك','Your order'],empty:['بعد ما ضفت شي. اكبس + على اللي بتحبه.','Nothing here yet. Tap + on what you love.'],custl:['تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.','Custom design: attach your photo in WhatsApp once it opens.'],name:['الاسم','Name'],date:['لأي تاريخ؟','For which date?'],pick:['استلام من المحل','Pickup'],del:['توصيل','Delivery'],addr:['عنوان التوصيل','Delivery address'],notes:['النكهة، الكتابة، عدد الأشخاص، حساسية','Flavor, writing, number of guests, allergies'],wa2:['افتح الطلب بالواتساب','Open order in WhatsApp']};
+const S={wishh:['قبل ما تطلب، تمنّى','Before you order, make a wish'],n1:['الحلويات','Sweets'],n2:['تصميمك','Your design'],n3:['مطبخنا','Our kitchen'],n4:['وين نحنا','Find us'],choose:['نقّي حلوياتك','Choose your sweets'],crave:['شو جايي ع بالك؟','What are you craving?'],tap:['اكبس عاللي بتحبه','Tap what you love'],tapp:['ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.','Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there.'],all:['فرجيني الكل','Show all'],send1:['ابعتلنا تصميمك','Send us your design'],place:['ددي، الكورة','Dedde, Koura'],wa:['اطلب عالواتساب','Order on WhatsApp'],view:['شوف الطلب','View order'],yours:['طلبك','Your order'],empty:['بعد ما ضفت شي. اكبس + على اللي بتحبه.','Nothing here yet. Tap + on what you love.'],custl:['تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.','Custom design: attach your photo in WhatsApp once it opens.'],name:['الاسم','Name'],date:['لأي تاريخ؟','For which date?'],pick:['استلام من المحل','Pickup'],del:['توصيل','Delivery'],addr:['عنوان التوصيل','Delivery address'],notes:['النكهة، الكتابة، عدد الأشخاص، حساسية','Flavor, writing, number of guests, allergies'],wa2:['افتح الطلب بالواتساب','Open order in WhatsApp']};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let D,en=1,cat='',home=0,custom=false;const cart={};
 const t=o=>(o&&(en?o.en:o.ar))||'',src=u=>(u||'').replace(/^\/(?!\/)/,''),s=k=>S[k][en];
@@ -145,7 +179,7 @@ function draw(){
   $('cats').replaceChildren(...D.categories.map(c=>{const b=el('button','cat');b.dataset.k=c.key;b.append(pic(c.image),el('b','',t(c.name)));b.onclick=()=>{cat=c.key;shelf();$('sweets').scrollIntoView()};return b}));
   $('steps').replaceChildren(...D.kitchen.steps.map(x=>{const l=el('li');l.append(el('b','',t(x.title)),el('span','',t(x.text)));return l}));
   const c=D.contact;$('links').replaceChildren(...[[en?'Map':'الخريطة',c.map],[en?'Call':'اتصل','tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
-  shelf();ribbon();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
+  shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io='IntersectionObserver'in window&&!still?new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
@@ -163,6 +197,12 @@ document.addEventListener('click',e=>{
     p.animate([{transform:`translate(${x}px,${y}px) rotate(0)`,opacity:1},{transform:`translate(${dx}px,${dy-30}px) rotate(${a*90}deg)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy+50}px) rotate(${a*180}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}
   document.querySelector('#bar .btn').animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:450,delay:150});
 },true);
+function say(){const o=$('candle').classList.contains('out');$('wish').textContent=o?(en?'Out! Tap again to relight':'انطفت! اكبس كمان مرة لتضويها'):(en?'Make a wish… and tap the candle':'تمنّى أمنية… واكبس عالشمعة');$('candle').setAttribute('aria-label',o?(en?'Relight the candle':'ضوّي الشمعة'):(en?'Blow out the candle':'طفّي الشمعة'))}
+$('candle').onclick=()=>{
+  const o=$('candle').classList.toggle('out'),box=$('wishbox');box.classList.toggle('night',o);$('candle').setAttribute('aria-pressed',o);say();
+  box.querySelectorAll('.speck').forEach(x=>x.remove());
+  if(o&&!still)for(let i=0;i<40;i++){const b=el('i','speck');b.style.cssText=`--x:${(Math.random()-.5)*340}px;--y:${60-Math.random()*260}px;animation-delay:${Math.random()*.4}s`;box.append(b)}
+};
 const open=c=>{custom=c;order();$('sheet').showModal()};
 $('lang').onclick=()=>{en=1-en;draw()};$('all').onclick=()=>{cat='';shelf()};$('custom').onclick=()=>open(true);
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(custom));
