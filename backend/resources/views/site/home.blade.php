@@ -1,0 +1,48 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wish in Layers | Cakes and sweets in Dedde, Koura</title>
+<meta name="description" content="Cakes, cupcakes and cookies made to order in Dedde, Koura, Lebanon. Order on WhatsApp."><meta name="theme-color" content="#6B8035"><link rel="icon" href="{{ asset('img/logo.png') }}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=El+Messiri:wght@400;700&family=Figtree:wght@500;700&family=Gloock&family=Sacramento&display=swap">
+<link rel="stylesheet" href="{{ asset('assets/site.css') }}?v={{ filemtime(public_path('assets/site.css')) }}"></head><body>
+<div class="hero"><header class="top"><a class="n" href="#" dir="ltr">Wish in Layers</a><nav class="menu"><a href="{{ route('about') }}" id="about" data-s="about"></a><details class="dd"><summary data-s="n1"></summary><div class="pop" id="ddS"></div></details><details class="dd"><summary data-s="serv"></summary><div class="pop" id="ddV"></div></details></nav><div class="r"><button class="lang" id="lang"></button><button class="bag" data-open></button></div></header>
+<div class="hg"><div><h1><span id="h1"></span><em id="h2"></em></h1><p id="hp"></p><a class="btn" href="#crave" data-s="choose"></a></div><div class="arch" id="arch"></div></div></div>
+<svg aria-hidden="true" class="drip" viewBox="0 0 1280 110" preserveAspectRatio="none"><path fill="#6B8035" d="M0 0V20V50a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V69a18 18 0 0 0 36 0V32c0-18 28-18 28 0V35a18 18 0 0 0 36 0V32c0-18 28-18 28 0V57a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V77a18 18 0 0 0 36 0V32c0-18 28-18 28 0V40a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V62a18 18 0 0 0 36 0V32c0-18 28-18 28 0V32a18 18 0 0 0 36 0V32c0-18 28-18 28 0V72a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V54a18 18 0 0 0 36 0V32c0-18 28-18 28 0V37a18 18 0 0 0 36 0V32c0-18 28-18 28 0V66a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V59a18 18 0 0 0 36 0V32c0-18 28-18 28 0V43a18 18 0 0 0 36 0V32c0-18 28-18 28 0V28a18 18 0 0 0 36 0V32c0-18 28-18 28 0V0Z"/></svg>
+<div class="ribbon" aria-hidden="true"><div id="rib"></div></div>
+<main><section class="crave" id="crave"><h2 data-s="crave"></h2><div class="cats" id="cats"></div></section>
+<section class="wishbox" id="wishbox"><h2 data-s="wishh"></h2>
+<button id="candle" type="button" aria-pressed="false">
+<svg class="wax" viewBox="0 0 200 340" aria-hidden="true">
+      <defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="86" x2="116" y1="0" y2="0"><stop offset="0" stop-color="#b0832a"/><stop offset=".45" stop-color="#ffeeb0"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
+      
+      <path d="M100 100C84 124 118 146 100 172S84 220 100 244S112 272 100 289" fill="none" stroke="url(#au)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M100 100C84 124 118 146 100 172S84 220 100 244S112 272 100 289" fill="none" stroke="#fff8d6" stroke-width="2" stroke-linecap="round" opacity=".8" transform="translate(-2 0)"/>
+      <path d="M100 98v-16" stroke="#6b4a1c" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#f4c6c8" stroke="#d99398" stroke-width="1.2" stroke-linejoin="round"><path d="M101 244c-14-18-36-16-34-2s22 12 34 2ZM101 244c14-18 36-16 34-2s-22 12-34 2Z"/><path d="M99 247c-4 14-12 24-22 30l11 1 2 9c8-12 12-24 12-38ZM104 247c4 14 12 24 22 30l-11 1-2 9c-8-12-11-26-11-38Z"/><circle cx="101" cy="244" r="6"/></g>
+      <path class="sp" style="animation-delay:0s" transform="translate(42 120) scale(1)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-0.7s" transform="translate(160 160) scale(0.8)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-1.3s" transform="translate(52 218) scale(0.6)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/><path class="sp" style="animation-delay:-1.8s" transform="translate(154 82) scale(0.55)" d="M0-10q1.5 8.500 10 10-8.500 1.5-10 10-1.500-8.500-10-10 8.500-1.500 10-10Z" fill="#d9ae4e"/>
+    </svg>
+<span class="glow2"></span><span class="fire"></span>
+<svg class="puff" viewBox="0 0 40 100" aria-hidden="true"><path class="smoke" d="M20 98c-12-14 12-24 0-40S30 30 20 14 24 6 22 2" fill="none" stroke="#b9bda8" stroke-width="2.5" stroke-linecap="round"/></svg>
+</button>
+<p id="wish" role="status"></p></section>
+<div class="scal" style="--k:#F6C9CF"></div>
+<section class="shelf" id="sweets"><div class="sh"><div><h2 data-s="tap"></h2><button class="all" id="all" data-s="all" hidden></button></div><p data-s="tapp"></p></div><div class="seas" id="seas" hidden></div><div class="g" id="grid"></div></section>
+<section class="own" id="design"><div class="ph"><div><img id="d1" alt="" loading="lazy"></div><div><img id="d2" alt="" loading="lazy"></div></div><div><h2 id="dt"></h2><p id="dp"></p><button class="btn" id="custom" data-s="send1"></button></div></section>
+<section class="ws" id="workshop"><h2 data-s="wsT"></h2><p data-s="wsP"></p>
+<form id="wsf"><label><span data-s="name"></span><input id="wsn" autocomplete="name"></label><label><span data-s="wsDay"></span><select id="wsd"></select></label><label><span data-s="wsWho"></span><select id="wsw"></select></label><label><span data-s="wsCake"></span><select id="wsc"></select></label></form>
+<a class="btn" id="wsb" target="_blank" rel="noopener" data-s="wsBtn"></a><p class="na" id="wsx" hidden></p></section>
+<section class="rev" id="reviews"><h2 data-s="revT"></h2><div id="revs"></div><a class="btn" id="revb" target="_blank" rel="noopener" data-s="revB"></a></section>
+<section class="how" id="kitchen"><h2 id="kt"></h2><ol id="steps"></ol></section></main>
+<footer id="find">
+<div class="fb"><img src="{{ asset('img/logo.png') }}" alt="Wish in Layers"><p data-s="place"></p></div>
+<div><h3 data-s="fBrowse"></h3><nav class="fn"><a href="#sweets" data-s="n1"></a><a href="#design" data-s="n2"></a><a href="#workshop" data-s="wsNav"></a><a href="#kitchen" data-s="n3"></a><a href="#reviews" data-s="revT"></a><a id="about2" href="{{ route('about') }}" data-s="about"></a></nav></div>
+<div class="fc"><h3 data-s="fTalk"></h3><bdi dir="ltr" id="tel"></bdi><div class="l" id="links"></div><a class="btn" id="wa" target="_blank" rel="noopener" data-s="wa"></a></div>
+<iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wish in Layers map"></iframe>
+</footer>
+<div class="bar" id="bar" hidden><span id="count"></span><button class="btn" data-open data-s="view"></button></div>
+<div id="chat"><div id="cbox" role="dialog" aria-label="Wish in Layers" hidden><div class="ch"><img src="{{ asset('img/logo.png') }}" alt=""><b dir="ltr">Wish in Layers</b><button type="button" id="cx">✕</button></div><div id="clog" aria-live="polite"></div><form id="cf"><input id="cm" autocomplete="off"><button data-s="cSend"></button></form></div>
+<button type="button" id="cfab" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 5C9 5 3 9.500 3 15.500c0 2.800 1.300 5.300 3.500 7.200L5 28l6.500-2.600c1.400.4 2.900.6 4.500.6 7 0 13-4.500 13-10.500S23 5 16 5Z"/><g fill="#1f9d55"><circle cx="10" cy="15" r="2"/><circle cx="16" cy="15" r="2"/><circle cx="22" cy="15" r="2"/></g></svg></button></div>
+<dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st" data-s="yours"></h2><button id="x">✕</button></div><p id="empty" data-s="empty"></p><p id="cust" hidden data-s="custl"></p><div id="lines"></div>
+<form id="f" novalidate><label><span data-s="name"></span><input id="name" autocomplete="name"></label><label><span data-s="date"></span><input type="date" id="date"></label>
+<div class="seg"><button type="button" data-h="0" aria-pressed="true" data-s="pick"></button><button type="button" data-h="1" aria-pressed="false" data-s="del"></button></div>
+<p class="note" data-s="dnote"></p><label id="al" hidden><span data-s="addr"></span><input id="addr" autocomplete="street-address"></label><label><span data-s="notes"></span><textarea id="notes" rows="3"></textarea></label>
+<p class="err" id="err" role="alert" hidden></p><a class="btn" id="send" target="_blank" rel="noopener" href="#" data-s="wa2"></a></form></dialog>
+<script>const D={{ Js::from($store) }},ABOUT={{ Js::from(route('about')) }};</script>
+<script src="{{ asset('assets/site.js') }}?v={{ filemtime(public_path('assets/site.js')) }}"></script></body></html>

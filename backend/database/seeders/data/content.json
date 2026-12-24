@@ -1,0 +1,1318 @@
+{
+ "settings": {
+  "hero": {
+   "line1": {
+    "ar": "نحنا منعمل عيدك.",
+    "en": "We make your birthday."
+   },
+   "line2": {
+    "ar": "إنت بس تمنّى",
+    "en": "Just make a wish"
+   },
+   "text": {
+    "ar": "كيك وكوكيز وحلويات، منحضّرها على طلبك بدده، الكورة.",
+    "en": "Cakes, cookies and sweets, made to order in Dedde, Koura."
+   },
+   "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1300"
+  },
+  "design": {
+   "title": {
+    "ar": "عجبتك كيكة؟ ابعتلنا ياها.",
+    "en": "Saw a cake you love? Send it."
+   },
+   "text": {
+    "ar": "ابعت الصورة والاسم اللي بدك ينكتب وعدد الأشخاص، ومنقلّك شو فينا نعمل.",
+    "en": "Share the photo, the name to write and the number of guests. We will tell you what we can do."
+   },
+   "image1": "https://images.pexels.com/photos/38330448/pexels-photo-38330448.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "image2": "https://images.pexels.com/photos/16966131/pexels-photo-16966131.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900"
+  },
+  "kitchen": {
+   "title": {
+    "ar": "من مطبخنا لطاولتك",
+    "en": "From our kitchen to your table"
+   },
+   "steps": [
+    {
+     "title": {
+      "ar": "بتختار",
+      "en": "You choose"
+     },
+     "text": {
+      "ar": "نقّي من الموجود أو ابعت تصميمك.",
+      "en": "Pick from the shelf or send your own design."
+     }
+    },
+    {
+     "title": {
+      "ar": "منتفق",
+      "en": "We agree"
+     },
+     "text": {
+      "ar": "النكهة والتاريخ والسعر، كله عالواتساب.",
+      "en": "Flavor, date and price, all on WhatsApp."
+     }
+    },
+    {
+     "title": {
+      "ar": "منخبز",
+      "en": "We bake"
+     },
+     "text": {
+      "ar": "إيدين نظيفة، أدوات نظيفة، وعلبة بتحمي الطلب.",
+      "en": "Clean hands, clean tools, and a box that protects it."
+     }
+    },
+    {
+     "title": {
+      "ar": "بتعيّد",
+      "en": "You celebrate"
+     },
+     "text": {
+      "ar": "استلم من دده أو منوصّلك.",
+      "en": "Pick up in Dedde or have it delivered."
+     }
+    }
+   ]
+  },
+  "contact": {
+   "whatsapp": "96170578475",
+   "instagram": "",
+   "facebook": "",
+   "map": "https://www.google.com/maps/place/9RJ4%2BG78+Wish+in+layers%D8%8C+%D8%AF%D8%AF%D9%87%E2%80%AD/data=!4m2!3m1!1s0x1521f10017a85031:0x4b1db12a577c1392",
+   "coords": "34.381288,35.805703"
+  },
+  "workshop": {
+   "available": true,
+   "day": "6",
+   "cakes": [
+    {
+     "ar": "ميني كيك",
+     "en": "Mini cake"
+    },
+    {
+     "ar": "كيك وسط",
+     "en": "Medium cake"
+    },
+    {
+     "ar": "قياس تاني",
+     "en": "Another size"
+    }
+   ]
+  },
+  "about": {
+   "title": {
+    "ar": "من نحنا",
+    "en": "About us"
+   },
+   "lead": {
+    "ar": "Wish in Layers محل حلويات بدده، الكورة، ووراه المهندسة الغذائية نينار زينة.",
+    "en": "Wish in Layers is a sweets shop in Dedde, Koura, run by food engineer Ninar Zeineh."
+   },
+   "title1": {
+    "ar": "غذاء نظيف",
+    "en": "Clean food"
+   },
+   "text1": {
+    "ar": "نينار مهندسة غذائية، وبتهتم بالغذاء اللي بتقدّمه: إيدين نظيفة، أدوات نظيفة، وعلبة بتحمي الطلب.",
+    "en": "Ninar is a food engineer who cares about what she serves: clean hands, clean tools, and a box that protects your order."
+   },
+   "title2": {
+    "ar": "شو منقدّم",
+    "en": "What we offer"
+   },
+   "list": [
+    {
+     "ar": "كيك وحلويات على الطلب",
+     "en": "Cakes and sweets made to order"
+    },
+    {
+     "ar": "بوكسات تزيين",
+     "en": "Decorating boxes"
+    },
+    {
+     "ar": "حلو كاسات لأعياد الميلاد",
+     "en": "Dessert cups for birthdays"
+    },
+    {
+     "ar": "شموع",
+     "en": "Candles"
+    },
+    {
+     "ar": "استلام من دده أو توصيل ضمن الكورة",
+     "en": "Pickup in Dedde or delivery within Koura"
+    }
+   ]
+  },
+  "labels": {
+   "cSend": {
+    "ar": "ابعت",
+    "en": "Send"
+   },
+   "fBrowse": {
+    "ar": "تصفّح",
+    "en": "Explore"
+   },
+   "fTalk": {
+    "ar": "تواصل معنا",
+    "en": "Get in touch"
+   },
+   "serv": {
+    "ar": "الخدمات",
+    "en": "Services"
+   },
+   "revT": {
+    "ar": "آراء الزبائن",
+    "en": "What customers say"
+   },
+   "revB": {
+    "ar": "التقييمات على غوغل",
+    "en": "Reviews on Google"
+   },
+   "wsNav": {
+    "ar": "الورشة",
+    "en": "Workshop"
+   },
+   "wsT": {
+    "ar": "ورشة تزيين الكيك",
+    "en": "Cake decorating workshop"
+   },
+   "wsP": {
+    "ar": "احجز محلّك، تعا زيّن الكيك تبعك عنا، وخدها معك عالبيت. منأكّدلك الحجز عالواتساب.",
+    "en": "Book a spot, decorate your cake with us and take it home. We confirm your booking on WhatsApp."
+   },
+   "wsDay": {
+    "ar": "أي يوم؟",
+    "en": "Which day?"
+   },
+   "wsWho": {
+    "ar": "كم شخص؟",
+    "en": "How many people?"
+   },
+   "wsCake": {
+    "ar": "أي كيك؟",
+    "en": "Which cake?"
+   },
+   "wsBtn": {
+    "ar": "احجز عالواتساب",
+    "en": "Book on WhatsApp"
+   },
+   "about": {
+    "ar": "من نحنا",
+    "en": "About us"
+   },
+   "dnote": {
+    "ar": "التوصيل حالياً ضمن الكورة فقط.",
+    "en": "Delivery is currently within Koura only."
+   },
+   "wishh": {
+    "ar": "قبل ما تطلب، تمنّى",
+    "en": "Before you order, make a wish"
+   },
+   "n1": {
+    "ar": "الحلويات",
+    "en": "Sweets"
+   },
+   "n2": {
+    "ar": "تصميمك",
+    "en": "Your design"
+   },
+   "n3": {
+    "ar": "مطبخنا",
+    "en": "Our kitchen"
+   },
+   "choose": {
+    "ar": "نقّي حلوياتك",
+    "en": "Choose your sweets"
+   },
+   "crave": {
+    "ar": "شو جايي ع بالك؟",
+    "en": "What are you craving?"
+   },
+   "tap": {
+    "ar": "اكبس عاللي بتحبه",
+    "en": "Tap what you love"
+   },
+   "tapp": {
+    "ar": "ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.",
+    "en": "Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there."
+   },
+   "all": {
+    "ar": "فرجيني الكل",
+    "en": "Show all"
+   },
+   "send1": {
+    "ar": "ابعتلنا تصميمك",
+    "en": "Send us your design"
+   },
+   "place": {
+    "ar": "دده، الكورة",
+    "en": "Dedde, Koura"
+   },
+   "wa": {
+    "ar": "اطلب عالواتساب",
+    "en": "Order on WhatsApp"
+   },
+   "view": {
+    "ar": "شوف الطلب",
+    "en": "View order"
+   },
+   "yours": {
+    "ar": "طلبك",
+    "en": "Your order"
+   },
+   "empty": {
+    "ar": "بعد ما ضفت شي. اكبس + على اللي بتحبه.",
+    "en": "Nothing here yet. Tap + on what you love."
+   },
+   "custl": {
+    "ar": "تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.",
+    "en": "Custom design: attach your photo in WhatsApp once it opens."
+   },
+   "name": {
+    "ar": "الاسم",
+    "en": "Name"
+   },
+   "date": {
+    "ar": "لأي تاريخ؟",
+    "en": "For which date?"
+   },
+   "pick": {
+    "ar": "استلام من المحل",
+    "en": "Pickup"
+   },
+   "del": {
+    "ar": "توصيل",
+    "en": "Delivery"
+   },
+   "addr": {
+    "ar": "عنوان التوصيل",
+    "en": "Delivery address"
+   },
+   "notes": {
+    "ar": "النكهة، الكتابة، عدد الأشخاص، حساسية",
+    "en": "Flavor, writing, number of guests, allergies"
+   },
+   "wa2": {
+    "ar": "افتح الطلب بالواتساب",
+    "en": "Open order in WhatsApp"
+   },
+   "bag": {
+    "ar": "الطلب",
+    "en": "Order"
+   },
+   "soon": {
+    "ar": "الصورة قريبًا",
+    "en": "Photo coming soon"
+   },
+   "na": {
+    "ar": "مش متوفر هلّق",
+    "en": "Not available now"
+   },
+   "mapL": {
+    "ar": "الخريطة",
+    "en": "Map"
+   },
+   "callL": {
+    "ar": "اتصل",
+    "en": "Call"
+   },
+   "made": {
+    "ar": "على طلبك",
+    "en": "Made to order"
+   },
+   "svCustom": {
+    "ar": "تصميم كيك خاص",
+    "en": "Custom cake design"
+   },
+   "svBox": {
+    "ar": "بوكسات التزيين",
+    "en": "Decorating boxes"
+   },
+   "svGlass": {
+    "ar": "حلو الكاسات لأعياد الميلاد",
+    "en": "Dessert cups for birthdays"
+   },
+   "svDel": {
+    "ar": "توصيل ضمن الكورة أو استلام",
+    "en": "Delivery (Koura) or pickup"
+   },
+   "candleLit": {
+    "ar": "تمنّى أمنية… واكبس عالشمعة",
+    "en": "Make a wish… and tap the candle"
+   },
+   "candleOut": {
+    "ar": "انطفت! اكبس كمان مرة لتضويها",
+    "en": "Out! Tap again to relight"
+   },
+   "chatHi": {
+    "ar": "أهلا! اكتب رسالتك وابعتها.",
+    "en": "Hi! Write your message and send it."
+   },
+   "chatPh": {
+    "ar": "اكتب هون…",
+    "en": "Write here…"
+   },
+   "errNone": {
+    "ar": "ضيف صنف واحد عالقليلة.",
+    "en": "Add at least one sweet first."
+   },
+   "errDate": {
+    "ar": "اختار التاريخ أول.",
+    "en": "Pick a date first."
+   },
+   "msgOrder": {
+    "ar": "مرحبا Wish in Layers، بدي اطلب:",
+    "en": "Hello Wish in Layers, I would like to order:"
+   },
+   "msgCustom": {
+    "ar": "تصميم خاص (رح رفق الصورة)",
+    "en": "A custom design (I will attach the photo)"
+   },
+   "msgWs": {
+    "ar": "مرحبا Wish in Layers، بدي احجز ورشة التزيين:",
+    "en": "Hello Wish in Layers, I would like to book the decorating workshop:"
+   },
+   "back": {
+    "ar": "الرئيسية",
+    "en": "Home"
+   }
+  }
+ },
+ "seasons": [
+  {
+   "key": "summer",
+   "name": {
+    "ar": "صيفي",
+    "en": "Summer"
+   },
+   "icon": "sun",
+   "active": false
+  },
+  {
+   "key": "winter",
+   "name": {
+    "ar": "شتوي",
+    "en": "Winter"
+   },
+   "icon": "snow",
+   "active": false
+  },
+  {
+   "key": "ramadan",
+   "name": {
+    "ar": "رمضان",
+    "en": "Ramadan"
+   },
+   "icon": "moon",
+   "active": false
+  }
+ ],
+ "categories": [
+  {
+   "key": "cake",
+   "name": {
+    "ar": "كيك وبيرثدي كيك",
+    "en": "Cakes"
+   },
+   "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "available": true
+  },
+  {
+   "key": "special",
+   "name": {
+    "ar": "حلويات Wish in Layers",
+    "en": "Wish in Layers specials"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "mini",
+   "name": {
+    "ar": "ميني كيك",
+    "en": "Mini cakes"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "slice",
+   "name": {
+    "ar": "قطع كيك",
+    "en": "Cake slices"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "roll",
+   "name": {
+    "ar": "سويس رول",
+    "en": "Swiss roll"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "cheese",
+   "name": {
+    "ar": "تشيز كيك",
+    "en": "Cheesecake"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "glass",
+   "name": {
+    "ar": "حلو الكاسات",
+    "en": "Dessert cups"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "cup",
+   "name": {
+    "ar": "كب كيك",
+    "en": "Cupcakes"
+   },
+   "image": "https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "available": true
+  },
+  {
+   "key": "pops",
+   "name": {
+    "ar": "كيك بوبس",
+    "en": "Cake pops"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "brownie",
+   "name": {
+    "ar": "براونيز",
+    "en": "Brownies"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "cookie",
+   "name": {
+    "ar": "كوكيز",
+    "en": "Cookies"
+   },
+   "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "available": true
+  },
+  {
+   "key": "tart",
+   "name": {
+    "ar": "تارت",
+    "en": "Tarts"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "box",
+   "name": {
+    "ar": "بوكسات التزيين",
+    "en": "Decorating boxes"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "arabic",
+   "name": {
+    "ar": "حلاوة الجبن وبقلاوة",
+    "en": "Halawet el jibn & baklava"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "bulbul",
+   "name": {
+    "ar": "عش البلبل",
+    "en": "Ush el bulbul"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "harisa",
+   "name": {
+    "ar": "هريسة (نمورة)",
+    "en": "Harissa (nammoura)"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "maamoul",
+   "name": {
+    "ar": "معمول مدّ",
+    "en": "Maamoul mad"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "petit",
+   "name": {
+    "ar": "بيتي فور",
+    "en": "Petits fours"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "protein",
+   "name": {
+    "ar": "حلويات هاي بروتين",
+    "en": "High-protein sweets"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "sugarfree",
+   "name": {
+    "ar": "حلويات بلا سكر",
+    "en": "Sugar-free sweets"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "deco",
+   "name": {
+    "ar": "زينة وشموع",
+    "en": "Toppers & candles"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "sprinkles",
+   "name": {
+    "ar": "سبرنكلز",
+    "en": "Sprinkles"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "winter",
+   "name": {
+    "ar": "حلويات الشتوية",
+    "en": "Winter sweets"
+   },
+   "image": "",
+   "available": true,
+   "seasons": [
+    "winter"
+   ]
+  },
+  {
+   "key": "summer",
+   "name": {
+    "ar": "حلويات الصيفية",
+    "en": "Summer sweets"
+   },
+   "image": "",
+   "available": true,
+   "seasons": [
+    "summer"
+   ]
+  },
+  {
+   "key": "eclair",
+   "name": {
+    "ar": "إكلير",
+    "en": "Éclairs"
+   },
+   "image": "",
+   "available": false
+  },
+  {
+   "key": "donut",
+   "name": {
+    "ar": "دونات",
+    "en": "Donuts"
+   },
+   "image": "",
+   "available": false
+  },
+  {
+   "key": "ramadan",
+   "name": {
+    "ar": "حلويات رمضان",
+    "en": "Ramadan sweets"
+   },
+   "image": "",
+   "available": true,
+   "seasons": [
+    "ramadan"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "name": {
+    "ar": "كيكة الحفلة الملوّنة",
+    "en": "Sprinkle party cake"
+   },
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/9405269/pexels-photo-9405269.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1100",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كيكة عيد ميلاد بالكريمة",
+    "en": "Piped birthday cake"
+   },
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/29192489/pexels-photo-29192489.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كيكة الفريز",
+    "en": "Strawberry cake"
+   },
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/32825146/pexels-photo-32825146.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كب كيك شوكولا",
+    "en": "Chocolate cupcakes"
+   },
+   "category": "cup",
+   "image": "https://images.pexels.com/photos/8625932/pexels-photo-8625932.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كيكة زهري وذهبي",
+    "en": "Pink and gold cake"
+   },
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كيكة كراميل وجوز",
+    "en": "Caramel walnut cake"
+   },
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/14719702/pexels-photo-14719702.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كب كيك بالكريمة",
+    "en": "Golden swirl cupcakes"
+   },
+   "category": "cup",
+   "image": "https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كيكة فريز صغيرة",
+    "en": "Mini strawberry cream cake"
+   },
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/32397279/pexels-photo-32397279.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كيكة الأمنية",
+    "en": "Daisy wish cake"
+   },
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "سويس رول",
+    "en": "Swiss roll"
+   },
+   "category": "roll",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "كيك بوبس",
+    "en": "Cake pops"
+   },
+   "category": "pops",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "براونيز",
+    "en": "Brownies"
+   },
+   "category": "brownie",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "كوكيز عادي",
+    "en": "Classic cookies"
+   },
+   "category": "cookie",
+   "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true,
+   "featured": true
+  },
+  {
+   "name": {
+    "ar": "كوكيز بلا سكر",
+    "en": "Sugar-free cookies"
+   },
+   "category": "cookie",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "جينجر كوكيز (زنجبيل وقرفة)",
+    "en": "Ginger cinnamon cookies"
+   },
+   "category": "cookie",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "بوكس تزيين الكوكيز",
+    "en": "Cookie decorating box"
+   },
+   "category": "box",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "بوكس تزيين كاسات الكيك",
+    "en": "Cake cup decorating box"
+   },
+   "category": "box",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "حلاوة الجبن",
+    "en": "Halawet el jibn"
+   },
+   "category": "arabic",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "بقلاوة كاجو",
+    "en": "Cashew baklava"
+   },
+   "category": "arabic",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "بقلاوة جوز",
+    "en": "Walnut baklava"
+   },
+   "category": "arabic",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "بقلاوة فستق",
+    "en": "Pistachio baklava"
+   },
+   "category": "arabic",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "عش البلبل العادي",
+    "en": "Classic ush el bulbul"
+   },
+   "category": "bulbul",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "عش البلبل بالقشطة",
+    "en": "Ush el bulbul with ashta"
+   },
+   "category": "bulbul",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "عش البلبل كاجو وورد وفستق",
+    "en": "Cashew, rose and pistachio ush el bulbul"
+   },
+   "category": "bulbul",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "بيتي فور شوكولا",
+    "en": "Chocolate petits fours"
+   },
+   "category": "petit",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "بيتي فور لوز",
+    "en": "Almond petits fours"
+   },
+   "category": "petit",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "سابليه",
+    "en": "Sablé"
+   },
+   "category": "petit",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "بيتي فور صبّ",
+    "en": "Piped petits fours"
+   },
+   "category": "petit",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "زينة كيك (غير قابلة للأكل)",
+    "en": "Cake toppers (not edible)"
+   },
+   "category": "deco",
+   "image": "",
+   "available": false,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "شموع",
+    "en": "Candles"
+   },
+   "category": "deco",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك ملفوف",
+    "en": "Rolled cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك عادي",
+    "en": "Plain cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك فانيلا",
+    "en": "Vanilla cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك شوكولا",
+    "en": "Chocolate cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك ميكس",
+    "en": "Mixed cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك فواكه",
+    "en": "Fruit cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "ميني كيك لشخصين (تزيين أو كتابة بسيطة)",
+    "en": "Mini cake for two (simple decoration or writing)"
+   },
+   "category": "mini",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "ميني تارت",
+    "en": "Mini tart"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "تارت",
+    "en": "Tart"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "تارت مربى (حجار القلعة)",
+    "en": "Jam tart (hjar el al3a)"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "تارت شوكولا وكراميل",
+    "en": "Chocolate caramel tart"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "هريسة (نمورة) باللوز",
+    "en": "Harissa (nammoura) with almonds"
+   },
+   "category": "harisa",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "هريسة (نمورة) بالفستق الحلبي",
+    "en": "Harissa (nammoura) with pistachios"
+   },
+   "category": "harisa",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "معمول مدّ بالتمر",
+    "en": "Date maamoul mad"
+   },
+   "category": "maamoul",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "معمول مدّ بالجوز",
+    "en": "Walnut maamoul mad"
+   },
+   "category": "maamoul",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "معمول مدّ بالقشطة والفستق الحلبي",
+    "en": "Ashta and pistachio maamoul mad"
+   },
+   "category": "maamoul",
+   "image": "",
+   "available": false,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "إكلير",
+    "en": "Éclair"
+   },
+   "category": "eclair",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "دونات",
+    "en": "Donuts"
+   },
+   "category": "donut",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "عوّامة",
+    "en": "Awwameh"
+   },
+   "category": "ramadan",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "مشبّك",
+    "en": "Mshabbak"
+   },
+   "category": "ramadan",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "زنود الست",
+    "en": "Znoud el sit"
+   },
+   "category": "ramadan",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "طبقات بيستاشيو وشوكولا",
+    "en": "Pistachio and chocolate layers"
+   },
+   "category": "special",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "حلو محشي شوكولا بيضا وسودا",
+    "en": "White and dark chocolate filled dessert"
+   },
+   "category": "special",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "تشيز كيك",
+    "en": "Cheesecake"
+   },
+   "category": "cheese",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "تيراميسو",
+    "en": "Tiramisu"
+   },
+   "category": "cheese",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "كاسات كيك",
+    "en": "Cake cups"
+   },
+   "category": "glass",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "كاسات كاسترد",
+    "en": "Custard cups"
+   },
+   "category": "glass",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "كاسات جيلي",
+    "en": "Jelly cups"
+   },
+   "category": "glass",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "سبرنكلز",
+    "en": "Sprinkles"
+   },
+   "category": "sprinkles",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "حلويات هاي بروتين",
+    "en": "High-protein sweets"
+   },
+   "category": "protein",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "حلويات بلا سكر",
+    "en": "Sugar-free sweets"
+   },
+   "category": "sugarfree",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "سينابون",
+    "en": "Cinnabon rolls"
+   },
+   "category": "winter",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "كيكة القرفة",
+    "en": "Cinnamon cake"
+   },
+   "category": "winter",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "براونيز مع بوظة",
+    "en": "Brownies with ice cream"
+   },
+   "category": "summer",
+   "image": "",
+   "available": true,
+   "featured": false
+  },
+  {
+   "name": {
+    "ar": "كيك بقلبه بوظة",
+    "en": "Ice cream filled cake"
+   },
+   "category": "summer",
+   "image": "",
+   "available": true,
+   "featured": false
+  }
+ ],
+ "reviews": []
+}

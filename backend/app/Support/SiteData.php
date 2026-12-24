@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\Review;
+use App\Models\Season;
+use App\Models\Setting;
+
+/** بيجمّع محتوى الموقع بنفس شكل store.json القديم، حتى يضل الديزاين متل ما هو. */
+class SiteData
+{
+    public static function store(): array
+    {
+        $settings = Setting::pluck('value', 'key');
+        foreach (['hero' => ['image'], 'design' => ['image1', 'image2']] as $section => $images) {
+            $value = $settings[$section] ?? [];
+            foreach ($images as $image) {
+                $value[$image] = Images::url($value[$image] ?? '');
+            }
+            $settings[$section] = $value;
+        }
+
+        return [
+            ...$settings->except('about'),
+            'seasons' => Season::ordered()->get()->map(fn (Season $s) => [
+                'key' => $s->key,
+                'name' => $s->name,
+                'active' => $s->active,
+                'color' => $s->iconData()['color'],
+                'icon' => $s->iconData()['path'],
+            ])->all(),
+            'categories' => Category::with('seasons')->ordered()->get()->map(fn (Category $c) => [
+                'key' => $c->key,
+                'name' => $c->name,
+                'image' => $c->imageUrl(),
+                'available' => $c->isOrderable(),
+                'seasons' => $c->seasons->pluck('key')->all(),
+            ])->all(),
+            'products' => Product::with(['seasons', 'category.seasons'])->ordered()->get()->map(fn (Product $p) => [
+                'name' => $p->name,
+                'category' => $p->category->key,
+                'image' => $p->imageUrl(),
+                'available' => $p->isOrderable(),
+                'featured' => $p->featured,
+                'seasons' => ($p->seasons->isEmpty() ? $p->category->seasons : $p->seasons)->pluck('key')->all(),
+            ])->all(),
+            'reviews' => Review::latest()->latest('id')->get(['name', 'text'])->toArray(),
+        ];
+    }
+}

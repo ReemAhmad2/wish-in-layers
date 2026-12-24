@@ -1,0 +1,49 @@
+const $=i=>document.getElementById(i),csrf=document.querySelector('meta[name=csrf-token]').content;
+let timer;
+function toast(text,bad){const t=$('toast');t.textContent=text;t.className='on'+(bad?' bad':'');clearTimeout(timer);timer=setTimeout(()=>t.className='',bad?5000:1600)}
+
+// مفاتيح وحلقات بتنحفظ فوراً، وإذا ما انحفظت بترجع متل ما كانت
+async function save(el,on){
+  const body={on};if(el.dataset.field)body.field=el.dataset.field;
+  const r=await fetch(el.dataset.toggle,{method:'PATCH',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify(body)}).catch(()=>null);
+  if(r?.ok)return toast('انحفظ'),true;
+  toast(r&&[401,419].includes(r.status)?'خلصت الجلسة. حدّث الصفحة وادخل من جديد.':'ما انحفظ. تأكد من الإنترنت وجرّب كمان مرة.',true);return false;
+}
+document.addEventListener('change',async e=>{const el=e.target;if(!el.matches('input[data-toggle]'))return;el.disabled=true;if(!await save(el,el.checked))el.checked=!el.checked;el.disabled=false;el.focus();filter()});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-toggle]');
+  if(b){const on=b.getAttribute('aria-pressed')!=='true';b.disabled=true;b.setAttribute('aria-pressed',on);if(!await save(b,on))b.setAttribute('aria-pressed',!on);b.disabled=false;b.focus();return}
+  if(e.target.closest('[data-drop]'))e.target.closest('.item').remove();
+  const add=e.target.closest('[data-add]');
+  if(add){const l=add.closest('[data-list]'),rows=l.querySelector('[data-rows]');rows.insertAdjacentHTML('beforeend',l.querySelector('template').innerHTML.replaceAll('__i__','n'+Date.now()));rows.lastElementChild.querySelector('input').focus()}
+});
+document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.confirm&&!confirm(f.dataset.confirm)){e.preventDefault();return}if(f.dataset.busy){e.preventDefault();toast('عم نجهّز الصورة، ثانية…')}});
+
+// الصورة بتتصغّر بالمتصفح قبل الرفع: أسرع عالموبايل، وبتضل تحت حد الاستضافة
+document.querySelectorAll('[data-photo]').forEach(box=>{
+  const input=box.querySelector('input[type=file]'),img=box.querySelector('img');
+  input.onchange=async()=>{
+    let file=input.files[0];if(!file)return;
+    const form=input.form;form.dataset.busy=1;
+    try{
+      const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+      if(k<1||file.size>1.2e6){
+        const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+        const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+        const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86)),d=new DataTransfer();file=new File([blob],'photo.jpg',{type:'image/jpeg'});d.items.add(file);input.files=d.files;
+      }
+      img.src=URL.createObjectURL(file);img.hidden=false;box.querySelector('.frame span').hidden=true;
+      const rm=box.querySelector('[type=checkbox]');if(rm)rm.checked=false;
+    }catch{input.value='';toast('ما قدرنا نفتح هالصورة. جرّب JPG أو PNG.',true)}
+    delete form.dataset.busy;
+  };
+});
+
+function filter(){
+  if(!$('q'))return;const q=$('q').value.trim().toLowerCase(),show=$('show').value;let any=false;
+  document.querySelectorAll('.group').forEach(g=>{let n=0;
+    g.querySelectorAll('.row').forEach(r=>{const ok=r.dataset.name.includes(q)&&(show!=='photo'||r.dataset.photoMissing==='1')&&(show!=='off'||!r.querySelector('.avail input').checked);r.hidden=!ok;n+=ok});
+    g.hidden=(q||show)&&!n;any||=!g.hidden});
+  $('none').hidden=any;
+}
+if($('q')){$('q').oninput=$('show').onchange=filter;$('jump').onchange=e=>{const g=$(e.target.value);if(g){$('q').value=$('show').value='';filter();g.scrollIntoView({behavior:'smooth'})}e.target.value=''}}

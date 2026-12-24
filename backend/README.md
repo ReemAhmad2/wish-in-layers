@@ -1,0 +1,44 @@
+# Wish in Layers: الموقع والداشبورد (Laravel)
+
+نفس ديزاين الموقع، بس كل المحتوى من قاعدة البيانات وبيتعدّل من `/admin`.
+
+## تشغيل محلي
+
+بدك PHP 8.3 أو أحدث و Composer. ما في داعي لـ Node.
+
+```bash
+cd backend
+composer setup
+php artisan site:admin
+php artisan serve
+```
+
+- الموقع: http://localhost:8000
+- الداشبورد: http://localhost:8000/admin
+
+`composer setup` بينشئ الداتابيز (SQLite) وبيعبّيها بكل محتوى الموقع. `site:admin` بيعمل حساب الدخول، أو بيغيّر كلمة سره.
+
+## المحتوى (Seeder)
+
+كل شي موجود بـ `database/seeders/data/content.json`: الأقسام، الأصناف، المواسم، وكل النصوص عربي وإنكليزي.
+إعادة `php artisan db:seed` ما بتمسح تعديلات العميل. `migrate:fresh --seed` بتمسح كل شي وبترجع من الأول.
+
+## كيف بيتحدد «متوفر»
+
+الصنف بينطلب إذا: الصنف متوفر، وقسمه متوفر، والموسم مضوّى (إذا إله موسم أو قسمه إله موسم).
+إذا إله أكتر من موسم، بيكفي واحد منهم يكون مضوّى.
+
+## على الاستضافة
+
+1. وجّه الدومين على مجلد `backend/public`.
+2. بملف `.env`: `APP_ENV=production` و `APP_DEBUG=false` و `APP_URL` و بيانات MySQL (`DB_CONNECTION=mysql`...).
+3. `composer install --no-dev` ثم `php artisan key:generate` ثم `php artisan migrate --seed --force` ثم `php artisan site:admin`.
+4. لازم السيرفر يقدر يكتب على `storage` و `bootstrap/cache` و `public/uploads`.
+
+الصور المرفوعة بتنحفظ بـ `public/uploads` ومش جزء من git، فخود منها نسخة احتياطية مع الداتابيز.
+
+## الاختبارات
+
+```bash
+php artisan test
+```

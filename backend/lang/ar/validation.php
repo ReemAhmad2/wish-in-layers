@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'required' => 'عبّي «:attribute».',
+    'email' => '«:attribute» مش إيميل صحيح.',
+    'image' => '«:attribute» لازم تكون صورة.',
+    'mimes' => '«:attribute» لازم تكون JPG أو PNG أو WebP.',
+    'uploaded' => 'ما قدرنا نرفع «:attribute». جرّب صورة أصغر.',
+    'url' => '«:attribute» لازم يكون رابط بيبلش بـ https://',
+    'regex' => 'تأكد من «:attribute»، مش مكتوب صح.',
+    'exists' => '«:attribute» مش موجود.',
+    'in' => 'اختار «:attribute» من اللائحة.',
+    'boolean' => 'قيمة «:attribute» غلط.',
+    'array' => 'قيمة «:attribute» غلط.',
+    'string' => 'قيمة «:attribute» غلط.',
+    'confirmed' => 'كلمتين السر مش متل بعض.',
+    'current_password' => 'كلمة السر الحالية غلط.',
+    'max' => [
+        'string' => '«:attribute» طويل كتير، أقصى شي :max حرف.',
+        'file' => '«:attribute» كبيرة كتير.',
+        'array' => 'أقصى شي :max بـ «:attribute».',
+    ],
+    'min' => ['string' => '«:attribute» لازم يكون :min أحرف عالقليلة.'],
+    'attributes' => [
+        'name.ar' => 'الاسم بالعربي',
+        'name.en' => 'الاسم بالإنكليزي',
+        'name' => 'الاسم',
+        'text' => 'الرأي',
+        'category_id' => 'القسم',
+        'image' => 'الصورة',
+        'icon' => 'الرمز',
+        'email' => 'الإيميل',
+        'password' => 'كلمة السر',
+        'current_password' => 'كلمة السر الحالية',
+    ],
+];

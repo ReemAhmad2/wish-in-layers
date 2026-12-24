@@ -1,0 +1,218 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\Season;
+use App\Models\Setting;
+use App\Models\User;
+use App\Support\SiteData;
+use Database\Seeders\ContentSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class SiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(ContentSeeder::class);
+    }
+
+    private function admin(): static
+    {
+        return $this->actingAs(User::factory()->create());
+    }
+
+    private function onSite(string $english): array
+    {
+        return collect(SiteData::store()['products'])->firstWhere('name.en', $english);
+    }
+
+    /** المحتوى والمتوفر بالموقع الجديد لازم يكون متل store.json القديم تماماً. */
+    public function test_seeded_site_matches_the_old_store_json(): void
+    {
+        if (! is_file($path = base_path('../store.json'))) {
+            $this->markTestSkipped('The old static site is gone.');
+        }
+        $old = json_decode(file_get_contents($path), true);
+        $new = SiteData::store();
+
+        foreach (['hero', 'design', 'kitchen'] as $section) {
+            $this->assertEquals($old[$section], $new[$section]);
+        }
+        $pick = fn ($rows, $keys) => array_map(fn ($r) => array_intersect_key($r, array_flip($keys)), $rows);
+        $this->assertEquals($old['categories'], $pick($new['categories'], ['key', 'name', 'image', 'available']));
+        $this->assertEquals($pick($old['products'], ['name', 'category', 'image']), $pick($new['products'], ['name', 'category', 'image']));
+
+        $closed = collect($old['categories'])->where('available', false)->pluck('key');
+        foreach ($old['products'] as $i => $product) {
+            $this->assertSame($product['available'] && ! $closed->contains($product['category']), $new['products'][$i]['available']);
+            $this->assertSame((bool) $product['image'], $new['products'][$i]['featured']);
+        }
+    }
+
+    public function test_every_editable_text_is_seeded(): void
+    {
+        foreach (config('site.content') as $section => $schema) {
+            $this->assertEqualsCanonicalizing(array_keys($schema['fields']), array_keys(Setting::section($section)), $section);
+        }
+    }
+
+    public function test_seeding_again_keeps_the_clients_edits(): void
+    {
+        Product::first()->update(['name' => ['ar' => 'جديد', 'en' => 'New']]);
+        Setting::find('hero')->update(['value' => ['line1' => ['ar' => 'غير', 'en' => 'Other']]]);
+        $count = Product::count();
+
+        $this->seed(ContentSeeder::class);
+
+        $this->assertSame($count, Product::count());
+        $this->assertSame('New', Product::first()->name['en']);
+        $this->assertSame('Other', Setting::section('hero')['line1']['en']);
+        $this->assertArrayHasKey('line2', Setting::section('hero'));
+    }
+
+    public function test_public_pages_load(): void
+    {
+        $this->get('/')->assertOk()->assertSee('const D=', false);
+        $this->get('/about')->assertOk();
+        $this->get('/about.html')->assertRedirect('/about');
+    }
+
+    public function test_dashboard_needs_login(): void
+    {
+        $this->get('/admin/products')->assertRedirect('/admin/login');
+        $this->patchJson('/admin/toggle/product/1', ['field' => 'available', 'on' => false])->assertUnauthorized();
+        $this->put('/admin/content/hero')->assertRedirect('/admin/login');
+    }
+
+    /** مجلد بـ public بنفس اسم رابط بيخلّي السيرفر يرجّع 404 بدل الصفحة. */
+    public function test_public_folders_do_not_shadow_routes(): void
+    {
+        foreach (['admin', 'about'] as $path) {
+            $this->assertFileDoesNotExist(public_path($path));
+        }
+    }
+
+    public function test_login_works_and_is_rate_limited(): void
+    {
+        User::factory()->create(['email' => 'a@example.com', 'password' => 'right-password']);
+        $this->post('/admin/login', ['email' => 'a@example.com', 'password' => 'right-password'])->assertRedirect('/admin/products');
+        $this->post('/admin/logout')->assertRedirect('/admin/login');
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/admin/login', ['email' => 'a@example.com', 'password' => 'wrong']);
+        }
+        $this->post('/admin/login', ['email' => 'a@example.com', 'password' => 'right-password'])->assertSessionHasErrors('email');
+        $this->assertGuest();
+    }
+
+    public function test_every_dashboard_page_loads(): void
+    {
+        $this->admin();
+        $pages = ['products', 'products/home', 'products/create', 'products/1/edit', 'categories', 'categories/create', 'categories/1/edit', 'seasons', 'seasons/create', 'seasons/1/edit', 'reviews', 'password'];
+        foreach (array_keys(config('site.content')) as $section) {
+            $pages[] = "content/$section";
+        }
+        foreach ($pages as $page) {
+            $this->get("/admin/$page")->assertOk();
+        }
+        $this->get('/admin/content/nope')->assertNotFound();
+    }
+
+    public function test_availability_switches(): void
+    {
+        $cookie = Product::where('name->en', 'Classic cookies')->first();
+        $this->assertTrue($this->onSite('Classic cookies')['available']);
+
+        $this->admin()->patchJson("/admin/toggle/product/{$cookie->id}", ['field' => 'available', 'on' => false])->assertOk();
+        $this->assertFalse($this->onSite('Classic cookies')['available']);
+        $this->patchJson("/admin/toggle/product/{$cookie->id}", ['field' => 'category_id', 'on' => true])->assertUnprocessable();
+    }
+
+    public function test_lighting_a_season_opens_its_products(): void
+    {
+        $winter = Season::where('key', 'winter')->first();
+        $this->assertFalse($this->onSite('Cinnamon cake')['available']);
+
+        $this->admin()->patchJson("/admin/toggle/season/{$winter->id}", ['on' => true])->assertOk();
+        $this->assertTrue($this->onSite('Cinnamon cake')['available']);
+        $this->assertFalse($this->onSite('Ice cream filled cake')['available']);
+        $this->assertSame(['winter'], $this->onSite('Cinnamon cake')['seasons']);
+
+        // صنف بقسم عادي، صار صيفي والصيف مطفي
+        $cookie = Product::where('name->en', 'Classic cookies')->first();
+        $summer = Season::where('key', 'summer')->first();
+        $this->patchJson("/admin/toggle/product/{$cookie->id}/season/{$summer->id}", ['on' => true])->assertOk();
+        $this->assertFalse($this->onSite('Classic cookies')['available']);
+        // وإذا كمان شتوي، بيرجع متوفر
+        $this->patchJson("/admin/toggle/product/{$cookie->id}/season/{$winter->id}", ['on' => true])->assertOk();
+        $this->assertTrue($this->onSite('Classic cookies')['available']);
+    }
+
+    public function test_product_create_replace_photo_and_delete(): void
+    {
+        Storage::fake('uploads');
+        $this->admin();
+        $category = Category::where('key', 'cookie')->first();
+        $data = ['name' => ['ar' => 'كوكيز تجربة', 'en' => ''], 'category_id' => $category->id, 'available' => 1];
+
+        $this->post('/admin/products', $data + ['image' => UploadedFile::fake()->image('a.jpg')])->assertSessionHasNoErrors();
+        $product = Product::latest('id')->first();
+        $first = $product->image;
+        Storage::disk('uploads')->assertExists(substr($first, 8));
+        $this->assertStringContainsString('/uploads/', $product->imageUrl());
+
+        $this->put("/admin/products/{$product->id}", $data + ['image' => UploadedFile::fake()->image('b.png')])->assertSessionHasNoErrors();
+        Storage::disk('uploads')->assertMissing(substr($first, 8));
+
+        $this->put("/admin/products/{$product->id}", $data + ['image' => UploadedFile::fake()->create('x.php', 5, 'application/x-php')])->assertSessionHasErrors('image');
+
+        $this->delete("/admin/products/{$product->id}");
+        $this->assertModelMissing($product);
+        $this->assertSame([], Storage::disk('uploads')->allFiles());
+    }
+
+    public function test_category_with_products_cannot_be_deleted(): void
+    {
+        $category = Category::first();
+        $this->admin()->delete("/admin/categories/{$category->id}")->assertSessionHas('bad');
+        $this->assertModelExists($category);
+    }
+
+    public function test_move_swaps_inside_the_category(): void
+    {
+        $ids = fn () => Category::where('key', 'cookie')->first()->products->pluck('id')->all();
+        [$a, $b, $c] = $ids();
+        $this->admin()->post("/admin/products/$b/move", ['direction' => 'up']);
+        $this->assertSame([$b, $a, $c], $ids());
+    }
+
+    public function test_content_forms_save_unchanged_and_validate(): void
+    {
+        Storage::fake('uploads');
+        $this->admin();
+        foreach (array_keys(config('site.content')) as $section) {
+            $before = Setting::section($section);
+            $input = array_diff_key($before, array_filter(config("site.content.$section.fields"), fn ($f) => $f[1] === 'image'));
+            $this->put("/admin/content/$section", $input)->assertSessionHasNoErrors();
+            $this->assertEquals($before, Setting::section($section), $section);
+        }
+
+        $contact = Setting::section('contact');
+        $this->put('/admin/content/contact', ['instagram' => 'javascript:alert(1)'] + $contact)->assertSessionHasErrors('instagram');
+        $this->put('/admin/content/contact', ['whatsapp' => '+961 70 111 222'] + $contact);
+        $this->assertSame('96170111222', Setting::section('contact')['whatsapp']);
+
+        $design = Setting::section('design');
+        $this->put('/admin/content/design', ['title' => $design['title'], 'text' => $design['text'], 'image1' => UploadedFile::fake()->image('n.jpg')])->assertSessionHasNoErrors();
+        $this->assertStringStartsWith('uploads/', Setting::section('design')['image1']);
+        $this->assertSame($design['image2'], Setting::section('design')['image2']);
+    }
+}
