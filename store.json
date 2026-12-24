@@ -15,8 +15,8 @@
    "en": "Just make a wish"
   },
   "text": {
-   "ar": "كيك وكب كيك وكوكيز، منحضّرها على طلبك بددي، الكورة.",
-   "en": "Cakes, cupcakes and cookies, made to order in Dedde, Koura."
+   "ar": "كيك وكوكيز وحلويات، منحضّرها على طلبك بددي، الكورة.",
+   "en": "Cakes, cookies and sweets, made to order in Dedde, Koura."
   },
   "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1300"
  },
@@ -24,10 +24,34 @@
   {
    "key": "cake",
    "name": {
-    "ar": "كيك",
+    "ar": "كيك وبيرثدي كيك",
     "en": "Cakes"
    },
    "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900"
+  },
+  {
+   "key": "roll",
+   "name": {
+    "ar": "سويس رول",
+    "en": "Swiss roll"
+   },
+   "image": ""
+  },
+  {
+   "key": "pops",
+   "name": {
+    "ar": "كيك بوبس",
+    "en": "Cake pops"
+   },
+   "image": ""
+  },
+  {
+   "key": "brownie",
+   "name": {
+    "ar": "براونيز",
+    "en": "Brownies"
+   },
+   "image": ""
   },
   {
    "key": "cup",
@@ -46,12 +70,44 @@
    "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900"
   },
   {
-   "key": "sweet",
+   "key": "box",
    "name": {
-    "ar": "حلويات صغيرة",
-    "en": "Little sweets"
+    "ar": "بوكسات التزيين",
+    "en": "Decorating boxes"
    },
-   "image": "https://images.pexels.com/photos/20598678/pexels-photo-20598678.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900"
+   "image": ""
+  },
+  {
+   "key": "arabic",
+   "name": {
+    "ar": "حلاوة الجبن وبقلاوة",
+    "en": "Halawet el jibn & baklava"
+   },
+   "image": ""
+  },
+  {
+   "key": "bulbul",
+   "name": {
+    "ar": "عش البلبل",
+    "en": "Ush el bulbul"
+   },
+   "image": ""
+  },
+  {
+   "key": "petit",
+   "name": {
+    "ar": "بيتي فور",
+    "en": "Petits fours"
+   },
+   "image": ""
+  },
+  {
+   "key": "deco",
+   "name": {
+    "ar": "زينة وشموع",
+    "en": "Toppers & candles"
+   },
+   "image": ""
   }
  ],
  "products": [
@@ -70,14 +126,6 @@
    },
    "category": "cake",
    "image": "https://images.pexels.com/photos/29192489/pexels-photo-29192489.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
-  },
-  {
-   "name": {
-    "ar": "كوكيز قلوب بالمربى",
-    "en": "Jam heart cookies"
-   },
-   "category": "cookie",
-   "image": "https://images.pexels.com/photos/40687778/pexels-photo-40687778.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
   },
   {
    "name": {
@@ -105,14 +153,6 @@
   },
   {
    "name": {
-    "ar": "علبة ماكارون",
-    "en": "Macaron box"
-   },
-   "category": "sweet",
-   "image": "https://images.pexels.com/photos/239325/pexels-photo-239325.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
-  },
-  {
-   "name": {
     "ar": "كيكة كراميل وجوز",
     "en": "Caramel walnut cake"
    },
@@ -137,27 +177,187 @@
   },
   {
    "name": {
-    "ar": "كوكيز مشكّل",
-    "en": "Mixed cookies"
+    "ar": "كيكة الأمنية",
+    "en": "Daisy wish cake"
+   },
+   "category": "cake",
+   "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+  },
+  {
+   "name": {
+    "ar": "سويس رول",
+    "en": "Swiss roll"
+   },
+   "category": "roll",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "كيك بوبس",
+    "en": "Cake pops"
+   },
+   "category": "pops",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "براونيز",
+    "en": "Brownies"
+   },
+   "category": "brownie",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "كوكيز عادي",
+    "en": "Classic cookies"
    },
    "category": "cookie",
    "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
   },
   {
    "name": {
-    "ar": "تشيز كيك",
-    "en": "Cheesecake"
+    "ar": "كوكيز بلا سكر",
+    "en": "Sugar-free cookies"
    },
-   "category": "sweet",
-   "image": "https://images.pexels.com/photos/29851861/pexels-photo-29851861.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "category": "cookie",
+   "image": ""
   },
   {
    "name": {
-    "ar": "كيكة الأمنية",
-    "en": "Daisy wish cake"
+    "ar": "جينجر كوكيز (زنجبيل وقرفة)",
+    "en": "Ginger cinnamon cookies"
    },
-   "category": "cake",
-   "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "category": "cookie",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "بوكس تزيين الكوكيز",
+    "en": "Cookie decorating box"
+   },
+   "category": "box",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "بوكس تزيين كاسات الكيك",
+    "en": "Cake cup decorating box"
+   },
+   "category": "box",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "حلاوة الجبن",
+    "en": "Halawet el jibn"
+   },
+   "category": "arabic",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "بقلاوة كاجو",
+    "en": "Cashew baklava"
+   },
+   "category": "arabic",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "بقلاوة جوز",
+    "en": "Walnut baklava"
+   },
+   "category": "arabic",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "بقلاوة فستق",
+    "en": "Pistachio baklava"
+   },
+   "category": "arabic",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "عش البلبل العادي",
+    "en": "Classic ush el bulbul"
+   },
+   "category": "bulbul",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "عش البلبل بالقشطة",
+    "en": "Ush el bulbul with ashta"
+   },
+   "category": "bulbul",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "عش البلبل كاجو وورد وفستق",
+    "en": "Cashew, rose and pistachio ush el bulbul"
+   },
+   "category": "bulbul",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "بيتي فور شوكولا",
+    "en": "Chocolate petits fours"
+   },
+   "category": "petit",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "بيتي فور لوز",
+    "en": "Almond petits fours"
+   },
+   "category": "petit",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "سابليه",
+    "en": "Sablé"
+   },
+   "category": "petit",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "بيتي فور صبّ",
+    "en": "Piped petits fours"
+   },
+   "category": "petit",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "زينة كيك (غير قابلة للأكل)",
+    "en": "Cake toppers (not edible)"
+   },
+   "category": "deco",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "شموع",
+    "en": "Candles"
+   },
+   "category": "deco",
+   "image": ""
+  },
+  {
+   "name": {
+    "ar": "زينة قابلة للأكل",
+    "en": "Edible decorations"
+   },
+   "category": "deco",
+   "image": ""
   }
  ],
  "design": {
