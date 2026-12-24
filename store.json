@@ -31,6 +31,15 @@
    "available": true
   },
   {
+   "key": "special",
+   "name": {
+    "ar": "حلويات Wish in Layers",
+    "en": "Wish in Layers specials"
+   },
+   "image": "",
+   "available": true
+  },
+  {
    "key": "mini",
    "name": {
     "ar": "ميني كيك",
@@ -53,6 +62,24 @@
    "name": {
     "ar": "سويس رول",
     "en": "Swiss roll"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "cheese",
+   "name": {
+    "ar": "تشيز كيك",
+    "en": "Cheesecake"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "glass",
+   "name": {
+    "ar": "حلو الكاسات",
+    "en": "Dessert cups"
    },
    "image": "",
    "available": true
@@ -668,6 +695,69 @@
     "en": "Znoud el sit"
    },
    "category": "ramadan",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "طبقات بيستاشيو وشوكولا",
+    "en": "Pistachio and chocolate layers"
+   },
+   "category": "special",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "حلو محشي شوكولا بيضا وسودا",
+    "en": "White and dark chocolate filled dessert"
+   },
+   "category": "special",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "تشيز كيك",
+    "en": "Cheesecake"
+   },
+   "category": "cheese",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "تيراميسو",
+    "en": "Tiramisu"
+   },
+   "category": "cheese",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "كاسات كيك",
+    "en": "Cake cups"
+   },
+   "category": "glass",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "كاسات كاسترد",
+    "en": "Custard cups"
+   },
+   "category": "glass",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "كاسات جيلي",
+    "en": "Jelly cups"
+   },
+   "category": "glass",
    "image": "",
    "available": true
   }
