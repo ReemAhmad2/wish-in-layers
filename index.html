@@ -129,7 +129,6 @@ footer h3{font-size:22px;line-height:1.4;margin-bottom:14px;padding-bottom:10px;
 #cbox{position:absolute;bottom:76px;inset-inline-end:0;width:min(340px,calc(100vw - 36px));max-height:min(520px,calc(100vh - 200px));display:flex;flex-direction:column;background:var(--cream);color:var(--deep);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -18px #000a}#cbox[hidden]{display:none}
 .ch{display:flex;align-items:center;gap:10px;background:var(--olive);color:var(--cream);padding:8px 14px;flex:none}.ch img{width:36px;height:36px;object-fit:contain}.ch b{flex:1;font:400 26px Sacramento,cursive}.ch button{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
 #clog{flex:1 1 90px;min-height:60px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}#clog p{align-self:flex-start;max-width:85%;background:#fff;border-radius:16px;padding:8px 12px;font-size:15px}#clog p.me{align-self:flex-end;background:#F8D3DA}
-#cq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px;max-height:120px;overflow:auto;flex:none}#cq button{font:inherit;font-size:13px;color:inherit;background:#fff;border:1px solid #6B803566;border-radius:99px;padding:5px 10px;cursor:pointer}
 #cf{display:flex;gap:8px;padding:10px;background:#fff;flex:none}#cm{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid #2f3a1a33;border-radius:99px;padding:9px 14px}#cf button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:0 16px;background:#1f9d55;color:#fff;cursor:pointer}
 /* candle */
 .wishbox{position:relative;overflow:hidden;text-align:center;padding:30px 20px 50px;transition:background 1.2s,color 1.2s}
@@ -187,7 +186,7 @@ footer h3{font-size:22px;line-height:1.4;margin-bottom:14px;padding-bottom:10px;
 <iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wish in Layers map"></iframe>
 </footer>
 <div class="bar" id="bar" hidden><span id="count"></span><button class="btn" data-open data-s="view"></button></div>
-<div id="chat"><div id="cbox" role="dialog" aria-label="Wish in Layers" hidden><div class="ch"><img src="img/logo.png" alt=""><b dir="ltr">Wish in Layers</b><button type="button" id="cx">✕</button></div><div id="clog" aria-live="polite"></div><div id="cq"></div><form id="cf"><input id="cm" autocomplete="off"><button data-s="cSend"></button></form></div>
+<div id="chat"><div id="cbox" role="dialog" aria-label="Wish in Layers" hidden><div class="ch"><img src="img/logo.png" alt=""><b dir="ltr">Wish in Layers</b><button type="button" id="cx">✕</button></div><div id="clog" aria-live="polite"></div><form id="cf"><input id="cm" autocomplete="off"><button data-s="cSend"></button></form></div>
 <button type="button" id="cfab" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 5C9 5 3 9.500 3 15.500c0 2.800 1.300 5.300 3.500 7.200L5 28l6.500-2.600c1.400.4 2.900.6 4.500.6 7 0 13-4.500 13-10.500S23 5 16 5Z"/><g fill="#1f9d55"><circle cx="10" cy="15" r="2"/><circle cx="16" cy="15" r="2"/><circle cx="22" cy="15" r="2"/></g></svg></button></div>
 <dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st" data-s="yours"></h2><button id="x">✕</button></div><p id="empty" data-s="empty"></p><p id="cust" hidden data-s="custl"></p><div id="lines"></div>
 <form id="f" novalidate><label><span data-s="name"></span><input id="name" autocomplete="name"></label><label><span data-s="date"></span><input type="date" id="date"></label>
@@ -278,16 +277,9 @@ function menus(){
 function reviews(){$('revs').replaceChildren(...(D.reviews||[]).filter(r=>r.text).map(r=>{const q=el('blockquote');q.append(el('p','',r.text),el('b','',r.name||''));return q}));$('revb').href=D.contact.map}
 document.addEventListener('click',e=>document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd').forEach(d=>d.open=false)});
-const QA=[[['وين المحل؟','Where are you?'],['المحل بدده، الكورة. الخريطة بآخر الصفحة.','We are in Dedde, Koura. The map is at the bottom of the page.']],
-[['في توصيل؟','Do you deliver?'],['التوصيل حالياً ضمن الكورة فقط، أو فيك تستلم من المحل بدده.','Delivery is currently within Koura only, or you can pick up in Dedde.']],
-[['كيف بطلب؟','How do I order?'],['ضيف الأصناف عالطلب، اختار التاريخ، والطلب بيفتح بالواتساب.','Add your sweets, pick a date, and the order opens in WhatsApp.']],
-[['قدّيش الأسعار؟','What are the prices?'],['منتفق عالسعر عالواتساب حسب الطلب.','We agree on the price on WhatsApp, depending on your order.']],
-[['فيني ابعت تصميم؟','Can I send a design?'],['أكيد، ابعت الصورة عالواتساب ومنقلّك شو فينا نعمل.','Sure, send the photo on WhatsApp and we will tell you what we can do.']],
-[['كيف بحجز الورشة؟','How do I book the workshop?'],['من قسم ورشة تزيين الكيك، ومنأكّدلك الحجز عالواتساب.','Use the Cake decorating workshop section and we confirm on WhatsApp.']]];
 const bubble=(text,me)=>{$('clog').append(el('p',me?'me':'',text));$('clog').scrollTop=1e6};
 function chat(){
-  const i=en?1:0;$('clog').replaceChildren();bubble(en?'Hi! Pick a question or write to us.':'أهلا! اختار سؤال أو اكتبلنا.');
-  $('cq').replaceChildren(...QA.map(([q,a])=>{const b=el('button','',q[i]);b.type='button';b.onclick=()=>{bubble(q[i],1);bubble(a[i])};return b}));
+  const i=en?1:0;$('clog').replaceChildren();bubble(en?'Hi! Write your message and send it.':'أهلا! اكتب رسالتك وابعتها.');
   $('cm').placeholder=en?'Write here…':'اكتب هون…';$('cm').setAttribute('aria-label',$('cm').placeholder);$('cfab').setAttribute('aria-label',en?'Chat with us':'احكي معنا');$('cx').setAttribute('aria-label',en?'Close':'سكّر');
 }
 const chatOpen=o=>{$('cbox').hidden=!o;$('cfab').setAttribute('aria-expanded',o)};
