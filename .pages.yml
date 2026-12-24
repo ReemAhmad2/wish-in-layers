@@ -41,7 +41,19 @@
                 "values": [
                   {
                     "value": "cake",
-                    "label": "كيك"
+                    "label": "كيك وبيرثدي كيك"
+                  },
+                  {
+                    "value": "roll",
+                    "label": "سويس رول"
+                  },
+                  {
+                    "value": "pops",
+                    "label": "كيك بوبس"
+                  },
+                  {
+                    "value": "brownie",
+                    "label": "براونيز"
                   },
                   {
                     "value": "cup",
@@ -52,8 +64,24 @@
                     "label": "كوكيز"
                   },
                   {
-                    "value": "sweet",
-                    "label": "حلويات صغيرة"
+                    "value": "box",
+                    "label": "بوكسات التزيين"
+                  },
+                  {
+                    "value": "arabic",
+                    "label": "حلاوة الجبن وبقلاوة"
+                  },
+                  {
+                    "value": "bulbul",
+                    "label": "عش البلبل"
+                  },
+                  {
+                    "value": "petit",
+                    "label": "بيتي فور"
+                  },
+                  {
+                    "value": "deco",
+                    "label": "زينة وشموع"
                   }
                 ]
               }
