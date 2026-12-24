@@ -130,6 +130,22 @@
                   {
                     "value": "ramadan",
                     "label": "حلويات رمضان"
+                  },
+                  {
+                    "value": "protein",
+                    "label": "حلويات هاي بروتين"
+                  },
+                  {
+                    "value": "sugarfree",
+                    "label": "حلويات بلا سكر"
+                  },
+                  {
+                    "value": "winter",
+                    "label": "حلويات الشتوية"
+                  },
+                  {
+                    "value": "summer",
+                    "label": "حلويات الصيفية"
                   }
                 ]
               }
