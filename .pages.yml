@@ -462,6 +462,24 @@
               }
             }
           ]
+        },
+        {
+          "name": "reviews",
+          "label": "آراء الزبائن",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "name",
+              "label": "اسم الزبون",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "label": "الرأي",
+              "type": "text"
+            }
+          ]
         }
       ]
     }
