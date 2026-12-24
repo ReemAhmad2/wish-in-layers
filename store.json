@@ -7,15 +7,15 @@
  },
  "hero": {
   "line1": {
-   "ar": "نحنا منعمل العيد.",
-   "en": "We make a birthday."
+   "ar": "نحنا منعمل عيدك.",
+   "en": "We make your birthday."
   },
   "line2": {
    "ar": "إنت بس تمنّى",
    "en": "Just make a wish"
   },
   "text": {
-   "ar": "كيك وكوكيز وحلويات، منحضّرها على طلبك بددي، الكورة.",
+   "ar": "كيك وكوكيز وحلويات، منحضّرها على طلبك بدده، الكورة.",
    "en": "Cakes, cookies and sweets, made to order in Dedde, Koura."
   },
   "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1300"
@@ -816,7 +816,7 @@
      "en": "You celebrate"
     },
     "text": {
-     "ar": "استلم من ددي أو منوصّلك.",
+     "ar": "استلم من دده أو منوصّلك.",
      "en": "Pick up in Dedde or have it delivered."
     }
    }
