@@ -44,6 +44,10 @@
                     "label": "كيك وبيرثدي كيك"
                   },
                   {
+                    "value": "special",
+                    "label": "حلويات Wish in Layers"
+                  },
+                  {
                     "value": "mini",
                     "label": "ميني كيك"
                   },
@@ -54,6 +58,14 @@
                   {
                     "value": "roll",
                     "label": "سويس رول"
+                  },
+                  {
+                    "value": "cheese",
+                    "label": "تشيز كيك"
+                  },
+                  {
+                    "value": "glass",
+                    "label": "حلو الكاسات"
                   },
                   {
                     "value": "cup",
