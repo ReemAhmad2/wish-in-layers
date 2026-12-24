@@ -103,6 +103,8 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 /* soft pink */
 .btn{background:#F4BFC9;color:var(--deep)}
 .ribbon{background:#F8D3DA;color:var(--deep)}.ribbon span::after{color:var(--olive)}
+#gmap{grid-column:1/-1;width:100%;height:360px;border:0;border-radius:24px;background:var(--cream)}
+@media(max-width:760px){#gmap{height:280px}}
 /* candle */
 .wishbox{position:relative;overflow:hidden;text-align:center;padding:30px 20px 50px;transition:background 1.2s,color 1.2s}
 .wishbox.night{background:#232b13;color:var(--cream)}
@@ -148,7 +150,7 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 <section class="shelf" id="sweets"><div class="sh"><div><h2 data-s="tap"></h2><button class="all" id="all" data-s="all" hidden></button></div><p data-s="tapp"></p></div><div class="g" id="grid"></div></section>
 <section class="own" id="design"><div class="ph"><div><img id="d1" alt="" loading="lazy"></div><div><img id="d2" alt="" loading="lazy"></div></div><div><h2 id="dt"></h2><p id="dp"></p><button class="btn" id="custom" data-s="send1"></button></div></section>
 <section class="how" id="kitchen"><h2 id="kt"></h2><ol id="steps"></ol></section></main>
-<footer id="find"><img src="img/logo.png" alt="Wish in Layers"><div class="w"><span data-s="place"></span><br><bdi dir="ltr" id="tel"></bdi><div class="l" id="links"></div></div><a class="btn" id="wa" target="_blank" rel="noopener" data-s="wa"></a></footer>
+<footer id="find"><img src="img/logo.png" alt="Wish in Layers"><div class="w"><span data-s="place"></span><br><bdi dir="ltr" id="tel"></bdi><div class="l" id="links"></div></div><a class="btn" id="wa" target="_blank" rel="noopener" data-s="wa"></a><iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wish in Layers map"></iframe></footer>
 <div class="bar" id="bar" hidden><span id="count"></span><button class="btn" data-open data-s="view"></button></div>
 <dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st" data-s="yours"></h2><button id="x">✕</button></div><p id="empty" data-s="empty"></p><p id="cust" hidden data-s="custl"></p><div id="lines"></div>
 <form id="f" novalidate><label><span data-s="name"></span><input id="name" autocomplete="name"></label><label><span data-s="date"></span><input type="date" id="date"></label>
@@ -194,6 +196,7 @@ function draw(){
   $('cats').replaceChildren(...D.categories.map(c=>{const b=el('button','cat');b.dataset.k=c.key;b.append(pic(c.image),el('b','',t(c.name)));if(c.available===false)b.append(na());b.onclick=()=>{cat=c.key;shelf();$('sweets').scrollIntoView()};return b}));
   $('steps').replaceChildren(...D.kitchen.steps.map(x=>{const l=el('li');l.append(el('b','',t(x.title)),el('span','',t(x.text)));return l}));
   const c=D.contact;$('links').replaceChildren(...[[en?'Map':'الخريطة',c.map],[en?'Call':'اتصل','tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
+  const gm='https://www.google.com/maps?q=34.381288,35.805703&z=17&output=embed&hl='+(en?'en':'ar');if($('gmap').getAttribute('src')!==gm)$('gmap').src=gm;
   shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
