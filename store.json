@@ -27,7 +27,26 @@
     "ar": "كيك وبيرثدي كيك",
     "en": "Cakes"
    },
-   "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900"
+   "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "available": true
+  },
+  {
+   "key": "mini",
+   "name": {
+    "ar": "ميني كيك",
+    "en": "Mini cakes"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "slice",
+   "name": {
+    "ar": "قطع كيك",
+    "en": "Cake slices"
+   },
+   "image": "",
+   "available": true
   },
   {
    "key": "roll",
@@ -35,23 +54,8 @@
     "ar": "سويس رول",
     "en": "Swiss roll"
    },
-   "image": ""
-  },
-  {
-   "key": "pops",
-   "name": {
-    "ar": "كيك بوبس",
-    "en": "Cake pops"
-   },
-   "image": ""
-  },
-  {
-   "key": "brownie",
-   "name": {
-    "ar": "براونيز",
-    "en": "Brownies"
-   },
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "key": "cup",
@@ -59,7 +63,26 @@
     "ar": "كب كيك",
     "en": "Cupcakes"
    },
-   "image": "https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900"
+   "image": "https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "available": true
+  },
+  {
+   "key": "pops",
+   "name": {
+    "ar": "كيك بوبس",
+    "en": "Cake pops"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "brownie",
+   "name": {
+    "ar": "براونيز",
+    "en": "Brownies"
+   },
+   "image": "",
+   "available": true
   },
   {
    "key": "cookie",
@@ -67,7 +90,17 @@
     "ar": "كوكيز",
     "en": "Cookies"
    },
-   "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900"
+   "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "available": true
+  },
+  {
+   "key": "tart",
+   "name": {
+    "ar": "تارت",
+    "en": "Tarts"
+   },
+   "image": "",
+   "available": true
   },
   {
    "key": "box",
@@ -75,7 +108,8 @@
     "ar": "بوكسات التزيين",
     "en": "Decorating boxes"
    },
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "key": "arabic",
@@ -83,7 +117,8 @@
     "ar": "حلاوة الجبن وبقلاوة",
     "en": "Halawet el jibn & baklava"
    },
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "key": "bulbul",
@@ -91,7 +126,26 @@
     "ar": "عش البلبل",
     "en": "Ush el bulbul"
    },
-   "image": ""
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "harisa",
+   "name": {
+    "ar": "هريسة (نمورة)",
+    "en": "Harissa (nammoura)"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "maamoul",
+   "name": {
+    "ar": "معمول مدّ",
+    "en": "Maamoul mad"
+   },
+   "image": "",
+   "available": true
   },
   {
    "key": "petit",
@@ -99,7 +153,8 @@
     "ar": "بيتي فور",
     "en": "Petits fours"
    },
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "key": "deco",
@@ -107,7 +162,35 @@
     "ar": "زينة وشموع",
     "en": "Toppers & candles"
    },
-   "image": ""
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "eclair",
+   "name": {
+    "ar": "إكلير",
+    "en": "Éclairs"
+   },
+   "image": "",
+   "available": false
+  },
+  {
+   "key": "donut",
+   "name": {
+    "ar": "دونات",
+    "en": "Donuts"
+   },
+   "image": "",
+   "available": false
+  },
+  {
+   "key": "ramadan",
+   "name": {
+    "ar": "حلويات رمضان",
+    "en": "Ramadan sweets"
+   },
+   "image": "",
+   "available": false
   }
  ],
  "products": [
@@ -117,7 +200,8 @@
     "en": "Sprinkle party cake"
    },
    "category": "cake",
-   "image": "https://images.pexels.com/photos/9405269/pexels-photo-9405269.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1100"
+   "image": "https://images.pexels.com/photos/9405269/pexels-photo-9405269.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1100",
+   "available": true
   },
   {
    "name": {
@@ -125,7 +209,8 @@
     "en": "Piped birthday cake"
    },
    "category": "cake",
-   "image": "https://images.pexels.com/photos/29192489/pexels-photo-29192489.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/29192489/pexels-photo-29192489.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -133,7 +218,8 @@
     "en": "Strawberry cake"
    },
    "category": "cake",
-   "image": "https://images.pexels.com/photos/32825146/pexels-photo-32825146.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/32825146/pexels-photo-32825146.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -141,7 +227,8 @@
     "en": "Little fox cupcakes"
    },
    "category": "cup",
-   "image": "https://images.pexels.com/photos/8625932/pexels-photo-8625932.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/8625932/pexels-photo-8625932.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -149,7 +236,8 @@
     "en": "Pink and gold cake"
    },
    "category": "cake",
-   "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -157,7 +245,8 @@
     "en": "Caramel walnut cake"
    },
    "category": "cake",
-   "image": "https://images.pexels.com/photos/14719702/pexels-photo-14719702.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/14719702/pexels-photo-14719702.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -165,7 +254,8 @@
     "en": "Golden swirl cupcakes"
    },
    "category": "cup",
-   "image": "https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -173,7 +263,8 @@
     "en": "Mini strawberry cream cake"
    },
    "category": "cake",
-   "image": "https://images.pexels.com/photos/32397279/pexels-photo-32397279.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/32397279/pexels-photo-32397279.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -181,7 +272,8 @@
     "en": "Daisy wish cake"
    },
    "category": "cake",
-   "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -189,7 +281,8 @@
     "en": "Swiss roll"
    },
    "category": "roll",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -197,7 +290,8 @@
     "en": "Cake pops"
    },
    "category": "pops",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -205,7 +299,8 @@
     "en": "Brownies"
    },
    "category": "brownie",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -213,7 +308,8 @@
     "en": "Classic cookies"
    },
    "category": "cookie",
-   "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760"
+   "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
+   "available": true
   },
   {
    "name": {
@@ -221,7 +317,8 @@
     "en": "Sugar-free cookies"
    },
    "category": "cookie",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -229,7 +326,8 @@
     "en": "Ginger cinnamon cookies"
    },
    "category": "cookie",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -237,7 +335,8 @@
     "en": "Cookie decorating box"
    },
    "category": "box",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -245,7 +344,8 @@
     "en": "Cake cup decorating box"
    },
    "category": "box",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -253,7 +353,8 @@
     "en": "Halawet el jibn"
    },
    "category": "arabic",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -261,7 +362,8 @@
     "en": "Cashew baklava"
    },
    "category": "arabic",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -269,7 +371,8 @@
     "en": "Walnut baklava"
    },
    "category": "arabic",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -277,7 +380,8 @@
     "en": "Pistachio baklava"
    },
    "category": "arabic",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -285,7 +389,8 @@
     "en": "Classic ush el bulbul"
    },
    "category": "bulbul",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -293,7 +398,8 @@
     "en": "Ush el bulbul with ashta"
    },
    "category": "bulbul",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -301,7 +407,8 @@
     "en": "Cashew, rose and pistachio ush el bulbul"
    },
    "category": "bulbul",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -309,7 +416,8 @@
     "en": "Chocolate petits fours"
    },
    "category": "petit",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -317,7 +425,8 @@
     "en": "Almond petits fours"
    },
    "category": "petit",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -325,7 +434,8 @@
     "en": "Sablé"
    },
    "category": "petit",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -333,7 +443,8 @@
     "en": "Piped petits fours"
    },
    "category": "petit",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -341,7 +452,8 @@
     "en": "Cake toppers (not edible)"
    },
    "category": "deco",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -349,7 +461,8 @@
     "en": "Candles"
    },
    "category": "deco",
-   "image": ""
+   "image": "",
+   "available": true
   },
   {
    "name": {
@@ -357,7 +470,206 @@
     "en": "Edible decorations"
    },
    "category": "deco",
-   "image": ""
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك ملفوف",
+    "en": "Rolled cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك عادي",
+    "en": "Plain cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك فانيلا",
+    "en": "Vanilla cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك شوكولا",
+    "en": "Chocolate cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك ميكس",
+    "en": "Mixed cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "قطعة كيك فواكه",
+    "en": "Fruit cake slice"
+   },
+   "category": "slice",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "ميني كيك لشخصين (تزيين أو كتابة بسيطة)",
+    "en": "Mini cake for two (simple decoration or writing)"
+   },
+   "category": "mini",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "ميني تارت",
+    "en": "Mini tart"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "تارت",
+    "en": "Tart"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "تارت مربى (حجار القلعة)",
+    "en": "Jam tart (hjar el al3a)"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "تارت شوكولا وكراميل",
+    "en": "Chocolate caramel tart"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "قمط بالسرير",
+    "en": "Omt bel srir"
+   },
+   "category": "tart",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "هريسة (نمورة) باللوز",
+    "en": "Harissa (nammoura) with almonds"
+   },
+   "category": "harisa",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "هريسة (نمورة) بالفستق الحلبي",
+    "en": "Harissa (nammoura) with pistachios"
+   },
+   "category": "harisa",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "معمول مدّ بالتمر",
+    "en": "Date maamoul mad"
+   },
+   "category": "maamoul",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "معمول مدّ بالجوز",
+    "en": "Walnut maamoul mad"
+   },
+   "category": "maamoul",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "معمول مدّ بالقشطة والفستق الحلبي",
+    "en": "Ashta and pistachio maamoul mad"
+   },
+   "category": "maamoul",
+   "image": "",
+   "available": false
+  },
+  {
+   "name": {
+    "ar": "إكلير",
+    "en": "Éclair"
+   },
+   "category": "eclair",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "دونات",
+    "en": "Donuts"
+   },
+   "category": "donut",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "عوّامة",
+    "en": "Awwameh"
+   },
+   "category": "ramadan",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "مشبّك",
+    "en": "Mshabbak"
+   },
+   "category": "ramadan",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "زنود الست",
+    "en": "Znoud el sit"
+   },
+   "category": "ramadan",
+   "image": "",
+   "available": true
   }
  ],
  "design": {

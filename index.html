@@ -93,6 +93,13 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 .p.none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,#fff 0,#f7cfd4 100%)}
 .p.none svg{width:46%;max-width:110px;fill:none;stroke:var(--olive);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .p.none small{font-size:14px;color:var(--deep)}
+/* many sections + availability */
+.cats{grid-template-columns:repeat(6,1fr);gap:26px 16px}
+.cat .p{height:auto;aspect-ratio:4/5}.cat b{font-size:20px}
+.cat .p.none small{font-size:12px}
+.na{white-space:nowrap;display:inline-block;padding:4px 10px;border-radius:99px;background:#fff;color:var(--berry);font-size:12px;line-height:1.5}
+@media(max-width:1020px){.cats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.cats{grid-template-columns:repeat(3,1fr);gap:18px 10px}.cat .p{height:auto}.cat b{font-size:16px}.cat .p.none small{display:none}.na{font-size:11px;padding:2px 6px}}
 /* candle */
 .wishbox{position:relative;overflow:hidden;text-align:center;padding:30px 20px 50px;transition:background 1.2s,color 1.2s}
 .wishbox.night{background:#232b13;color:var(--cream)}
@@ -153,7 +160,8 @@ const t=o=>(o&&(en?o.en:o.ar))||'',src=u=>(u||'').replace(/^\/(?!\/)/,''),s=k=>S
 const pic=(u,a)=>{const p=el('div','p');if(!u){p.classList.add('none');p.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 54h40M16 54V40h32v14M21 40V28h22v12M16 46c4 4 8-4 12 0s8-4 12 0 6-2 8 0M32 28v-9"/><path d="M32 8c5 6 3 9 0 9s-5-3 0-9z"/></svg>';p.append(el('small','',en?'Photo coming soon':'الصورة قريبًا'));return p}const i=el('img');i.src=src(u);i.alt=a||'';i.loading='lazy';p.append(i);return p};
 function change(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<1)delete cart[i];order()}
 function qty(i){const q=el('div','q'),n=t(D.products[i].name),m=el('button','','−'),p=el('button','','+');m.type=p.type='button';m.setAttribute('aria-label',(en?'Remove one ':'نقّص ')+n);p.setAttribute('aria-label',(en?'Add one ':'زيد ')+n);m.onclick=()=>change(i,-1);p.onclick=()=>change(i,1);q.append(m,el('span','',cart[i]),p);return q}
-function ctl(i){if(cart[i])return qty(i);const b=el('button','add','+');b.setAttribute('aria-label',(en?'Add ':'ضيف ')+t(D.products[i].name));b.onclick=()=>change(i,1);return b}
+const off=p=>p.available===false||D.categories.some(c=>c.key===p.category&&c.available===false),na=()=>el('small','na',en?'Not available now':'مش متوفر هلّق');
+function ctl(i){if(off(D.products[i])){delete cart[i];return na()}if(cart[i])return qty(i);const b=el('button','add','+');b.setAttribute('aria-label',(en?'Add ':'ضيف ')+t(D.products[i].name));b.onclick=()=>change(i,1);return b}
 function order(){
   const k=Object.keys(cart),n=k.reduce((a,i)=>a+cart[i],0);
   document.querySelectorAll('[data-i]').forEach(c=>c.lastChild.lastChild.replaceWith(ctl(c.dataset.i)));
@@ -180,7 +188,7 @@ function draw(){
   document.querySelectorAll('[data-s]').forEach(e=>e.textContent=s(e.dataset.s));
   $('h1').textContent=t(D.hero.line1);$('h2').textContent=t(D.hero.line2);$('hp').textContent=t(D.hero.text);
   $('dt').textContent=t(D.design.title);$('dp').textContent=t(D.design.text);$('kt').textContent=t(D.kitchen.title);
-  $('cats').replaceChildren(...D.categories.map(c=>{const b=el('button','cat');b.dataset.k=c.key;b.append(pic(c.image),el('b','',t(c.name)));b.onclick=()=>{cat=c.key;shelf();$('sweets').scrollIntoView()};return b}));
+  $('cats').replaceChildren(...D.categories.map(c=>{const b=el('button','cat');b.dataset.k=c.key;b.append(pic(c.image),el('b','',t(c.name)));if(c.available===false)b.append(na());b.onclick=()=>{cat=c.key;shelf();$('sweets').scrollIntoView()};return b}));
   $('steps').replaceChildren(...D.kitchen.steps.map(x=>{const l=el('li');l.append(el('b','',t(x.title)),el('span','',t(x.text)));return l}));
   const c=D.contact;$('links').replaceChildren(...[[en?'Map':'الخريطة',c.map],[en?'Call':'اتصل','tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
   shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
