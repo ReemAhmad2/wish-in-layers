@@ -184,6 +184,24 @@
    "available": true
   },
   {
+   "key": "protein",
+   "name": {
+    "ar": "حلويات هاي بروتين",
+    "en": "High-protein sweets"
+   },
+   "image": "",
+   "available": true
+  },
+  {
+   "key": "sugarfree",
+   "name": {
+    "ar": "حلويات بلا سكر",
+    "en": "Sugar-free sweets"
+   },
+   "image": "",
+   "available": true
+  },
+  {
    "key": "deco",
    "name": {
     "ar": "زينة وشموع",
@@ -200,6 +218,24 @@
    },
    "image": "",
    "available": true
+  },
+  {
+   "key": "winter",
+   "name": {
+    "ar": "حلويات الشتوية",
+    "en": "Winter sweets"
+   },
+   "image": "",
+   "available": false
+  },
+  {
+   "key": "summer",
+   "name": {
+    "ar": "حلويات الصيفية",
+    "en": "Summer sweets"
+   },
+   "image": "",
+   "available": false
   },
   {
    "key": "eclair",
@@ -758,6 +794,60 @@
     "en": "Sprinkles"
    },
    "category": "sprinkles",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "حلويات هاي بروتين",
+    "en": "High-protein sweets"
+   },
+   "category": "protein",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "حلويات بلا سكر",
+    "en": "Sugar-free sweets"
+   },
+   "category": "sugarfree",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "سينابون",
+    "en": "Cinnabon rolls"
+   },
+   "category": "winter",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "كيكة القرفة",
+    "en": "Cinnamon cake"
+   },
+   "category": "winter",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "براونيز مع بوظة",
+    "en": "Brownies with ice cream"
+   },
+   "category": "summer",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "كيك بقلبه بوظة",
+    "en": "Ice cream filled cake"
+   },
+   "category": "summer",
    "image": "",
    "available": true
   }
