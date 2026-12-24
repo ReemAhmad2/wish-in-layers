@@ -116,7 +116,8 @@ class SiteTest extends TestCase
     public function test_every_dashboard_page_loads(): void
     {
         $this->admin();
-        $pages = ['products', 'products/home', 'products/create', 'products/1/edit', 'categories', 'categories/create', 'categories/1/edit', 'seasons', 'seasons/create', 'seasons/1/edit', 'reviews', 'password'];
+        [$product, $category, $season] = [Product::first()->id, Category::first()->id, Season::first()->id];
+        $pages = ['products', 'products/home', 'products/create', "products/$product/edit", 'categories', 'categories/create', "categories/$category/edit", 'seasons', 'seasons/create', "seasons/$season/edit", 'reviews', 'password'];
         foreach (array_keys(config('site.content')) as $section) {
             $pages[] = "content/$section";
         }
