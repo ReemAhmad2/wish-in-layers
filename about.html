@@ -1,0 +1,41 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About us | Wish in Layers</title><meta name="theme-color" content="#6B8035"><link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=El+Messiri:wght@400;700&family=Figtree:wght@500;700&family=Gloock&family=Sacramento&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}body{font:500 18px/1.8 Figtree,Almarai,sans-serif;color:#2f3a1a;background:#FAF4E4}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5.5vw,80px);background:#6B8035;color:#FAF4E4}
+header a,header button{color:inherit;font:700 16px Figtree,Almarai,sans-serif;background:none;border:0;cursor:pointer;text-decoration:none}
+header .n{font:400 clamp(26px,8vw,34px)/1 Sacramento,cursive;white-space:nowrap}header div{display:flex;gap:20px;align-items:center}
+.top{background:#6B8035;color:#FAF4E4;text-align:center;padding:20px 20px 56px;border-radius:0 0 50% 50%/0 0 40px 40px}
+.top img{width:130px;margin:0 auto 14px;display:block}
+h1,h2{font-family:Gloock,'El Messiri',serif;font-weight:400;line-height:1.3}[dir=rtl] h1,[dir=rtl] h2{font-weight:700}h1{font-size:clamp(40px,6vw,64px)}h2{font-size:30px;margin-bottom:10px}
+main{max-width:720px;margin:0 auto;padding:44px 20px 70px;display:grid;gap:28px}
+.lead{font-size:21px}section{background:#fff;border-radius:28px;padding:28px}section.pink{background:#F8D3DA}ul{padding-inline-start:22px}
+.btn{justify-self:center;background:#F4BFC9;color:#2f3a1a;border-radius:99px;padding:14px 30px;font-weight:700;text-decoration:none}
+</style></head><body>
+<header><a class="n" id="home" href="./" dir="ltr">Wish in Layers</a><div><a id="back" href="./"></a><button id="lang" type="button"></button></div></header>
+<div class="top"><img src="img/logo.png" alt="Wish in Layers"><h1 data-k="title"></h1></div>
+<main>
+<p class="lead" data-k="lead"></p>
+<section class="pink"><h2 data-k="h1"></h2><p data-k="p1"></p></section>
+<section><h2 data-k="h2"></h2><ul id="list"></ul></section>
+<a class="btn" href="https://wa.me/96170578475" target="_blank" rel="noopener" data-k="wa"></a>
+</main>
+<script>
+const T={
+title:['من نحنا','About us'],back:['الرئيسية','Home'],
+lead:['Wish in Layers محل حلويات بدده، الكورة، ووراه المهندسة الغذائية نينار زينة.','Wish in Layers is a sweets shop in Dedde, Koura, run by food engineer Ninar Zeineh.'],
+h1:['غذاء نظيف','Clean food'],
+p1:['نينار مهندسة غذائية، وبتهتم بالغذاء اللي بتقدّمه: إيدين نظيفة، أدوات نظيفة، وعلبة بتحمي الطلب.','Ninar is a food engineer who cares about what she serves: clean hands, clean tools, and a box that protects your order.'],
+h2:['شو منقدّم','What we offer'],
+wa:['اطلب عالواتساب','Order on WhatsApp']};
+const L=[['كيك وحلويات على الطلب','Cakes and sweets made to order'],['بوكسات تزيين','Decorating boxes'],['حلو كاسات لأعياد الميلاد','Dessert cups for birthdays'],['شموع','Candles'],['استلام من دده أو توصيل ضمن الكورة','Pickup in Dedde or delivery within Koura']];
+let en=/[?&]l=ar/.test(location.search)?0:1;
+function draw(){
+  const h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';
+  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T[e.dataset.k][en]);
+  document.getElementById('list').replaceChildren(...L.map(x=>{const l=document.createElement('li');l.textContent=x[en];return l}));
+  document.getElementById('lang').textContent=en?'العربية':'English';
+  const b=document.getElementById('back');b.textContent=T.back[en];b.href=document.getElementById('home').href=en?'./':'./?l=ar';
+}
+document.getElementById('lang').onclick=()=>{en=1-en;draw()};draw();
+</script></body></html>
