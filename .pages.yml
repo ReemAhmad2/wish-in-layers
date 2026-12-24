@@ -44,8 +44,20 @@
                     "label": "كيك وبيرثدي كيك"
                   },
                   {
+                    "value": "mini",
+                    "label": "ميني كيك"
+                  },
+                  {
+                    "value": "slice",
+                    "label": "قطع كيك"
+                  },
+                  {
                     "value": "roll",
                     "label": "سويس رول"
+                  },
+                  {
+                    "value": "cup",
+                    "label": "كب كيك"
                   },
                   {
                     "value": "pops",
@@ -56,12 +68,12 @@
                     "label": "براونيز"
                   },
                   {
-                    "value": "cup",
-                    "label": "كب كيك"
-                  },
-                  {
                     "value": "cookie",
                     "label": "كوكيز"
+                  },
+                  {
+                    "value": "tart",
+                    "label": "تارت"
                   },
                   {
                     "value": "box",
@@ -76,12 +88,32 @@
                     "label": "عش البلبل"
                   },
                   {
+                    "value": "harisa",
+                    "label": "هريسة (نمورة)"
+                  },
+                  {
+                    "value": "maamoul",
+                    "label": "معمول مدّ"
+                  },
+                  {
                     "value": "petit",
                     "label": "بيتي فور"
                   },
                   {
                     "value": "deco",
                     "label": "زينة وشموع"
+                  },
+                  {
+                    "value": "eclair",
+                    "label": "إكلير"
+                  },
+                  {
+                    "value": "donut",
+                    "label": "دونات"
+                  },
+                  {
+                    "value": "ramadan",
+                    "label": "حلويات رمضان"
                   }
                 ]
               }
@@ -90,6 +122,12 @@
               "name": "image",
               "label": "الصورة",
               "type": "image"
+            },
+            {
+              "name": "available",
+              "label": "متوفر هلّق؟",
+              "type": "boolean",
+              "default": true
             }
           ],
           "list": true
@@ -189,6 +227,12 @@
               "name": "image",
               "label": "الصورة",
               "type": "image"
+            },
+            {
+              "name": "available",
+              "label": "القسم متوفر هلّق؟",
+              "type": "boolean",
+              "default": true
             }
           ],
           "list": true
