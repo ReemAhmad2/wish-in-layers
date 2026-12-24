@@ -122,6 +122,15 @@ footer .fb{text-align:center;justify-self:start}footer .fb img{width:140px;margi
 footer h3{font-size:22px;line-height:1.4;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #faf4e455}
 .fn{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}footer .fc{display:grid;justify-items:start;gap:14px}footer .fc h3{justify-self:stretch;margin:0}#tel{font-weight:700;font-size:22px}footer .fc .l{margin:0}
 @media(max-width:760px){footer{grid-template-columns:1fr;text-align:center;gap:34px}footer .fb{justify-self:center}footer .fc{justify-items:center}footer .l{justify-content:center}}
+/* chat */
+#wa{display:none}
+#chat{position:fixed;inset-inline-end:18px;bottom:18px;z-index:40}body:has(#bar:not([hidden])) #chat{bottom:104px}
+#cfab{width:62px;height:62px;border-radius:50%;border:0;background:#1f9d55;cursor:pointer;display:grid;place-items:center;margin-inline-start:auto;box-shadow:0 12px 26px -8px #0008;animation:bob 2.8s ease-in-out infinite}#cfab svg{width:36px;height:36px}@keyframes bob{50%{translate:0 -7px}}
+#cbox{position:absolute;bottom:76px;inset-inline-end:0;width:min(340px,calc(100vw - 36px));max-height:min(520px,calc(100vh - 200px));display:flex;flex-direction:column;background:var(--cream);color:var(--deep);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -18px #000a}#cbox[hidden]{display:none}
+.ch{display:flex;align-items:center;gap:10px;background:var(--olive);color:var(--cream);padding:8px 14px;flex:none}.ch img{width:36px;height:36px;object-fit:contain}.ch b{flex:1;font:400 26px Sacramento,cursive}.ch button{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
+#clog{flex:1 1 90px;min-height:60px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}#clog p{align-self:flex-start;max-width:85%;background:#fff;border-radius:16px;padding:8px 12px;font-size:15px}#clog p.me{align-self:flex-end;background:#F8D3DA}
+#cq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px;max-height:120px;overflow:auto;flex:none}#cq button{font:inherit;font-size:13px;color:inherit;background:#fff;border:1px solid #6B803566;border-radius:99px;padding:5px 10px;cursor:pointer}
+#cf{display:flex;gap:8px;padding:10px;background:#fff;flex:none}#cm{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid #2f3a1a33;border-radius:99px;padding:9px 14px}#cf button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:0 16px;background:#1f9d55;color:#fff;cursor:pointer}
 /* candle */
 .wishbox{position:relative;overflow:hidden;text-align:center;padding:30px 20px 50px;transition:background 1.2s,color 1.2s}
 .wishbox.night{background:#232b13;color:var(--cream)}
@@ -178,13 +187,15 @@ footer h3{font-size:22px;line-height:1.4;margin-bottom:14px;padding-bottom:10px;
 <iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wish in Layers map"></iframe>
 </footer>
 <div class="bar" id="bar" hidden><span id="count"></span><button class="btn" data-open data-s="view"></button></div>
+<div id="chat"><div id="cbox" role="dialog" aria-label="Wish in Layers" hidden><div class="ch"><img src="img/logo.png" alt=""><b dir="ltr">Wish in Layers</b><button type="button" id="cx">✕</button></div><div id="clog" aria-live="polite"></div><div id="cq"></div><form id="cf"><input id="cm" autocomplete="off"><button data-s="cSend"></button></form></div>
+<button type="button" id="cfab" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 5C9 5 3 9.500 3 15.500c0 2.800 1.300 5.300 3.500 7.200L5 28l6.500-2.600c1.400.4 2.900.6 4.500.6 7 0 13-4.500 13-10.500S23 5 16 5Z"/><g fill="#1f9d55"><circle cx="10" cy="15" r="2"/><circle cx="16" cy="15" r="2"/><circle cx="22" cy="15" r="2"/></g></svg></button></div>
 <dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st" data-s="yours"></h2><button id="x">✕</button></div><p id="empty" data-s="empty"></p><p id="cust" hidden data-s="custl"></p><div id="lines"></div>
 <form id="f" novalidate><label><span data-s="name"></span><input id="name" autocomplete="name"></label><label><span data-s="date"></span><input type="date" id="date"></label>
 <div class="seg"><button type="button" data-h="0" aria-pressed="true" data-s="pick"></button><button type="button" data-h="1" aria-pressed="false" data-s="del"></button></div>
 <p class="note" data-s="dnote"></p><label id="al" hidden><span data-s="addr"></span><input id="addr" autocomplete="street-address"></label><label><span data-s="notes"></span><textarea id="notes" rows="3"></textarea></label>
 <p class="err" id="err" role="alert" hidden></p><a class="btn" id="send" target="_blank" rel="noopener" href="#" data-s="wa2"></a></form></dialog>
 <script>
-const S={fBrowse:['تصفّح','Explore'],fTalk:['تواصل معنا','Get in touch'],serv:['الخدمات','Services'],revT:['آراء الزبائن','What customers say'],revB:['التقييمات على غوغل','Reviews on Google'],wsNav:['الورشة','Workshop'],wsT:['ورشة تزيين الكيك','Cake decorating workshop'],wsP:['احجز محلّك، تعا زيّن الكيك تبعك عنا، وخدها معك عالبيت. منأكّدلك الحجز عالواتساب.','Book a spot, decorate your cake with us and take it home. We confirm your booking on WhatsApp.'],wsDay:['أي يوم؟','Which day?'],wsWho:['كم شخص؟','How many people?'],wsCake:['أي كيك؟','Which cake?'],wsBtn:['احجز عالواتساب','Book on WhatsApp'],about:['من نحنا','About us'],dnote:['التوصيل حالياً ضمن الكورة فقط.','Delivery is currently within Koura only.'],wishh:['قبل ما تطلب، تمنّى','Before you order, make a wish'],n1:['الحلويات','Sweets'],n2:['تصميمك','Your design'],n3:['مطبخنا','Our kitchen'],n4:['وين نحنا','Find us'],choose:['نقّي حلوياتك','Choose your sweets'],crave:['شو جايي ع بالك؟','What are you craving?'],tap:['اكبس عاللي بتحبه','Tap what you love'],tapp:['ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.','Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there.'],all:['فرجيني الكل','Show all'],send1:['ابعتلنا تصميمك','Send us your design'],place:['دده، الكورة','Dedde, Koura'],wa:['اطلب عالواتساب','Order on WhatsApp'],view:['شوف الطلب','View order'],yours:['طلبك','Your order'],empty:['بعد ما ضفت شي. اكبس + على اللي بتحبه.','Nothing here yet. Tap + on what you love.'],custl:['تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.','Custom design: attach your photo in WhatsApp once it opens.'],name:['الاسم','Name'],date:['لأي تاريخ؟','For which date?'],pick:['استلام من المحل','Pickup'],del:['توصيل','Delivery'],addr:['عنوان التوصيل','Delivery address'],notes:['النكهة، الكتابة، عدد الأشخاص، حساسية','Flavor, writing, number of guests, allergies'],wa2:['افتح الطلب بالواتساب','Open order in WhatsApp']};
+const S={cSend:['ابعت','Send'],fBrowse:['تصفّح','Explore'],fTalk:['تواصل معنا','Get in touch'],serv:['الخدمات','Services'],revT:['آراء الزبائن','What customers say'],revB:['التقييمات على غوغل','Reviews on Google'],wsNav:['الورشة','Workshop'],wsT:['ورشة تزيين الكيك','Cake decorating workshop'],wsP:['احجز محلّك، تعا زيّن الكيك تبعك عنا، وخدها معك عالبيت. منأكّدلك الحجز عالواتساب.','Book a spot, decorate your cake with us and take it home. We confirm your booking on WhatsApp.'],wsDay:['أي يوم؟','Which day?'],wsWho:['كم شخص؟','How many people?'],wsCake:['أي كيك؟','Which cake?'],wsBtn:['احجز عالواتساب','Book on WhatsApp'],about:['من نحنا','About us'],dnote:['التوصيل حالياً ضمن الكورة فقط.','Delivery is currently within Koura only.'],wishh:['قبل ما تطلب، تمنّى','Before you order, make a wish'],n1:['الحلويات','Sweets'],n2:['تصميمك','Your design'],n3:['مطبخنا','Our kitchen'],n4:['وين نحنا','Find us'],choose:['نقّي حلوياتك','Choose your sweets'],crave:['شو جايي ع بالك؟','What are you craving?'],tap:['اكبس عاللي بتحبه','Tap what you love'],tapp:['ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.','Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there.'],all:['فرجيني الكل','Show all'],send1:['ابعتلنا تصميمك','Send us your design'],place:['دده، الكورة','Dedde, Koura'],wa:['اطلب عالواتساب','Order on WhatsApp'],view:['شوف الطلب','View order'],yours:['طلبك','Your order'],empty:['بعد ما ضفت شي. اكبس + على اللي بتحبه.','Nothing here yet. Tap + on what you love.'],custl:['تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.','Custom design: attach your photo in WhatsApp once it opens.'],name:['الاسم','Name'],date:['لأي تاريخ؟','For which date?'],pick:['استلام من المحل','Pickup'],del:['توصيل','Delivery'],addr:['عنوان التوصيل','Delivery address'],notes:['النكهة، الكتابة، عدد الأشخاص، حساسية','Flavor, writing, number of guests, allergies'],wa2:['افتح الطلب بالواتساب','Open order in WhatsApp']};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let D,en=/[?&]l=ar/.test(location.search)?0:1,cat='',home=0,custom=false;const cart={};
 const t=o=>(o&&(en?o.en:o.ar))||'',src=u=>(u||'').replace(/^\/(?!\/)/,''),s=k=>S[k][en];
@@ -224,7 +235,7 @@ function draw(){
   const c=D.contact;$('links').replaceChildren(...[[en?'Map':'الخريطة',c.map],[en?'Call':'اتصل','tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
   const gm='https://www.google.com/maps?q=34.381288,35.805703&z=17&output=embed&hl='+(en?'en':'ar');if($('gmap').getAttribute('src')!==gm)$('gmap').src=gm;
   $('about').href=$('about2').href='about.html'+(en?'':'?l=ar');
-  menus();reviews();workshop();shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
+  chat();menus();reviews();workshop();shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io='IntersectionObserver'in window&&!still?new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
@@ -267,6 +278,22 @@ function menus(){
 function reviews(){$('revs').replaceChildren(...(D.reviews||[]).filter(r=>r.text).map(r=>{const q=el('blockquote');q.append(el('p','',r.text),el('b','',r.name||''));return q}));$('revb').href=D.contact.map}
 document.addEventListener('click',e=>document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd').forEach(d=>d.open=false)});
+const QA=[[['وين المحل؟','Where are you?'],['المحل بدده، الكورة. الخريطة بآخر الصفحة.','We are in Dedde, Koura. The map is at the bottom of the page.']],
+[['في توصيل؟','Do you deliver?'],['التوصيل حالياً ضمن الكورة فقط، أو فيك تستلم من المحل بدده.','Delivery is currently within Koura only, or you can pick up in Dedde.']],
+[['كيف بطلب؟','How do I order?'],['ضيف الأصناف عالطلب، اختار التاريخ، والطلب بيفتح بالواتساب.','Add your sweets, pick a date, and the order opens in WhatsApp.']],
+[['قدّيش الأسعار؟','What are the prices?'],['منتفق عالسعر عالواتساب حسب الطلب.','We agree on the price on WhatsApp, depending on your order.']],
+[['فيني ابعت تصميم؟','Can I send a design?'],['أكيد، ابعت الصورة عالواتساب ومنقلّك شو فينا نعمل.','Sure, send the photo on WhatsApp and we will tell you what we can do.']],
+[['كيف بحجز الورشة؟','How do I book the workshop?'],['من قسم ورشة تزيين الكيك، ومنأكّدلك الحجز عالواتساب.','Use the Cake decorating workshop section and we confirm on WhatsApp.']]];
+const bubble=(text,me)=>{$('clog').append(el('p',me?'me':'',text));$('clog').scrollTop=1e6};
+function chat(){
+  const i=en?1:0;$('clog').replaceChildren();bubble(en?'Hi! Pick a question or write to us.':'أهلا! اختار سؤال أو اكتبلنا.');
+  $('cq').replaceChildren(...QA.map(([q,a])=>{const b=el('button','',q[i]);b.type='button';b.onclick=()=>{bubble(q[i],1);bubble(a[i])};return b}));
+  $('cm').placeholder=en?'Write here…':'اكتب هون…';$('cm').setAttribute('aria-label',$('cm').placeholder);$('cfab').setAttribute('aria-label',en?'Chat with us':'احكي معنا');$('cx').setAttribute('aria-label',en?'Close':'سكّر');
+}
+const chatOpen=o=>{$('cbox').hidden=!o;$('cfab').setAttribute('aria-expanded',o)};
+$('cfab').onclick=()=>chatOpen($('cbox').hidden);$('cx').onclick=()=>chatOpen(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')chatOpen(false)});
+$('cf').onsubmit=e=>{e.preventDefault();const v=$('cm').value.trim();if(!v)return;window.open('https://wa.me/'+num()+'?text='+encodeURIComponent(v),'_blank','noopener');$('cm').value=''};
 const open=c=>{custom=c;order();$('sheet').showModal()};
 $('lang').onclick=()=>{en=1-en;draw()};$('all').onclick=()=>{cat='';shelf()};$('custom').onclick=()=>open(true);
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(custom));
