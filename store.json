@@ -193,6 +193,15 @@
    "available": true
   },
   {
+   "key": "sprinkles",
+   "name": {
+    "ar": "سبرنكلز",
+    "en": "Sprinkles"
+   },
+   "image": "",
+   "available": true
+  },
+  {
    "key": "eclair",
    "name": {
     "ar": "إكلير",
@@ -480,21 +489,12 @@
    },
    "category": "deco",
    "image": "",
-   "available": true
+   "available": false
   },
   {
    "name": {
     "ar": "شموع",
     "en": "Candles"
-   },
-   "category": "deco",
-   "image": "",
-   "available": true
-  },
-  {
-   "name": {
-    "ar": "زينة قابلة للأكل",
-    "en": "Edible decorations"
    },
    "category": "deco",
    "image": "",
@@ -749,6 +749,15 @@
     "en": "Jelly cups"
    },
    "category": "glass",
+   "image": "",
+   "available": true
+  },
+  {
+   "name": {
+    "ar": "سبرنكلز",
+    "en": "Sprinkles"
+   },
+   "category": "sprinkles",
    "image": "",
    "available": true
   }
