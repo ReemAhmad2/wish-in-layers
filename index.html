@@ -35,7 +35,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 footer{background:var(--olive);color:var(--cream);padding:60px var(--pad);display:grid;grid-template-columns:auto 1fr auto;gap:50px;align-items:center}
 footer img{width:130px;height:auto}footer .w{font:400 clamp(34px,4vw,54px)/1.05 Gloock,'El Messiri',serif}
 .bar{display:none}
-@media(max-width:760px){.top nav,.top .bag{display:none!important}.top .n{font-size:32px}
+@media(max-width:760px){.top .bag{display:none!important}.top .n{font-size:32px}
 .hg{grid-template-columns:1fr;gap:26px;text-align:center}.hero p{margin:18px auto 20px;font-size:18px}.arch{height:400px;width:88%;margin:0 auto 24px}
 .drip{height:70px;width:760px;margin-right:calc(100% - 760px)}.crave{padding-top:60px;padding-bottom:60px}.cats{grid-template-columns:1fr 1fr;gap:24px 14px}.cat .p{height:210px}.cat b{font-size:25px}
 .sh{display:block}.sh p{margin-top:12px}.g{grid-template-columns:1fr 1fr;gap:12px}.c{border-radius:22px;padding:7px 7px 10px}.c .p{min-height:190px;flex:1 0 190px}.c .p img{height:190px}.c.big .p{min-height:330px}.c.big .p img{height:100%}.c.big{grid-row:auto}.c h3{font-size:18px}.c.big h3{font-size:27px}
@@ -68,7 +68,7 @@ dialog .btn{display:block;margin-top:20px}.err{color:var(--berry);font-weight:70
 [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{line-height:1.3;font-weight:700}[dir=rtl] .hero h1{font-size:clamp(44px,5.6vw,80px)}[dir=rtl] .hero h1 em{font-size:1.05em;line-height:1.3;font-weight:700}[dir=rtl] h2{font-size:clamp(32px,4.2vw,54px)}[dir=rtl] .cat b,[dir=rtl] .how li b{font-weight:700;line-height:1.4}
 [dir=rtl] .drip{margin-right:0}
 @media(max-width:760px){dialog{margin:auto 0 0;width:100%;border-radius:30px 30px 0 0}}
-@media(min-width:761px) and (max-width:1020px){.top nav{display:none}.g{grid-template-columns:1fr 1fr}.c.big{grid-row:auto}.c.big .p{min-height:480px}.own{gap:36px}.how li{grid-template-columns:1fr;gap:4px}}
+@media(min-width:761px) and (max-width:1020px){.g{grid-template-columns:1fr 1fr}.c.big{grid-row:auto}.c.big .p{min-height:480px}.own{gap:36px}.how li{grid-template-columns:1fr;gap:4px}}
 
 /* motion */
 .hg h1 span,.hg h1 em,.hg p,.hg .btn{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}.hg h1 span{display:block}.hg h1 em{animation-delay:.18s}.hg p{animation-delay:.34s}.hg .btn{animation-delay:.48s}
@@ -111,6 +111,11 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 .ws input,.ws select{font:inherit;width:100%;min-width:0;padding:13px 16px;border:1px solid #2f3a1a33;border-radius:14px;background:#fff;color:var(--deep)}
 .ws .btn{background:var(--olive);color:#fff}.ws .btn[hidden],.ws form[hidden]{display:none}
 @media(max-width:560px){.ws form{grid-template-columns:1fr}}
+.top{z-index:20}.menu{display:flex;align-items:center;gap:30px}.menu a,.menu summary{font-weight:700;cursor:pointer;white-space:nowrap;list-style:none}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:' ▾'}
+.pop{position:absolute;top:100%;inset-inline:var(--pad);z-index:30;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;max-height:70vh;overflow:auto;padding:14px;background:var(--cream);color:var(--deep);border-radius:22px;box-shadow:0 24px 50px -20px #000a}
+.pop button{font:inherit;text-align:start;padding:11px 14px;border-radius:12px;cursor:pointer;background:#fff;border:0;color:inherit}.pop button:hover,.pop button:focus-visible{background:#F8D3DA}
+@media(max-width:760px){.top{flex-wrap:wrap;row-gap:12px}.menu{order:3;width:100%;justify-content:center;gap:24px}.pop{inset-inline:12px;grid-template-columns:1fr 1fr;font-size:15px}}
+.rev{text-align:center;padding:60px var(--pad)}#revs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:24px 0}#revs:empty{margin:18px 0}.rev blockquote{max-width:320px;background:#fff;border-radius:22px;padding:22px}.rev blockquote b{display:block;margin-top:10px}
 /* candle */
 .wishbox{position:relative;overflow:hidden;text-align:center;padding:30px 20px 50px;transition:background 1.2s,color 1.2s}
 .wishbox.night{background:#232b13;color:var(--cream)}
@@ -132,7 +137,7 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.arch img.on{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<div class="hero"><header class="top"><a class="n" href="#" dir="ltr">Wish in Layers</a><nav><a href="#sweets" data-s="n1"></a><a href="#design" data-s="n2"></a><a href="#workshop" data-s="wsNav"></a><a href="#kitchen" data-s="n3"></a><a href="#find" data-s="n4"></a></nav><div class="r"><a class="ab" id="about" href="about.html" data-s="about"></a><button class="lang" id="lang"></button><button class="bag" data-open></button></div></header>
+<div class="hero"><header class="top"><a class="n" href="#" dir="ltr">Wish in Layers</a><nav class="menu"><a href="about.html" id="about" data-s="about"></a><details class="dd"><summary data-s="n1"></summary><div class="pop" id="ddS"></div></details><details class="dd"><summary data-s="serv"></summary><div class="pop" id="ddV"></div></details></nav><div class="r"><button class="lang" id="lang"></button><button class="bag" data-open></button></div></header>
 <div class="hg"><div><h1><span id="h1"></span><em id="h2"></em></h1><p id="hp"></p><a class="btn" href="#crave" data-s="choose"></a></div><div class="arch" id="arch"></div></div></div>
 <svg aria-hidden="true" class="drip" viewBox="0 0 1280 110" preserveAspectRatio="none"><path fill="#6B8035" d="M0 0V20V50a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V69a18 18 0 0 0 36 0V32c0-18 28-18 28 0V35a18 18 0 0 0 36 0V32c0-18 28-18 28 0V57a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V77a18 18 0 0 0 36 0V32c0-18 28-18 28 0V40a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V62a18 18 0 0 0 36 0V32c0-18 28-18 28 0V32a18 18 0 0 0 36 0V32c0-18 28-18 28 0V72a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V54a18 18 0 0 0 36 0V32c0-18 28-18 28 0V37a18 18 0 0 0 36 0V32c0-18 28-18 28 0V66a18 18 0 0 0 36 0V32c0-18 28-18 28 0V26a18 18 0 0 0 36 0V32c0-18 28-18 28 0V59a18 18 0 0 0 36 0V32c0-18 28-18 28 0V43a18 18 0 0 0 36 0V32c0-18 28-18 28 0V28a18 18 0 0 0 36 0V32c0-18 28-18 28 0V0Z"/></svg>
 <div class="ribbon" aria-hidden="true"><div id="rib"></div></div>
@@ -158,8 +163,9 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 <section class="ws" id="workshop"><h2 data-s="wsT"></h2><p data-s="wsP"></p>
 <form id="wsf"><label><span data-s="name"></span><input id="wsn" autocomplete="name"></label><label><span data-s="wsDay"></span><select id="wsd"></select></label><label><span data-s="wsWho"></span><select id="wsw"></select></label><label><span data-s="wsCake"></span><select id="wsc"></select></label></form>
 <a class="btn" id="wsb" target="_blank" rel="noopener" data-s="wsBtn"></a><p class="na" id="wsx" hidden></p></section>
+<section class="rev" id="reviews"><h2 data-s="revT"></h2><div id="revs"></div><a class="btn" id="revb" target="_blank" rel="noopener" data-s="revB"></a></section>
 <section class="how" id="kitchen"><h2 id="kt"></h2><ol id="steps"></ol></section></main>
-<footer id="find"><img src="img/logo.png" alt="Wish in Layers"><div class="w"><span data-s="place"></span><br><bdi dir="ltr" id="tel"></bdi><div class="l" id="links"></div><div class="l"><a href="#workshop" data-s="wsNav"></a><a id="about2" href="about.html" data-s="about"></a></div></div><a class="btn" id="wa" target="_blank" rel="noopener" data-s="wa"></a><iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wish in Layers map"></iframe></footer>
+<footer id="find"><img src="img/logo.png" alt="Wish in Layers"><div class="w"><span data-s="place"></span><br><bdi dir="ltr" id="tel"></bdi><div class="l" id="links"></div><div class="l"><a href="#sweets" data-s="n1"></a><a href="#design" data-s="n2"></a><a href="#kitchen" data-s="n3"></a><a href="#find" data-s="n4"></a><a id="about2" href="about.html" data-s="about"></a></div></div><a class="btn" id="wa" target="_blank" rel="noopener" data-s="wa"></a><iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wish in Layers map"></iframe></footer>
 <div class="bar" id="bar" hidden><span id="count"></span><button class="btn" data-open data-s="view"></button></div>
 <dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st" data-s="yours"></h2><button id="x">✕</button></div><p id="empty" data-s="empty"></p><p id="cust" hidden data-s="custl"></p><div id="lines"></div>
 <form id="f" novalidate><label><span data-s="name"></span><input id="name" autocomplete="name"></label><label><span data-s="date"></span><input type="date" id="date"></label>
@@ -167,7 +173,7 @@ dialog[open]{animation:up2 .4s cubic-bezier(.2,.9,.3,1)}@keyframes up2{from{opac
 <p class="note" data-s="dnote"></p><label id="al" hidden><span data-s="addr"></span><input id="addr" autocomplete="street-address"></label><label><span data-s="notes"></span><textarea id="notes" rows="3"></textarea></label>
 <p class="err" id="err" role="alert" hidden></p><a class="btn" id="send" target="_blank" rel="noopener" href="#" data-s="wa2"></a></form></dialog>
 <script>
-const S={wsNav:['الورشة','Workshop'],wsT:['ورشة تزيين الكيك','Cake decorating workshop'],wsP:['احجز محلّك، تعا زيّن الكيك تبعك عنا، وخدها معك عالبيت. منأكّدلك الحجز عالواتساب.','Book a spot, decorate your cake with us and take it home. We confirm your booking on WhatsApp.'],wsDay:['أي يوم؟','Which day?'],wsWho:['كم شخص؟','How many people?'],wsCake:['أي كيك؟','Which cake?'],wsBtn:['احجز عالواتساب','Book on WhatsApp'],about:['من نحنا','About us'],dnote:['التوصيل حالياً ضمن الكورة فقط.','Delivery is currently within Koura only.'],wishh:['قبل ما تطلب، تمنّى','Before you order, make a wish'],n1:['الحلويات','Sweets'],n2:['تصميمك','Your design'],n3:['مطبخنا','Our kitchen'],n4:['وين نحنا','Find us'],choose:['نقّي حلوياتك','Choose your sweets'],crave:['شو جايي ع بالك؟','What are you craving?'],tap:['اكبس عاللي بتحبه','Tap what you love'],tapp:['ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.','Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there.'],all:['فرجيني الكل','Show all'],send1:['ابعتلنا تصميمك','Send us your design'],place:['دده، الكورة','Dedde, Koura'],wa:['اطلب عالواتساب','Order on WhatsApp'],view:['شوف الطلب','View order'],yours:['طلبك','Your order'],empty:['بعد ما ضفت شي. اكبس + على اللي بتحبه.','Nothing here yet. Tap + on what you love.'],custl:['تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.','Custom design: attach your photo in WhatsApp once it opens.'],name:['الاسم','Name'],date:['لأي تاريخ؟','For which date?'],pick:['استلام من المحل','Pickup'],del:['توصيل','Delivery'],addr:['عنوان التوصيل','Delivery address'],notes:['النكهة، الكتابة، عدد الأشخاص، حساسية','Flavor, writing, number of guests, allergies'],wa2:['افتح الطلب بالواتساب','Open order in WhatsApp']};
+const S={serv:['الخدمات','Services'],revT:['آراء الزبائن','What customers say'],revB:['التقييمات على غوغل','Reviews on Google'],wsNav:['الورشة','Workshop'],wsT:['ورشة تزيين الكيك','Cake decorating workshop'],wsP:['احجز محلّك، تعا زيّن الكيك تبعك عنا، وخدها معك عالبيت. منأكّدلك الحجز عالواتساب.','Book a spot, decorate your cake with us and take it home. We confirm your booking on WhatsApp.'],wsDay:['أي يوم؟','Which day?'],wsWho:['كم شخص؟','How many people?'],wsCake:['أي كيك؟','Which cake?'],wsBtn:['احجز عالواتساب','Book on WhatsApp'],about:['من نحنا','About us'],dnote:['التوصيل حالياً ضمن الكورة فقط.','Delivery is currently within Koura only.'],wishh:['قبل ما تطلب، تمنّى','Before you order, make a wish'],n1:['الحلويات','Sweets'],n2:['تصميمك','Your design'],n3:['مطبخنا','Our kitchen'],n4:['وين نحنا','Find us'],choose:['نقّي حلوياتك','Choose your sweets'],crave:['شو جايي ع بالك؟','What are you craving?'],tap:['اكبس عاللي بتحبه','Tap what you love'],tapp:['ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.','Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there.'],all:['فرجيني الكل','Show all'],send1:['ابعتلنا تصميمك','Send us your design'],place:['دده، الكورة','Dedde, Koura'],wa:['اطلب عالواتساب','Order on WhatsApp'],view:['شوف الطلب','View order'],yours:['طلبك','Your order'],empty:['بعد ما ضفت شي. اكبس + على اللي بتحبه.','Nothing here yet. Tap + on what you love.'],custl:['تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.','Custom design: attach your photo in WhatsApp once it opens.'],name:['الاسم','Name'],date:['لأي تاريخ؟','For which date?'],pick:['استلام من المحل','Pickup'],del:['توصيل','Delivery'],addr:['عنوان التوصيل','Delivery address'],notes:['النكهة، الكتابة، عدد الأشخاص، حساسية','Flavor, writing, number of guests, allergies'],wa2:['افتح الطلب بالواتساب','Open order in WhatsApp']};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let D,en=/[?&]l=ar/.test(location.search)?0:1,cat='',home=0,custom=false;const cart={};
 const t=o=>(o&&(en?o.en:o.ar))||'',src=u=>(u||'').replace(/^\/(?!\/)/,''),s=k=>S[k][en];
@@ -207,7 +213,7 @@ function draw(){
   const c=D.contact;$('links').replaceChildren(...[[en?'Map':'الخريطة',c.map],[en?'Call':'اتصل','tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
   const gm='https://www.google.com/maps?q=34.381288,35.805703&z=17&output=embed&hl='+(en?'en':'ar');if($('gmap').getAttribute('src')!==gm)$('gmap').src=gm;
   $('about').href=$('about2').href='about.html'+(en?'':'?l=ar');
-  workshop();shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
+  menus();reviews();workshop();shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io='IntersectionObserver'in window&&!still?new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
@@ -242,6 +248,14 @@ function workshop(){
   const off=w.available===false;$('wsf').hidden=$('wsb').hidden=off;$('wsx').hidden=!off;$('wsx').textContent=en?'Not available now':'مش متوفر هلّق';wsLink();
 }
 $('wsf').oninput=wsLink;$('wsf').onsubmit=e=>e.preventDefault();
+function menus(){
+  const go=(label,fn)=>{const b=el('button','',label);b.type='button';b.onclick=()=>{document.querySelectorAll('.dd').forEach(d=>d.open=false);fn()};return b},to=id=>()=>$(id).scrollIntoView(),pickCat=k=>()=>{cat=k;shelf();$('sweets').scrollIntoView()};
+  $('ddS').replaceChildren(...D.categories.map(c=>go(t(c.name),pickCat(c.key))));
+  $('ddV').replaceChildren(go(s('wsT'),to('workshop')),go(en?'Custom cake design':'تصميم كيك خاص',to('design')),go(en?'Decorating boxes':'بوكسات التزيين',pickCat('box')),go(en?'Dessert cups for birthdays':'حلو الكاسات لأعياد الميلاد',pickCat('glass')),go(en?'Delivery (Koura) or pickup':'توصيل ضمن الكورة أو استلام',()=>open(custom)));
+}
+function reviews(){$('revs').replaceChildren(...(D.reviews||[]).filter(r=>r.text).map(r=>{const q=el('blockquote');q.append(el('p','',r.text),el('b','',r.name||''));return q}));$('revb').href=D.contact.map}
+document.addEventListener('click',e=>document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd').forEach(d=>d.open=false)});
 const open=c=>{custom=c;order();$('sheet').showModal()};
 $('lang').onclick=()=>{en=1-en;draw()};$('all').onclick=()=>{cat='';shelf()};$('custom').onclick=()=>open(true);
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(custom));

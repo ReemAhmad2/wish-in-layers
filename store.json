@@ -915,5 +915,6 @@
  "workshop": {
   "available": true,
   "day": "6"
- }
+ },
+ "reviews": []
 }
