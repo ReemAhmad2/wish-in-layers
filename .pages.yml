@@ -412,6 +412,56 @@
               "type": "string"
             }
           ]
+        },
+        {
+          "name": "workshop",
+          "label": "ورشة التزيين",
+          "type": "object",
+          "fields": [
+            {
+              "name": "available",
+              "label": "الحجز مفتوح؟",
+              "type": "boolean",
+              "default": true
+            },
+            {
+              "name": "day",
+              "label": "يوم الورشة",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "value": "1",
+                    "label": "الاثنين"
+                  },
+                  {
+                    "value": "2",
+                    "label": "الثلاثاء"
+                  },
+                  {
+                    "value": "3",
+                    "label": "الأربعاء"
+                  },
+                  {
+                    "value": "4",
+                    "label": "الخميس"
+                  },
+                  {
+                    "value": "5",
+                    "label": "الجمعة"
+                  },
+                  {
+                    "value": "6",
+                    "label": "السبت"
+                  },
+                  {
+                    "value": "0",
+                    "label": "الأحد"
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     }
