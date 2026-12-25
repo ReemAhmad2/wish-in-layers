@@ -111,7 +111,7 @@
      "fr": "Gâteau moyen"
     },
     {
-     "ar": "قياس تاني",
+     "ar": "حجم آخر",
      "en": "Another size",
      "fr": "Autre taille"
     }
@@ -119,7 +119,7 @@
   },
   "about": {
    "title": {
-    "ar": "من نحنا",
+    "ar": "من نحن",
     "en": "About us",
     "fr": "À propos"
    },
@@ -139,7 +139,7 @@
     "fr": "On prend soin de ce qu’on vous sert : mains propres, ustensiles propres et une boîte qui protège votre commande."
    },
    "title2": {
-    "ar": "شو منقدّم",
+    "ar": "ماذا نقدّم",
     "en": "What we offer",
     "fr": "Ce qu’on propose"
    },
@@ -173,7 +173,7 @@
   },
   "labels": {
    "cSend": {
-    "ar": "ابعت",
+    "ar": "إرسال",
     "en": "Send",
     "fr": "Envoyer"
    },
@@ -213,32 +213,32 @@
     "fr": "Atelier de décoration de gâteaux"
    },
    "wsP": {
-    "ar": "احجز محلّك، تعا زيّن الكيك تبعك عنا، وخدها معك عالبيت. منأكّدلك الحجز عالواتساب.",
+    "ar": "احجز مكانك، زيّن الكيك الخاص بك لدينا، وخذه معك إلى البيت. نؤكد لك الحجز عبر واتساب.",
     "en": "Book a spot, decorate your cake with us and take it home. We confirm your booking on WhatsApp.",
     "fr": "Réservez votre place, décorez votre gâteau avec nous et emportez-le. On confirme la réservation sur WhatsApp."
    },
    "wsDay": {
-    "ar": "أي يوم؟",
+    "ar": "في أي يوم؟",
     "en": "Which day?",
     "fr": "Quel jour ?"
    },
    "wsWho": {
-    "ar": "كم شخص؟",
+    "ar": "كم عدد الأشخاص؟",
     "en": "How many people?",
     "fr": "Combien de personnes ?"
    },
    "wsCake": {
-    "ar": "أي كيك؟",
+    "ar": "أي نوع من الكيك؟",
     "en": "Which cake?",
     "fr": "Quel gâteau ?"
    },
    "wsBtn": {
-    "ar": "احجز عالواتساب",
+    "ar": "احجز عبر واتساب",
     "en": "Book on WhatsApp",
     "fr": "Réserver sur WhatsApp"
    },
    "about": {
-    "ar": "من نحنا",
+    "ar": "من نحن",
     "en": "About us",
     "fr": "À propos"
    },
@@ -268,7 +268,7 @@
     "fr": "Notre cuisine"
    },
    "choose": {
-    "ar": "نقّي حلوياتك",
+    "ar": "اختر حلوياتك",
     "en": "Choose your sweets",
     "fr": "Choisir mes douceurs"
    },
@@ -278,22 +278,22 @@
     "fr": "De quoi avez-vous envie ?"
    },
    "tap": {
-    "ar": "اكبس عاللي بتحبه",
+    "ar": "اضغط على ما تحب",
     "en": "Tap what you love",
     "fr": "Touchez ce qui vous plaît"
    },
    "tapp": {
-    "ar": "ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.",
+    "ar": "أضف حلوياتك واختر التاريخ، ثم يُفتح الطلب في واتساب حيث نتفق على السعر.",
     "en": "Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there.",
     "fr": "Ajoutez vos douceurs, choisissez une date et la commande s’ouvre dans WhatsApp. On y fixe le prix ensemble."
    },
    "all": {
-    "ar": "فرجيني الكل",
+    "ar": "عرض الكل",
     "en": "Show all",
     "fr": "Tout voir"
    },
    "send1": {
-    "ar": "ابعتلنا تصميمك",
+    "ar": "أرسل تصميمك",
     "en": "Send us your design",
     "fr": "Envoyez-nous votre idée"
    },
@@ -303,12 +303,12 @@
     "fr": "Dedde, Koura"
    },
    "wa": {
-    "ar": "اطلب عالواتساب",
+    "ar": "اطلب عبر واتساب",
     "en": "Order on WhatsApp",
     "fr": "Commander sur WhatsApp"
    },
    "view": {
-    "ar": "شوف الطلب",
+    "ar": "عرض الطلب",
     "en": "View order",
     "fr": "Voir la commande"
    },
@@ -318,12 +318,12 @@
     "fr": "Votre commande"
    },
    "empty": {
-    "ar": "بعد ما ضفت شي. اكبس + على اللي بتحبه.",
+    "ar": "لم تتم إضافة أي صنف بعد. اضغط + على ما تحب.",
     "en": "Nothing here yet. Tap + on what you love.",
     "fr": "Rien pour l’instant. Touchez + sur ce qui vous plaît."
    },
    "custl": {
-    "ar": "تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.",
+    "ar": "تصميم خاص: أرفق الصورة في واتساب بعد فتحه.",
     "en": "Custom design: attach your photo in WhatsApp once it opens.",
     "fr": "Gâteau personnalisé : joignez votre photo dans WhatsApp une fois ouvert."
    },
@@ -333,7 +333,7 @@
     "fr": "Nom"
    },
    "date": {
-    "ar": "لأي تاريخ؟",
+    "ar": "تاريخ الاستلام أو التوصيل",
     "en": "For which date?",
     "fr": "Pour quelle date ?"
    },
@@ -358,7 +358,7 @@
     "fr": "Goût, texte à écrire, nombre d’invités, allergies"
    },
    "wa2": {
-    "ar": "افتح الطلب بالواتساب",
+    "ar": "فتح الطلب في واتساب",
     "en": "Open order in WhatsApp",
     "fr": "Ouvrir la commande dans WhatsApp"
    },
@@ -373,12 +373,12 @@
     "fr": "Photo à venir"
    },
    "na": {
-    "ar": "مش متوفر هلّق",
+    "ar": "غير متوفر حالياً",
     "en": "Not available now",
     "fr": "Indisponible"
    },
    "callL": {
-    "ar": "اتصل",
+    "ar": "اتصال",
     "en": "Call",
     "fr": "Appeler"
    },
@@ -403,47 +403,47 @@
     "fr": "Livraison (Koura) ou retrait"
    },
    "candleLit": {
-    "ar": "تمنّى أمنية… واكبس عالشمعة",
+    "ar": "تمنّ أمنية… ثم اضغط على الشمعة",
     "en": "Make a wish… and tap the candle",
     "fr": "Faites un vœu… et touchez la bougie"
    },
    "candleOut": {
-    "ar": "انطفت! اكبس كمان مرة لتضويها",
+    "ar": "انطفأت الشمعة! اضغط مرة أخرى لإضاءتها",
     "en": "Out! Tap again to relight",
     "fr": "Soufflée ! Touchez encore pour la rallumer"
    },
    "chatHi": {
-    "ar": "أهلا! اكتب رسالتك وابعتها.",
+    "ar": "أهلاً! اكتب رسالتك ثم أرسلها.",
     "en": "Hi! Write your message and send it.",
     "fr": "Bonjour ! Écrivez votre message et envoyez-le."
    },
    "chatPh": {
-    "ar": "اكتب هون…",
+    "ar": "اكتب هنا…",
     "en": "Write here…",
     "fr": "Écrivez ici…"
    },
    "errNone": {
-    "ar": "ضيف صنف واحد عالقليلة.",
+    "ar": "أضف صنفاً واحداً على الأقل.",
     "en": "Add at least one sweet first.",
     "fr": "Ajoutez d’abord au moins une douceur."
    },
    "errDate": {
-    "ar": "اختار التاريخ أول.",
+    "ar": "اختر التاريخ أولاً.",
     "en": "Pick a date first.",
     "fr": "Choisissez d’abord une date."
    },
    "msgOrder": {
-    "ar": "مرحبا Wish in Layers، بدي اطلب:",
+    "ar": "مرحباً Wish in Layers، أريد أن أطلب:",
     "en": "Hello Wish in Layers, I would like to order:",
     "fr": "Bonjour Wish in Layers, je voudrais commander :"
    },
    "msgCustom": {
-    "ar": "تصميم خاص (رح رفق الصورة)",
+    "ar": "تصميم خاص (سأرفق الصورة)",
     "en": "A custom design (I will attach the photo)",
     "fr": "Un gâteau personnalisé (je joindrai la photo)"
    },
    "msgWs": {
-    "ar": "مرحبا Wish in Layers، بدي احجز ورشة التزيين:",
+    "ar": "مرحباً Wish in Layers، أريد حجز ورشة التزيين:",
     "en": "Hello Wish in Layers, I would like to book the decorating workshop:",
     "fr": "Bonjour Wish in Layers, je voudrais réserver l’atelier de décoration :"
    },
@@ -453,17 +453,17 @@
     "fr": "Accueil"
    },
    "mapT": {
-    "ar": "وين نحنا",
+    "ar": "موقعنا",
     "en": "Find us",
     "fr": "Nous trouver"
    },
    "mapP": {
-    "ar": "دده، الكورة. مرّ لعنا، أو منوصّلك ضمن الكورة.",
+    "ar": "دده، الكورة. زورونا في المحل، أو نوصل طلبك ضمن الكورة.",
     "en": "Dedde, Koura. Drop by, or we deliver within Koura.",
     "fr": "Dedde, Koura. Passez nous voir, ou on vous livre dans le Koura."
    },
    "mapB": {
-    "ar": "كيف بوصل؟",
+    "ar": "كيفية الوصول",
     "en": "Get directions",
     "fr": "Itinéraire"
    },
@@ -473,22 +473,22 @@
     "fr": "Notre équipe"
    },
    "teamP": {
-    "ar": "الناس اللي ورا كل كيكة.",
+    "ar": "الأشخاص وراء كل كيكة.",
     "en": "The people behind every cake.",
     "fr": "Celles et ceux derrière chaque gâteau."
    },
    "find": {
-    "ar": "شو عم تنبّش؟ كيك، كوكيز…",
+    "ar": "ابحث عن كيك، كوكيز…",
     "en": "Search cakes, cookies…",
     "fr": "Chercher un gâteau, un cookie…"
    },
    "sug": {
-    "ar": "ممكن يعجبك كمان",
+    "ar": "قد يعجبك أيضاً",
     "en": "You might also like",
     "fr": "Vous aimerez peut-être aussi"
    },
    "none": {
-    "ar": "ما لقينا شي بهالاسم",
+    "ar": "لا توجد نتائج بهذا الاسم",
     "en": "Nothing found with that name",
     "fr": "Aucun résultat pour ce nom"
    },

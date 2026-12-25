@@ -6,14 +6,14 @@ if(!['ar','en','fr'].includes(L))L='en';
 const t=o=>(o&&(o[L]||(L==='ar'?o.ar||o.en:o.en||o.ar)))||'',tr=(ar,en,fr)=>({ar,en,fr})[L],s=k=>t(D.labels[k]);
 const pic=(u,a)=>{const p=el('div','p');if(!u){p.classList.add('none');p.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 54h40M16 54V40h32v14M21 40V28h22v12M16 46c4 4 8-4 12 0s8-4 12 0 6-2 8 0M32 28v-9"/><path d="M32 8c5 6 3 9 0 9s-5-3 0-9z"/></svg>';p.append(el('small','',s('soon')));return p}const i=el('img');i.src=u;i.alt=a||'';i.loading='lazy';p.append(i);return p};
 function change(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<1)delete cart[i];order()}
-function qty(i){const q=el('div','q'),n=t(D.products[i].name),m=el('button','','−'),p=el('button','','+');m.type=p.type='button';m.setAttribute('aria-label',(tr('نقّص ','Remove one ','Retirer un '))+n);p.setAttribute('aria-label',(tr('زيد ','Add one ','Ajouter un '))+n);m.onclick=()=>change(i,-1);p.onclick=()=>change(i,1);q.append(m,el('span','',cart[i]),p);return q}
+function qty(i){const q=el('div','q'),n=t(D.products[i].name),m=el('button','','−'),p=el('button','','+');m.type=p.type='button';m.setAttribute('aria-label',(tr('إنقاص ','Remove one ','Retirer un '))+n);p.setAttribute('aria-label',(tr('زيادة ','Add one ','Ajouter un '))+n);m.onclick=()=>change(i,-1);p.onclick=()=>change(i,1);q.append(m,el('span','',cart[i]),p);return q}
 const off=p=>p.available===false||D.categories.some(c=>c.key===p.category&&c.available===false),na=()=>el('small','na',s('na'));
-function ctl(i){if(off(D.products[i])){delete cart[i];return na()}if(cart[i])return qty(i);const b=el('button','add','+');b.setAttribute('aria-label',(tr('ضيف ','Add ','Ajouter '))+t(D.products[i].name));b.onclick=()=>change(i,1);return b}
+function ctl(i){if(off(D.products[i])){delete cart[i];return na()}if(cart[i])return qty(i);const b=el('button','add','+');b.setAttribute('aria-label',(tr('إضافة ','Add ','Ajouter '))+t(D.products[i].name));b.onclick=()=>change(i,1);return b}
 function order(){
   const k=Object.keys(cart),n=k.reduce((a,i)=>a+cart[i],0);
   document.querySelectorAll('[data-i]').forEach(c=>c.lastChild.lastChild.replaceWith(ctl(c.dataset.i)));
   document.querySelector('.bag').textContent=s('bag')+(n?' ('+n+')':'');
-  $('bar').hidden=!n;$('count').textContent=tr('بالطلب: '+n,n+(n>1?' sweets added':' sweet added'),n+(n>1?' douceurs ajoutées':' douceur ajoutée'));
+  $('bar').hidden=!n;$('count').textContent=tr('في الطلب: '+n,n+(n>1?' sweets added':' sweet added'),n+(n>1?' douceurs ajoutées':' douceur ajoutée'));
   $('lines').replaceChildren(...k.map(i=>{const l=el('div','line');l.append(el('b','',t(D.products[i].name)),qty(i));return l}));
   $('empty').hidden=n>0||custom;$('cust').hidden=!custom;$('err').hidden=true;link();
 }
@@ -73,7 +73,7 @@ function auto(id,every){
     r.scrollBy({left:dir*(document.documentElement.dir==='rtl'?-1:1)*(r.firstChild.offsetWidth+parseFloat(getComputedStyle(r).columnGap)),behavior:'smooth'});
   },250);
 }
-function playBtn(){const b=$('play');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(paused?'M8 5.500v13l10.500-6.500Z':'M9 6v12M15 6v12')+'"/></svg>';b.setAttribute('aria-label',paused?tr('شغّل الحركة','Play the slider','Lancer le défilement'):tr('وقّف الحركة','Pause the slider','Arrêter le défilement'))}
+function playBtn(){const b=$('play');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(paused?'M8 5.500v13l10.500-6.500Z':'M9 6v12M15 6v12')+'"/></svg>';b.setAttribute('aria-label',paused?tr('تشغيل الحركة','Play the slider','Lancer le défilement'):tr('إيقاف الحركة','Pause the slider','Arrêter le défilement'))}
 $('play').onclick=()=>{paused=!paused;playBtn()};if('IntersectionObserver'in window){auto('grid',3000);auto('revs',5000)}
 $('q').oninput=()=>{cat=sea='';shelf()};
 // الشريط المتحرك: أسامي الأقسام
@@ -87,13 +87,13 @@ function team(){
     a.append(f,el('h3','',t(m.name)),el('b','',t(m.role)));if(t(m.bio))a.append(el('p','',t(m.bio)));return a}));
 }
 function draw(){
-  const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('x').setAttribute('aria-label',tr('سكّر','Close','Fermer'));
+  const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('x').setAttribute('aria-label',tr('إغلاق','Close','Fermer'));
   document.querySelectorAll('[data-s]').forEach(e=>e.textContent=s(e.dataset.s));
   $('h1').textContent=t(D.hero.line1);$('h2').textContent=t(D.hero.line2);$('hp').textContent=t(D.hero.text);
   $('dt').textContent=t(D.design.title);$('dp').textContent=t(D.design.text);
   $('cats').replaceChildren(...[{key:'*',name:D.labels.all},...D.categories].map(c=>{const b=el('button','cat');b.type='button';b.dataset.k=c.key;b.append(c.key==='*'?sym('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>'):pic(c.image),el('b','',t(c.name)));if(c.seasons)rings(b,c.seasons);if(c.available===false)b.append(na());b.onclick=()=>{cat=cat===c.key?'':c.key;sea='';$('q').value='';shelf()};return b}));
   const more=el('button','cat more');more.type='button';more.append(sym('+'),el('b'));more.onclick=()=>{allCats=!allCats;fit()};$('cats').append(more);
-  $('q').placeholder=s('find');$('q').setAttribute('aria-label',s('find'));$('wsq').setAttribute('aria-label',tr('سكّر','Close','Fermer'));document.querySelectorAll('.arr button').forEach(b=>b.setAttribute('aria-label',+b.dataset.d>0?tr('التالي','Next','Suivant'):tr('السابق','Previous','Précédent')));
+  $('q').placeholder=s('find');$('q').setAttribute('aria-label',s('find'));$('wsq').setAttribute('aria-label',tr('إغلاق','Close','Fermer'));document.querySelectorAll('.arr button').forEach(b=>b.setAttribute('aria-label',+b.dataset.d>0?tr('التالي','Next','Suivant'):tr('السابق','Previous','Précédent')));
   const c=D.contact;$('links').replaceChildren(...[[s('callL'),'tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
   const gm='https://www.google.com/maps?q='+encodeURIComponent(D.contact.coords)+'&z=17&output=embed&hl='+L;if($('gmap').getAttribute('src')!==gm)$('gmap').src=gm;
   $('mapb').hidden=!c.map;if(c.map)$('mapb').href=c.map;
@@ -118,7 +118,7 @@ function slides(){
     const n=(at+1)%SL.length;if(Date.now()-turn>5000&&$('arch').children[n].naturalWidth)show(n);
   },300);
 }
-function say(){const o=$('candle').classList.contains('out');$('wish').textContent=o?s('candleOut'):s('candleLit');$('candle').setAttribute('aria-label',o?(tr('ضوّي الشمعة','Relight the candle','Rallumer la bougie')):(tr('طفّي الشمعة','Blow out the candle','Souffler la bougie')))}
+function say(){const o=$('candle').classList.contains('out');$('wish').textContent=o?s('candleOut'):s('candleLit');$('candle').setAttribute('aria-label',o?(tr('إضاءة الشمعة','Relight the candle','Rallumer la bougie')):(tr('إطفاء الشمعة','Blow out the candle','Souffler la bougie')))}
 $('candle').onclick=()=>{
   const o=$('candle').classList.toggle('out'),box=$('wishbox');box.classList.toggle('night',o);$('candle').setAttribute('aria-pressed',o);say();
   box.querySelectorAll('.speck').forEach(x=>x.remove());
@@ -146,7 +146,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.d
 const bubble=(text,me)=>{$('clog').append(el('p',me?'me':'',text));$('clog').scrollTop=1e6};
 function chat(){
   $('clog').replaceChildren();bubble(s('chatHi'));
-  $('cm').placeholder=s('chatPh');$('cm').setAttribute('aria-label',$('cm').placeholder);$('cfab').setAttribute('aria-label',tr('احكي معنا','Chat with us','Écrivez-nous'));$('cx').setAttribute('aria-label',tr('سكّر','Close','Fermer'));
+  $('cm').placeholder=s('chatPh');$('cm').setAttribute('aria-label',$('cm').placeholder);$('cfab').setAttribute('aria-label',tr('تحدّث معنا','Chat with us','Écrivez-nous'));$('cx').setAttribute('aria-label',tr('إغلاق','Close','Fermer'));
 }
 const chatOpen=o=>{$('cbox').hidden=!o;$('cfab').setAttribute('aria-expanded',o)};
 $('cfab').onclick=()=>chatOpen($('cbox').hidden);$('cx').onclick=()=>chatOpen(false);

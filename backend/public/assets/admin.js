@@ -9,8 +9,8 @@ async function save(el,on){
 }
 async function send(url,body){
   const r=await fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify(body)}).catch(()=>null);
-  if(r?.ok)return toast('انحفظ'),true;
-  toast(r&&[401,419].includes(r.status)?'خلصت الجلسة. حدّث الصفحة وادخل من جديد.':'ما انحفظ. تأكد من الإنترنت وجرّب كمان مرة.',true);return false;
+  if(r?.ok)return toast('تم الحفظ'),true;
+  toast(r&&[401,419].includes(r.status)?'انتهت الجلسة. حدّث الصفحة وسجّل الدخول من جديد.':'لم يتم الحفظ. تحقق من الإنترنت وحاول مرة أخرى.',true);return false;
 }
 document.addEventListener('change',async e=>{const el=e.target;if(!el.matches('input[data-toggle]'))return;el.disabled=true;if(!await save(el,el.checked))el.checked=!el.checked;el.disabled=false;el.focus();filter()});
 document.addEventListener('click',async e=>{
@@ -20,7 +20,7 @@ document.addEventListener('click',async e=>{
   const add=e.target.closest('[data-add]');
   if(add){const l=add.closest('[data-list]'),rows=l.querySelector('[data-rows]');rows.insertAdjacentHTML('beforeend',l.querySelector('template').innerHTML.replaceAll('__i__','n'+Date.now()));rows.lastElementChild.querySelector('input').focus()}
 });
-document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.confirm&&!confirm(f.dataset.confirm)){e.preventDefault();return}if(f.dataset.busy){e.preventDefault();toast('عم نجهّز الصورة، ثانية…')}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.confirm&&!confirm(f.dataset.confirm)){e.preventDefault();return}if(f.dataset.busy){e.preventDefault();toast('يتم تجهيز الصورة، لحظة…')}});
 
 // الصورة بتتصغّر بالمتصفح قبل الرفع: أسرع عالموبايل، وبتضل تحت حد الاستضافة
 document.querySelectorAll('[data-photo]').forEach(box=>{
@@ -38,7 +38,7 @@ document.querySelectorAll('[data-photo]').forEach(box=>{
       }
       img.src=URL.createObjectURL(file);img.hidden=false;box.querySelector('.frame span').hidden=true;
       const rm=box.querySelector('[type=checkbox]');if(rm)rm.checked=false;
-    }catch{input.value='';toast('ما قدرنا نفتح هالصورة. جرّب JPG أو PNG.',true)}
+    }catch{input.value='';toast('تعذّر فتح هذه الصورة. جرّب JPG أو PNG.',true)}
     delete form.dataset.busy;
   };
 });

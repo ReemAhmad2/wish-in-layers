@@ -52,16 +52,16 @@ class CategoryController extends Controller
         $category->save();
         $category->seasons()->sync($data['seasons'] ?? []);
 
-        return redirect()->route('admin.categories.index')->with('ok', 'انحفظ قسم «'.$category->name['ar'].'».');
+        return redirect()->route('admin.categories.index')->with('ok', 'تم حفظ قسم «'.$category->name['ar'].'».');
     }
 
     public function destroy(Category $category)
     {
         if ($category->products()->exists()) {
-            return back()->with('bad', 'في أصناف تحت «'.$category->name['ar'].'». انقلها لقسم تاني أو امحيها أول.');
+            return back()->with('bad', 'يوجد أصناف ضمن «'.$category->name['ar'].'». انقلها إلى قسم آخر أو احذفها أولاً.');
         }
         $category->delete();
 
-        return redirect()->route('admin.categories.index')->with('ok', 'انمحى قسم «'.$category->name['ar'].'».');
+        return redirect()->route('admin.categories.index')->with('ok', 'تم حذف قسم «'.$category->name['ar'].'».');
     }
 }

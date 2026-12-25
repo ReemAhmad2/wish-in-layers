@@ -1,12 +1,12 @@
 <x-admin title="الأصناف">
 <x-slot:actions>
-  <a class="btn ghost" href="{{ route('admin.products.home') }}">ترتيب أول الصفحة</a>
-  <a class="btn" href="{{ route('admin.products.create') }}">ضيف صنف</a>
+  <a class="btn ghost" href="{{ route('admin.products.home') }}">ترتيب الصفحة الرئيسية</a>
+  <a class="btn" href="{{ route('admin.products.create') }}">إضافة صنف</a>
 </x-slot:actions>
 
 @if ($seasons->isNotEmpty())
 <section class="now">
-  <div><h2>شو الموسم هلّق؟</h2><p>ضوّي الموسم، وكل أصنافه بتصير متوفرة بالموقع. طفّيه، وبيصيروا «مش متوفر هلّق».</p></div>
+  <div><h2>ما هو الموسم الحالي؟</h2><p>عند تفعيل الموسم، تصبح كل أصنافه متوفرة في الموقع. وعند إيقافه، تظهر «غير متوفر حالياً».</p></div>
   <div class="picker">
     @foreach ($seasons as $season)
       <button type="button" class="pick big" style="--c:{{ $season->iconData()['color'] }}" aria-pressed="{{ $season->active ? 'true' : 'false' }}" data-toggle="{{ route('admin.toggle.season', $season) }}"><span class="ring"><x-icon :season="$season"/></span>{{ $season->name['ar'] }}</button>
@@ -16,28 +16,28 @@
 @endif
 
 <div class="tools">
-  <input type="search" id="q" placeholder="دوّر على صنف" aria-label="دوّر على صنف">
-  <select id="show" aria-label="فرجيني">
-    <option value="">كل الأصناف</option><option value="photo">بدها صورة</option><option value="off">مش متوفرة</option>
+  <input type="search" id="q" placeholder="بحث عن صنف" aria-label="بحث عن صنف">
+  <select id="show" aria-label="عرض">
+    <option value="">كل الأصناف</option><option value="photo">بحاجة إلى صورة</option><option value="off">غير متوفرة</option>
   </select>
-  <select id="jump" aria-label="روح لقسم">
-    <option value="">روح لقسم…</option>
+  <select id="jump" aria-label="الانتقال إلى قسم">
+    <option value="">الانتقال إلى قسم…</option>
     @foreach ($categories as $category)<option value="c{{ $category->id }}">{{ $category->name['ar'] }}</option>@endforeach
   </select>
 </div>
-<p class="empty" id="none" hidden>ما لقينا أصناف.</p>
+<p class="empty" id="none" hidden>لم يتم العثور على أصناف.</p>
 
 @foreach ($categories as $category)
 <section class="group" data-sort="{{ route('admin.reorder', 'products') }}" id="c{{ $category->id }}">
   <header>
     <h2>{{ $category->name['ar'] }}</h2>
     @foreach ($category->seasons as $season)<span class="tag" style="--c:{{ $season->iconData()['color'] }}">{{ $season->name['ar'] }}</span>@endforeach
-    <a href="{{ route('admin.products.create', ['category' => $category->id]) }}">ضيف صنف هون</a>
+    <a href="{{ route('admin.products.create', ['category' => $category->id]) }}">إضافة صنف هنا</a>
     <span class="end">القسم متوفر <x-switch name="available" :on="$category->available" :label="'القسم متوفر: '.$category->name['ar']" :url="route('admin.toggle.category', $category)"/></span>
   </header>
   @forelse ($category->products as $product)
   <article data-id="{{ $product->id }}" class="row" id="p{{ $product->id }}" data-name="{{ mb_strtolower(implode(' ', $product->name)) }}" data-photo-missing="{{ \App\Support\Images::uploaded($product->image) ? 0 : 1 }}">
-    <a class="thumb" href="{{ route('admin.products.edit', $product) }}" aria-label="عدّل {{ $product->name['ar'] }}">@if ($product->image)<img src="{{ $product->imageUrl() }}" alt="" loading="lazy">@else<span>بلا صورة</span>@endif</a>
+    <a class="thumb" href="{{ route('admin.products.edit', $product) }}" aria-label="تعديل {{ $product->name['ar'] }}">@if ($product->image)<img src="{{ $product->imageUrl() }}" alt="" loading="lazy">@else<span>لا توجد صورة</span>@endif</a>
     <a class="who" href="{{ route('admin.products.edit', $product) }}"><b>{{ $product->name['ar'] }}</b><small dir="ltr">{{ $product->name['en'] ?? '' }}</small></a>
     <div class="picker small">
       @foreach ($seasons as $season)
@@ -48,7 +48,7 @@
     <x-grip :name="$product->name['ar']"/>
   </article>
   @empty
-  <p class="empty">ما في أصناف بهالقسم بعد.</p>
+  <p class="empty">لا توجد أصناف في هذا القسم بعد.</p>
   @endforelse
 </section>
 @endforeach

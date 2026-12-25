@@ -22,11 +22,11 @@ class AuthController extends Controller
 
         $key = 'login:'.mb_strtolower($credentials['email']).'|'.$request->ip();
         if (RateLimiter::tooManyAttempts($key, 5)) {
-            throw ValidationException::withMessages(['email' => 'جرّبت كتير. ارجع جرّب بعد '.RateLimiter::availableIn($key).' ثانية.']);
+            throw ValidationException::withMessages(['email' => 'محاولات كثيرة. حاول مجدداً بعد '.RateLimiter::availableIn($key).' ثانية.']);
         }
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             RateLimiter::hit($key);
-            throw ValidationException::withMessages(['email' => 'الإيميل أو كلمة السر غلط.']);
+            throw ValidationException::withMessages(['email' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة.']);
         }
         RateLimiter::clear($key);
         $request->session()->regenerate();
@@ -56,6 +56,6 @@ class AuthController extends Controller
         ]);
         $request->user()->update(['password' => $data['password']]);
 
-        return back()->with('ok', 'تغيّرت كلمة السر.');
+        return back()->with('ok', 'تم تغيير كلمة المرور.');
     }
 }

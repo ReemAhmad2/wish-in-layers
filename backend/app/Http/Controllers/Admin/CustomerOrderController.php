@@ -12,19 +12,19 @@ class CustomerOrderController extends Controller
 {
     public function store(Request $request, Customer $customer)
     {
-        return $this->save($request, $customer->orders()->make(), 'انضاف الطلب.');
+        return $this->save($request, $customer->orders()->make(), 'تمت إضافة الطلب.');
     }
 
     public function update(Request $request, CustomerOrder $order)
     {
-        return $this->save($request, $order, 'انحفظ الطلب.');
+        return $this->save($request, $order, 'تم حفظ الطلب.');
     }
 
     public function destroy(CustomerOrder $order)
     {
         $order->delete();
 
-        return redirect()->route('admin.customers.edit', $order->customer_id)->with('ok', 'انمحى الطلب.');
+        return redirect()->route('admin.customers.edit', $order->customer_id)->with('ok', 'تم حذف الطلب.');
     }
 
     public function photo(CustomerOrder $order)

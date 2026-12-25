@@ -42,13 +42,13 @@ class SeasonController extends Controller
             'active' => $request->boolean('active'),
         ])->save();
 
-        return redirect()->route('admin.seasons.index')->with('ok', 'انحفظ موسم «'.$season->name['ar'].'».');
+        return redirect()->route('admin.seasons.index')->with('ok', 'تم حفظ موسم «'.$season->name['ar'].'».');
     }
 
     public function destroy(Season $season)
     {
         $season->delete();
 
-        return redirect()->route('admin.seasons.index')->with('ok', 'انمحى موسم «'.$season->name['ar'].'». أصنافه صارت لكل السنة.');
+        return redirect()->route('admin.seasons.index')->with('ok', 'تم حذف موسم «'.$season->name['ar'].'». أصبحت أصنافه متوفرة طوال السنة.');
     }
 }

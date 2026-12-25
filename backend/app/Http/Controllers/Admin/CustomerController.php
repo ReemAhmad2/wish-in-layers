@@ -48,7 +48,7 @@ class CustomerController extends Controller
             }
         });
 
-        return redirect()->route('admin.customers.edit', $customer)->with('ok', 'انضاف «'.$customer->name.'».');
+        return redirect()->route('admin.customers.edit', $customer)->with('ok', 'تمت إضافة «'.$customer->name.'».');
     }
 
     /** صفحة الزبون: معلوماته، وكل طلباته. */
@@ -61,14 +61,14 @@ class CustomerController extends Controller
     {
         $this->save($request, $customer, $request->validate($this->rules($customer)));
 
-        return redirect()->route('admin.customers.edit', $customer)->with('ok', 'انحفظ «'.$customer->name.'».');
+        return redirect()->route('admin.customers.edit', $customer)->with('ok', 'تم حفظ «'.$customer->name.'».');
     }
 
     public function destroy(Customer $customer)
     {
         $customer->delete();
 
-        return redirect()->route('admin.customers.index')->with('ok', 'انمحى «'.$customer->name.'» مع طلباته.');
+        return redirect()->route('admin.customers.index')->with('ok', 'تم حذف «'.$customer->name.'» مع طلباته.');
     }
 
     public function photo(Customer $customer)
@@ -90,11 +90,11 @@ class CustomerController extends Controller
             'phone' => ['nullable', 'string', 'max:30', function (string $attribute, mixed $value, Closure $fail) use ($customer) {
                 $key = Customer::phoneKey($value);
                 if (strlen((string) $key) < 6) {
-                    return $fail('تأكد من رقم التلفون، مش مكتوب صح.');
+                    return $fail('تحقق من رقم الهاتف، الصيغة غير صحيحة.');
                 }
                 $other = Customer::where('phone_key', $key)->whereKeyNot($customer->id ?? 0)->first();
                 if ($other) {
-                    $fail('هالرقم مسجّل من قبل باسم «'.$other->name.'». فتّش عنه بالزباين وضيف الطلب عنده.');
+                    $fail('هذا الرقم مسجّل مسبقاً باسم «'.$other->name.'». ابحث عنه في الزبائن وأضف الطلب إلى صفحته.');
                 }
             }],
             'image' => Images::RULES,

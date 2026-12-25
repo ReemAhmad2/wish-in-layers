@@ -42,7 +42,7 @@ class ContentController extends Controller
         Setting::updateOrCreate(['key' => $section], ['value' => $value]);
         array_map(Images::delete(...), $discard);
 
-        return back()->with('ok', 'انحفظت التعديلات.');
+        return back()->with('ok', 'تم حفظ التعديلات.');
     }
 
     private function schema(string $section): array

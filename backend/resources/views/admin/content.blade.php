@@ -9,6 +9,6 @@
     @endforeach
   </section>
   @endforeach
-  <div class="end-acts stick"><button class="btn">احفظ التعديلات</button></div>
+  <div class="end-acts stick"><button class="btn">حفظ التعديلات</button></div>
 </form>
 </x-admin>

@@ -7,5 +7,5 @@
       <x-bi :name="$name" :label="$label" :value="$value"/>
     @endforelse
   </div>
-  <button type="button" class="link" data-drop>شيل</button>
+  <button type="button" class="link" data-drop>حذف</button>
 </div>

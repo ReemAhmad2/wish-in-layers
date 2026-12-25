@@ -56,8 +56,8 @@ class Customer extends Model
     public static function timesText(int $count): string
     {
         return match (true) {
-            $count === 0 => 'ما في طلبات بعد',
-            $count === 1 => 'طلب مرة وحدة',
+            $count === 0 => 'لا توجد طلبات بعد',
+            $count === 1 => 'طلب مرة واحدة',
             $count === 2 => 'طلب مرتين',
             $count <= 10 => "طلب $count مرات",
             default => "طلب $count مرة",

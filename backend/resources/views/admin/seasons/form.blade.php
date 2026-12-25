@@ -9,10 +9,10 @@
       @endforeach
     </div>
   </fieldset>
-  <x-switch name="active" :on="old('_token') ? old('active') : $season->active" label="الموسم شغّال هلّق"/>
-  <div class="end-acts"><button class="btn">احفظ الموسم</button><a class="btn ghost" href="{{ route('admin.seasons.index') }}">رجوع</a></div>
+  <x-switch name="active" :on="old('_token') ? old('active') : $season->active" label="الموسم مفعّل الآن"/>
+  <div class="end-acts"><button class="btn">حفظ الموسم</button><a class="btn ghost" href="{{ route('admin.seasons.index') }}">رجوع</a></div>
 </form>
 @if ($season->exists)
-<form class="danger" method="post" action="{{ route('admin.seasons.destroy', $season) }}" data-confirm="بدك تمحي موسم «{{ $season->name['ar'] }}»؟ أصنافه بتصير متوفرة كل السنة.">@csrf @method('delete')<button>امحي الموسم</button></form>
+<form class="danger" method="post" action="{{ route('admin.seasons.destroy', $season) }}" data-confirm="هل تريد حذف موسم «{{ $season->name['ar'] }}»؟ ستصبح أصنافه متوفرة طوال السنة.">@csrf @method('delete')<button>حذف الموسم</button></form>
 @endif
 </x-admin>

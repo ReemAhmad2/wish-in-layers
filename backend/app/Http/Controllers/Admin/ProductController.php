@@ -82,13 +82,13 @@ class ProductController extends Controller
         $product->save();
         $product->seasons()->sync($data['seasons'] ?? []);
 
-        return redirect(route('admin.products.index').'#c'.$product->category_id)->with('ok', 'انحفظ «'.$product->name['ar'].'».');
+        return redirect(route('admin.products.index').'#c'.$product->category_id)->with('ok', 'تم حفظ «'.$product->name['ar'].'».');
     }
 
     public function destroy(Product $product)
     {
         $product->delete();
 
-        return redirect(route('admin.products.index').'#c'.$product->category_id)->with('ok', 'انمحى «'.$product->name['ar'].'».');
+        return redirect(route('admin.products.index').'#c'.$product->category_id)->with('ok', 'تم حذف «'.$product->name['ar'].'».');
     }
 }

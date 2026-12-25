@@ -53,13 +53,13 @@ class TeamController extends Controller
         }
         $member->save();
 
-        return redirect()->route('admin.team.index')->with('ok', 'انحفظ «'.$member->name['ar'].'».');
+        return redirect()->route('admin.team.index')->with('ok', 'تم حفظ «'.$member->name['ar'].'».');
     }
 
     public function destroy(TeamMember $member)
     {
         $member->delete();
 
-        return redirect()->route('admin.team.index')->with('ok', 'انمحى «'.$member->name['ar'].'».');
+        return redirect()->route('admin.team.index')->with('ok', 'تم حذف «'.$member->name['ar'].'».');
     }
 }

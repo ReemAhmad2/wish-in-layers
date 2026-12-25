@@ -373,6 +373,22 @@ class SiteTest extends TestCase
         $this->assertSame($design['image2'], Setting::section('design')['image2']);
     }
 
+    public function test_standard_arabic_replaces_only_untouched_labels(): void
+    {
+        $migration = require database_path('migrations/2026_12_25_400000_use_standard_arabic_labels.php');
+        $labels = Setting::find('labels');
+        $value = $labels->value;
+        $value['cSend']['ar'] = 'ابعت';
+        $value['all']['ar'] = 'نص العميل';
+        $labels->update(['value' => $value]);
+
+        $migration->up();
+
+        $this->assertSame('إرسال', Setting::section('labels')['cSend']['ar']);
+        $this->assertSame('Send', Setting::section('labels')['cSend']['en']);
+        $this->assertSame('نص العميل', Setting::section('labels')['all']['ar']);
+    }
+
     public function test_customers_and_their_orders_stay_private(): void
     {
         Storage::fake('local');

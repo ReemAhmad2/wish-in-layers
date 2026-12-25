@@ -17,7 +17,7 @@
       <legend>{{ $label }}</legend>
       <div data-rows>@foreach (old('_token') ? old($name, []) : ($value ?? []) as $i => $item){{ $row($i, $item) }}@endforeach</div>
       <template>{{ $row('__i__', null) }}</template>
-      <button type="button" class="btn ghost" data-add>ضيف سطر</button>
+      <button type="button" class="btn ghost" data-add>إضافة سطر</button>
     </fieldset>
     @break
   @default

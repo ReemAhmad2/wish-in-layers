@@ -34,13 +34,13 @@ class ReviewController extends Controller
         }
         $review->save();
 
-        return redirect()->route('admin.reviews.index')->with('ok', 'انحفظ الرأي.');
+        return redirect()->route('admin.reviews.index')->with('ok', 'تم حفظ الرأي.');
     }
 
     public function destroy(Review $review)
     {
         $review->delete();
 
-        return redirect()->route('admin.reviews.index')->with('ok', 'انمحى الرأي.');
+        return redirect()->route('admin.reviews.index')->with('ok', 'تم حذف الرأي.');
     }
 }
