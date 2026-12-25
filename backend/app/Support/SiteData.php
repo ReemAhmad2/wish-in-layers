@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Review;
 use App\Models\Season;
 use App\Models\Setting;
+use App\Models\TeamMember;
 
 /** بيجمّع محتوى الموقع بنفس شكل store.json القديم، حتى يضل الديزاين متل ما هو. */
 class SiteData
@@ -45,6 +46,14 @@ class SiteData
                 'available' => $p->isOrderable(),
                 'featured' => $p->featured,
                 'seasons' => ($p->seasons->isEmpty() ? $p->category->seasons : $p->seasons)->pluck('key')->all(),
+            ])->all(),
+            'team' => TeamMember::ordered()->get()->map(fn (TeamMember $m) => [
+                'name' => $m->name,
+                'role' => $m->role,
+                'bio' => $m->bio,
+                'image' => $m->imageUrl(),
+                'cutout' => $m->cutout,
+                'color' => $m->colorHex(),
             ])->all(),
             'reviews' => Review::latest()->latest('id')->get()->map(fn (Review $r) => [
                 'name' => $r->name,

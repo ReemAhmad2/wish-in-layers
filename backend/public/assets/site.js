@@ -35,6 +35,13 @@ function shelf(){
   $('grid').replaceChildren(...L.map(([p,i],n)=>{const c=el('article','c'+(!cat&&!sea&&!n?' big':'')),r=el('div');c.dataset.i=i;r.append(el('h3','',t(p.name)),el('span'));const ph=pic(p.image,t(p.name));rings(ph,p.seasons);c.append(ph,r);return c}));
   reveal('.c');$('all').hidden=!cat&&!sea;document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cat));order();
 }
+function team(){
+  $('team').hidden=$('teamL').hidden=!D.team.length;
+  $('ppl').replaceChildren(...D.team.map(m=>{
+    const a=el('article','who'),f=el('div','pic'+(m.cutout?' cut':''));f.style.setProperty('--c',m.color);f.append(el('span','layers'));
+    if(m.image){const i=el('img');i.src=m.image;i.alt=t(m.name);i.loading='lazy';f.append(i)}
+    a.append(f,el('h3','',t(m.name)),el('b','',t(m.role)));if(t(m.bio))a.append(el('p','',t(m.bio)));return a}));
+}
 function draw(){
   const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('x').setAttribute('aria-label',tr('سكّر','Close','Fermer'));
   document.querySelectorAll('[data-s]').forEach(e=>e.textContent=s(e.dataset.s));
@@ -46,7 +53,7 @@ function draw(){
   const gm='https://www.google.com/maps?q='+encodeURIComponent(D.contact.coords)+'&z=17&output=embed&hl='+L;if($('gmap').getAttribute('src')!==gm)$('gmap').src=gm;
   $('mapb').hidden=!c.map;if(c.map)$('mapb').href=c.map;
   $('about').href=$('about2').href=ABOUT+'?l='+L;
-  chat();menus();reviews();workshop();shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
+  chat();menus();reviews();team();workshop();shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io='IntersectionObserver'in window&&!still?new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;

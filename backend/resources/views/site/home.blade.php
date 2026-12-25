@@ -30,10 +30,11 @@
 <a class="btn" id="wsb" target="_blank" rel="noopener" data-s="wsBtn"></a><p class="na" id="wsx" hidden></p></section>
 <section class="rev" id="reviews"><h2 data-s="revT"></h2><div id="revs"></div><a class="btn" id="revb" target="_blank" rel="noopener" data-s="revB"></a></section>
 <section class="how" id="kitchen"><h2 id="kt"></h2><ol id="steps"></ol></section>
+<section class="team" id="team" hidden><h2 data-s="teamT"></h2><p data-s="teamP"></p><div class="ppl" id="ppl"></div></section>
 <section class="map" id="map"><div><h2 data-s="mapT"></h2><p data-s="mapP"></p><a class="btn" id="mapb" target="_blank" rel="noopener" data-s="mapB"></a></div><iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wish in Layers map"></iframe></section></main>
 <footer id="find">
 <div class="fb"><img src="{{ asset('img/logo.png') }}" alt="Wish in Layers"><p data-s="place"></p></div>
-<div><h3 data-s="fBrowse"></h3><nav class="fn"><a href="#sweets" data-s="n1"></a><a href="#design" data-s="n2"></a><a href="#workshop" data-s="wsNav"></a><a href="#kitchen" data-s="n3"></a><a href="#reviews" data-s="revT"></a><a id="about2" href="{{ route('about') }}" data-s="about"></a></nav></div>
+<div><h3 data-s="fBrowse"></h3><nav class="fn"><a href="#sweets" data-s="n1"></a><a href="#design" data-s="n2"></a><a href="#workshop" data-s="wsNav"></a><a href="#kitchen" data-s="n3"></a><a href="#reviews" data-s="revT"></a><a href="#team" id="teamL" data-s="teamT" hidden></a><a id="about2" href="{{ route('about') }}" data-s="about"></a></nav></div>
 <div class="fc"><h3 data-s="fTalk"></h3><bdi dir="ltr" id="tel"></bdi><div class="l" id="links"></div><a class="btn" id="wa" target="_blank" rel="noopener" data-s="wa"></a></div>
 </footer>
 <div class="bar" id="bar" hidden><span id="count"></span><button class="btn" data-open data-s="view"></button></div>

@@ -198,7 +198,8 @@ class SiteTest extends TestCase
     public function test_team_comes_from_the_dashboard(): void
     {
         Storage::fake('uploads');
-        $this->get('/about')->assertOk()->assertSee('Sara')->assertDontSee('Ninar');
+        $this->get('/')->assertOk()->assertSee('Sara');
+        $this->get('/about')->assertOk()->assertDontSee('Sara')->assertDontSee('Ninar');
 
         $png = function (bool $transparent) {
             $image = imagecreatetruecolor(20, 20);

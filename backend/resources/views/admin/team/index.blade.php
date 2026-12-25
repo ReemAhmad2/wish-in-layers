@@ -1,6 +1,6 @@
 <x-admin title="فريق العمل">
-<x-slot:actions><a class="btn ghost" href="{{ route('about') }}?l=ar" target="_blank" rel="noopener">شوف الصفحة</a><a class="btn" href="{{ route('admin.team.create') }}">ضيف شخص</a></x-slot:actions>
-<p class="lead">بيبينوا بصفحة «من نحنا» بنفس هالترتيب. اسحبهم من المسكة لترتّبهم.</p>
+<x-slot:actions><a class="btn ghost" href="{{ route('home') }}?l=ar#team" target="_blank" rel="noopener">شوفهم بالموقع</a><a class="btn" href="{{ route('admin.team.create') }}">ضيف شخص</a></x-slot:actions>
+<p class="lead">بيبينوا بالصفحة الرئيسية بنفس هالترتيب. اسحبهم من المسكة لترتّبهم.</p>
 <section class="group" data-sort="{{ route('admin.reorder', 'team') }}">
   @forelse ($members as $member)
   <article data-id="{{ $member->id }}" class="row home three" id="t{{ $member->id }}">
