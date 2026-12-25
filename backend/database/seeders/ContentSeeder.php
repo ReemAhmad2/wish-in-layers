@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Review;
 use App\Models\Season;
 use App\Models\Setting;
+use App\Models\TeamMember;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -22,10 +23,19 @@ class ContentSeeder extends Seeder
         $data = json_decode(file_get_contents(__DIR__.'/data/content.json'), true, flags: JSON_THROW_ON_ERROR);
 
         DB::transaction(function () use ($data) {
+            // الفريق انضاف بعد أول نسخة: بينعبّى أول مرة بس، حتى لو العميل محى الشخصيات المؤقتة بعدين
+            $firstTeam = ! isset(Setting::section('labels')['teamT']);
+
             // نص جديد انضاف بتحديث لاحق بينزاد لحاله، والموجود ما بينلمس
             foreach ($data['settings'] as $key => $value) {
                 $setting = Setting::firstOrNew(['key' => $key]);
                 $setting->fill(['value' => ($setting->value ?? []) + $value])->save();
+            }
+
+            if ($firstTeam && TeamMember::doesntExist()) {
+                foreach ($data['team'] as $i => $member) {
+                    TeamMember::create([...$member, 'position' => $i + 1]);
+                }
             }
 
             if (Category::exists() || Season::exists()) {

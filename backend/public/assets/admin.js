@@ -26,11 +26,12 @@ document.querySelectorAll('[data-photo]').forEach(box=>{
     let file=input.files[0];if(!file)return;
     const form=input.form;form.dataset.busy=1;
     try{
-      const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+      const png=file.type!=='image/jpeg',bmp=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,(png?1200:1600)/Math.max(bmp.width,bmp.height));
       if(k<1||file.size>1.2e6){
         const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
-        const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
-        const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86)),d=new DataTransfer();file=new File([blob],'photo.jpg',{type:'image/jpeg'});d.items.add(file);input.files=d.files;
+        const x=c.getContext('2d');// PNG و WebP ممكن يكون إلهم خلفية شفافة، فمنضل نحفظها
+        x.drawImage(bmp,0,0,c.width,c.height);
+        const blob=await new Promise(r=>c.toBlob(r,png?'image/webp':'image/jpeg',.86)),d=new DataTransfer();file=new File([blob],'photo.'+blob.type.split('/')[1],{type:blob.type});d.items.add(file);input.files=d.files;
       }
       img.src=URL.createObjectURL(file);img.hidden=false;box.querySelector('.frame span').hidden=true;
       const rm=box.querySelector('[type=checkbox]');if(rm)rm.checked=false;

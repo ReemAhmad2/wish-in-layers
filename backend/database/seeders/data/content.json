@@ -106,16 +106,16 @@
     "en": "About us"
    },
    "lead": {
-    "ar": "Wish in Layers محل حلويات بدده، الكورة، ووراه المهندسة الغذائية نينار زينة.",
-    "en": "Wish in Layers is a sweets shop in Dedde, Koura, run by food engineer Ninar Zeineh."
+    "ar": "Wish in Layers محل حلويات بدده، الكورة. منحضّر كل طلب على ذوقك.",
+    "en": "Wish in Layers is a sweets shop in Dedde, Koura. Every order is made your way."
    },
    "title1": {
     "ar": "غذاء نظيف",
     "en": "Clean food"
    },
    "text1": {
-    "ar": "نينار مهندسة غذائية، وبتهتم بالغذاء اللي بتقدّمه: إيدين نظيفة، أدوات نظيفة، وعلبة بتحمي الطلب.",
-    "en": "Ninar is a food engineer who cares about what she serves: clean hands, clean tools, and a box that protects your order."
+    "ar": "منهتم بالغذاء اللي منقدّمه: إيدين نظيفة، أدوات نظيفة، وعلبة بتحمي الطلب.",
+    "en": "We care about what we serve: clean hands, clean tools, and a box that protects your order."
    },
    "title2": {
     "ar": "شو منقدّم",
@@ -309,10 +309,6 @@
     "ar": "مش متوفر هلّق",
     "en": "Not available now"
    },
-   "mapL": {
-    "ar": "الخريطة",
-    "en": "Map"
-   },
    "callL": {
     "ar": "اتصل",
     "en": "Call"
@@ -376,6 +372,26 @@
    "back": {
     "ar": "الرئيسية",
     "en": "Home"
+   },
+   "mapT": {
+    "ar": "وين نحنا",
+    "en": "Find us"
+   },
+   "mapP": {
+    "ar": "دده، الكورة. مرّ لعنا، أو منوصّلك ضمن الكورة.",
+    "en": "Dedde, Koura. Drop by, or we deliver within Koura."
+   },
+   "mapB": {
+    "ar": "كيف بوصل؟",
+    "en": "Get directions"
+   },
+   "teamT": {
+    "ar": "فريق العمل",
+    "en": "Meet the team"
+   },
+   "teamP": {
+    "ar": "الناس اللي ورا كل كيكة.",
+    "en": "The people behind every cake."
    }
   }
  },
@@ -1314,5 +1330,75 @@
    "featured": false
   }
  ],
- "reviews": []
+ "reviews": [],
+ "team": [
+  {
+   "name": {
+    "ar": "سارة",
+    "en": "Sara"
+   },
+   "role": {
+    "ar": "شيف الكيك",
+    "en": "Cake chef"
+   },
+   "bio": {
+    "ar": "بتخبز وبتركّب الطبقات، وما بتطلع كيكة من المطبخ قبل ما تدوقها.",
+    "en": "Bakes and stacks every layer, and tastes before anything leaves the kitchen."
+   },
+   "image": "img/team/1.png",
+   "cutout": true,
+   "color": "olive"
+  },
+  {
+   "name": {
+    "ar": "كريم",
+    "en": "Karim"
+   },
+   "role": {
+    "ar": "التوصيل والطلبات",
+    "en": "Orders and delivery"
+   },
+   "bio": {
+    "ar": "بيرتّب المواعيد، وبيوصّل طلبك متل ما طلع من المطبخ.",
+    "en": "Keeps the calendar and brings your order just as it left the kitchen."
+   },
+   "image": "img/team/2.png",
+   "cutout": true,
+   "color": "gold"
+  },
+  {
+   "name": {
+    "ar": "لين",
+    "en": "Lynn"
+   },
+   "role": {
+    "ar": "تزيين وتصميم",
+    "en": "Decoration and design"
+   },
+   "bio": {
+    "ar": "بتحوّل الصورة اللي بعتها لكيكة، من الورود للكتابة.",
+    "en": "Turns the photo you sent into a cake, from the flowers to the writing."
+   },
+   "image": "img/team/3.png",
+   "cutout": true,
+   "color": "pink"
+  },
+  {
+   "name": {
+    "ar": "مايا",
+    "en": "Maya"
+   },
+   "role": {
+    "ar": "كوكيز وورش التزيين",
+    "en": "Cookies and workshops"
+   },
+   "bio": {
+    "ar": "بتحضّر الكوكيز، وبتعلّمك تزيّن بإيدك بالورشة.",
+    "en": "Makes the cookies and teaches you to decorate at the workshop."
+   },
+   "image": "img/team/4.png",
+   "cutout": true,
+   "color": "sky"
+  }
+ ]
 }

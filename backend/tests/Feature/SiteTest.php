@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\Season;
 use App\Models\Setting;
+use App\Models\TeamMember;
 use App\Models\User;
 use App\Support\SiteData;
 use Database\Seeders\ContentSeeder;
@@ -117,7 +118,7 @@ class SiteTest extends TestCase
     {
         $this->admin();
         [$product, $category, $season] = [Product::first()->id, Category::first()->id, Season::first()->id];
-        $pages = ['products', 'products/home', 'products/create', "products/$product/edit", 'categories', 'categories/create', "categories/$category/edit", 'seasons', 'seasons/create', "seasons/$season/edit", 'reviews', 'password'];
+        $pages = ['products', 'products/home', 'products/create', "products/$product/edit", 'categories', 'categories/create', "categories/$category/edit", 'team', 'team/create', 'seasons', 'seasons/create', "seasons/$season/edit", 'reviews', 'password'];
         foreach (array_keys(config('site.content')) as $section) {
             $pages[] = "content/$section";
         }
@@ -185,6 +186,37 @@ class SiteTest extends TestCase
         $category = Category::first();
         $this->admin()->delete("/admin/categories/{$category->id}")->assertSessionHas('bad');
         $this->assertModelExists($category);
+    }
+
+    public function test_team_comes_from_the_dashboard(): void
+    {
+        Storage::fake('uploads');
+        $this->get('/about')->assertOk()->assertSee('Sara')->assertDontSee('Ninar');
+
+        $png = function (bool $transparent) {
+            $image = imagecreatetruecolor(20, 20);
+            imagesavealpha($image, true);
+            imagefill($image, 0, 0, imagecolorallocatealpha($image, 200, 50, 50, $transparent ? 127 : 0));
+            ob_start();
+            imagepng($image);
+
+            return UploadedFile::fake()->createWithContent('p.png', ob_get_clean());
+        };
+        $data = ['name' => ['ar' => 'هادي'], 'role' => ['ar' => 'خبّاز'], 'color' => 'gold'];
+        $this->admin()->post('/admin/team', $data + ['image' => $png(true)])->assertSessionHasNoErrors();
+        $member = TeamMember::latest('id')->first();
+        $this->assertTrue($member->cutout);
+        $this->put("/admin/team/{$member->id}", $data + ['image' => $png(false)])->assertSessionHasNoErrors();
+        $this->assertFalse($member->refresh()->cutout);
+        $this->get("/admin/team/{$member->id}/edit")->assertOk();
+        $this->post('/admin/team', ['color' => 'nope'] + $data)->assertSessionHasErrors('color');
+
+        // الشخصيات المؤقتة ما بترجع بعد ما العميل يمحيها، وملفاتها الأصلية بتضل
+        TeamMember::all()->each->delete();
+        $this->seed(ContentSeeder::class);
+        $this->assertSame(0, TeamMember::count());
+        $this->assertFileExists(public_path('img/team/1.png'));
+        $this->get('/about')->assertOk();
     }
 
     public function test_move_swaps_inside_the_category(): void

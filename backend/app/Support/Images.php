@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * الصور المرفوعة بتنحفظ بـ public/uploads، وقيمتها بالداتابيز "uploads/xxx.jpg".
- * الروابط الخارجية (الصور المؤقتة من الـ seeder) بتضل متل ما هي.
+ * الصور المؤقتة من الـ seeder: رابط خارجي، أو ملف من public/img. هودي ما بينمحوا أبداً.
  */
 class Images
 {
@@ -35,6 +35,22 @@ class Images
 
     public static function url(?string $image): string
     {
-        return self::uploaded($image) ? asset($image) : (string) $image;
+        return blank($image) || str_starts_with($image, 'http') ? (string) $image : asset($image);
+    }
+
+    /** خلفية الصورة شفافة؟ منشوف الزاويتين اللي فوق. */
+    public static function isCutout(UploadedFile $file): bool
+    {
+        if ($file->guessExtension() === 'jpg' || ! function_exists('imagecreatefromstring')) {
+            return false;
+        }
+        $image = @imagecreatefromstring($file->getContent());
+        if (! $image) {
+            return false;
+        }
+        imagepalettetotruecolor($image);
+        $clear = fn (int $x) => (imagecolorat($image, $x, 0) >> 24 & 127) > 100;
+
+        return $clear(0) && $clear(imagesx($image) - 1);
     }
 }

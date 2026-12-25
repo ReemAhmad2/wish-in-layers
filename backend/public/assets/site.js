@@ -40,8 +40,9 @@ function draw(){
   $('dt').textContent=t(D.design.title);$('dp').textContent=t(D.design.text);$('kt').textContent=t(D.kitchen.title);
   $('cats').replaceChildren(...D.categories.map(c=>{const b=el('button','cat');b.dataset.k=c.key;b.append(pic(c.image),el('b','',t(c.name)));if(c.available===false)b.append(na());rings(b.firstChild,c.seasons);b.onclick=()=>{cat=c.key;sea='';shelf();$('sweets').scrollIntoView()};return b}));
   $('steps').replaceChildren(...D.kitchen.steps.map(x=>{const l=el('li');l.append(el('b','',t(x.title)),el('span','',t(x.text)));return l}));
-  const c=D.contact;$('links').replaceChildren(...[[s('mapL'),c.map],[s('callL'),'tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
+  const c=D.contact;$('links').replaceChildren(...[[s('callL'),'tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
   const gm='https://www.google.com/maps?q='+encodeURIComponent(D.contact.coords)+'&z=17&output=embed&hl='+(en?'en':'ar');if($('gmap').getAttribute('src')!==gm)$('gmap').src=gm;
+  $('mapb').hidden=!c.map;if(c.map)$('mapb').href=c.map;
   $('about').href=$('about2').href=ABOUT+(en?'':'?l=ar');
   chat();menus();reviews();workshop();shelf();ribbon();say();reveal('.cat,.how li,.sh h2,.crave h2,.own h2,.how h2');
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SeasonController;
+use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\ToggleController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('products', ProductController::class)->except('show');
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('seasons', SeasonController::class)->except('show');
+    Route::post('team/{member}/move', [TeamController::class, 'move'])->name('team.move');
+    Route::resource('team', TeamController::class)->except('show')->parameters(['team' => 'member']);
     Route::resource('reviews', ReviewController::class)->only(['index', 'store', 'update', 'destroy']);
 
     Route::get('content/{section}', [ContentController::class, 'edit'])->name('content.edit');
