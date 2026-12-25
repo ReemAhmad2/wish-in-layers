@@ -382,11 +382,6 @@
     "en": "Call",
     "fr": "Appeler"
    },
-   "made": {
-    "ar": "على طلبك",
-    "en": "Made to order",
-    "fr": "Fait sur commande"
-   },
    "svCustom": {
     "ar": "تصميم كيك خاص",
     "en": "Custom cake design",
@@ -481,6 +476,21 @@
     "ar": "الناس اللي ورا كل كيكة.",
     "en": "The people behind every cake.",
     "fr": "Celles et ceux derrière chaque gâteau."
+   },
+   "find": {
+    "ar": "شو عم تنبّش؟ كيك، كوكيز…",
+    "en": "Search cakes, cookies…",
+    "fr": "Chercher un gâteau, un cookie…"
+   },
+   "sug": {
+    "ar": "ممكن يعجبك كمان",
+    "en": "You might also like",
+    "fr": "Vous aimerez peut-être aussi"
+   },
+   "none": {
+    "ar": "ما لقينا شي بهالاسم",
+    "en": "Nothing found with that name",
+    "fr": "Aucun résultat pour ce nom"
    }
   }
  },

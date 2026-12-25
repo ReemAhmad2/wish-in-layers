@@ -15,9 +15,11 @@ class SiteController extends Controller
     public function about()
     {
         $labels = Setting::section('labels');
+        $kitchen = Setting::section('kitchen');
 
         return view('site.about', ['about' => [
-            'text' => Setting::section('about') + array_intersect_key($labels, array_flip(['back', 'wa'])),
+            'text' => Setting::section('about') + array_intersect_key($labels, array_flip(['back', 'wa'])) + ['kitchen' => $kitchen['title'] ?? []],
+            'steps' => $kitchen['steps'] ?? [],
             'whatsapp' => Setting::section('contact')['whatsapp'] ?? '',
         ]]);
     }

@@ -1,6 +1,6 @@
 <x-admin title="ترتيب أول الصفحة">
 <x-slot:actions><a class="btn ghost" href="{{ route('admin.products.index') }}">كل الأصناف</a></x-slot:actions>
-<p class="lead">هودي الأصناف اللي بتبين بالموقع قبل ما الزبون يختار قسم. أول صنف بيبين كبير. اسحبهم من المسكة لترتّبهم. لتضيف صنف هون، افتحه وضوّي «بيبين بأول الصفحة».</p>
+<p class="lead">هودي الأصناف اللي بتبين بالموقع قبل ما الزبون يختار قسم. اسحبهم من المسكة لترتّبهم. لتضيف صنف هون، افتحه وضوّي «بيبين بأول الصفحة».</p>
 <section class="group" data-sort="{{ route('admin.reorder', 'products') }}">
   @forelse ($products as $product)
   <article data-id="{{ $product->id }}" class="row home" id="p{{ $product->id }}">
