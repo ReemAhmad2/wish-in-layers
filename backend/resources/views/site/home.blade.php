@@ -34,6 +34,7 @@
 <div class="fb"><img src="{{ asset('img/logo.png') }}" alt="Wish in Layers"><p data-s="place"></p></div>
 <div><h3 data-s="fBrowse"></h3><nav class="fn"><a href="#sweets" data-s="n1"></a><a href="#design" data-s="n2"></a><a href="#workshop" data-s="wsNav"></a><a id="kit" href="{{ route('about') }}#kitchen" data-s="n3"></a><a href="#reviews" data-s="revT"></a><a href="#team" id="teamL" data-s="teamT" hidden></a><a id="about2" href="{{ route('about') }}" data-s="about"></a></nav></div>
 <div class="fc"><h3 data-s="fTalk"></h3><bdi dir="ltr" id="tel"></bdi><div class="l" id="links"></div><a class="btn" id="wa" target="_blank" rel="noopener" data-s="wa"></a></div>
+<p class="credit" dir="ltr">© {{ date('Y') }} Wish in Layers · Developed by <strong>Reem Tech</strong></p>
 </footer>
 <div class="bar" id="bar" hidden><span id="count"></span><button class="btn" data-open data-s="view"></button></div>
 <div id="chat"><div id="cbox" role="dialog" aria-label="Wish in Layers" hidden><div class="ch"><img src="{{ asset('img/logo.png') }}" alt=""><b dir="ltr">Wish in Layers</b><button type="button" id="cx">✕</button></div><div id="clog" aria-live="polite"></div><form id="cf"><input id="cm" autocomplete="off"><button data-s="cSend"></button></form></div>
