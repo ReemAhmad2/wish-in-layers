@@ -10,6 +10,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(ContentSeeder::class);
+        if (app()->isLocal()) {
+            $this->call(DemoSeeder::class);
+        }
 
         ['email' => $email, 'password' => $password] = config('site.admin');
         if ($email && $password) {

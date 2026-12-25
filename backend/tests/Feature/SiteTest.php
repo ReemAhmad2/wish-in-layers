@@ -11,6 +11,7 @@ use App\Models\TeamMember;
 use App\Models\User;
 use App\Support\SiteData;
 use Database\Seeders\ContentSeeder;
+use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -34,6 +35,37 @@ class SiteTest extends TestCase
     private function onSite(string $english): array
     {
         return collect(SiteData::store()['products'])->firstWhere('name.en', $english);
+    }
+
+    public function test_demo_data_fills_only_what_is_missing_once_and_can_be_cleared(): void
+    {
+        $before = Product::whereNotNull('image')->where('image', '!=', '')->pluck('image', 'id');
+        $kept = Product::whereNull('image')->orWhere('image', '')->first();
+        $kept->update(['image' => 'uploads/client.jpg']);
+
+        $this->seed(DemoSeeder::class);
+
+        $this->assertSame('uploads/client.jpg', $kept->fresh()->image);
+        $this->assertEquals($before, Product::findMany($before->keys())->pluck('image', 'id'));
+        foreach ([...Category::all(), ...Product::all()] as $row) {
+            $this->assertNotEmpty($row->image, $row->name['en']);
+            if (str_starts_with($row->image, 'img/')) {
+                $this->assertFileExists(public_path($row->image));
+            }
+        }
+        $this->assertSame(3, Review::count());
+        $this->assertArrayNotHasKey('demo', SiteData::store());
+
+        // العميل محى الآراء: التحديث الجاي ما بيرجّعها
+        Review::query()->delete();
+        $this->seed(DemoSeeder::class);
+        $this->assertSame(0, Review::count());
+
+        Review::create(['name' => 'زبونة', 'text' => 'رأي حقيقي']);
+        $this->artisan('site:clear-demo')->assertSuccessful();
+        $this->assertSame(0, Product::where('image', 'like', 'img/demo/%')->count());
+        $this->assertSame('uploads/client.jpg', $kept->fresh()->image);
+        $this->assertSame(1, Review::count());
     }
 
     /** المحتوى والمتوفر بالموقع الجديد لازم يكون متل store.json القديم تماماً. */

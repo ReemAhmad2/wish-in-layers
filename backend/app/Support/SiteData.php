@@ -24,7 +24,7 @@ class SiteData
         }
 
         return [
-            ...$settings->except('about'),
+            ...$settings->except(['about', 'demo']),
             'seasons' => Season::ordered()->get()->map(fn (Season $s) => [
                 'key' => $s->key,
                 'name' => $s->name,
