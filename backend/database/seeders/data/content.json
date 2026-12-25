@@ -491,6 +491,11 @@
     "ar": "ما لقينا شي بهالاسم",
     "en": "Nothing found with that name",
     "fr": "Aucun résultat pour ce nom"
+   },
+   "made": {
+    "ar": "على طلبك",
+    "en": "Made to order",
+    "fr": "Fait sur commande"
    }
   }
  },

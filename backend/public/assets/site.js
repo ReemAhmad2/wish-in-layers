@@ -51,6 +51,8 @@ document.querySelectorAll('.arr').forEach(a=>{
 });
 addEventListener('resize',arrows);
 $('q').oninput=()=>{cat=sea='';shelf()};
+// الشريط المتحرك: أسامي الأقسام
+function ribbon(){const w=[...D.categories.map(c=>t(c.name)),s('made'),s('place')];$('rib').replaceChildren(...[...w,...w].map(x=>el('span','',x)));requestAnimationFrame(()=>$('rib').style.animationDuration=$('rib').scrollWidth/2/40+'s')}
 function team(){
   $('team').hidden=$('teamL').hidden=!D.team.length;
   $('ppl').replaceChildren(...D.team.map(m=>{
@@ -69,7 +71,7 @@ function draw(){
   const gm='https://www.google.com/maps?q='+encodeURIComponent(D.contact.coords)+'&z=17&output=embed&hl='+L;if($('gmap').getAttribute('src')!==gm)$('gmap').src=gm;
   $('mapb').hidden=!c.map;if(c.map)$('mapb').href=c.map;
   $('about').href=$('about2').href=ABOUT+'?l='+L;$('kit').href=ABOUT+'?l='+L+'#kitchen';
-  chat();menus();reviews();team();workshop();shelf();say();reveal('.two>section,.rev,.team,.map');
+  chat();menus();reviews();team();workshop();shelf();ribbon();say();reveal('.two>section,.rev,.team,.map');
 }
 const io='IntersectionObserver'in window&&!still?new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
 function reveal(q){if(!io)return;document.querySelectorAll(q).forEach((e,i)=>{if(e.classList.contains('rv'))return;e.classList.add('rv');e.style.transitionDelay=(i%4)*90+'ms';e.addEventListener('transitionend',()=>e.style.transitionDelay='',{once:true});io.observe(e)})}
