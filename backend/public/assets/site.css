@@ -1,5 +1,5 @@
 /* ألوان المحل: أخضر زيتوني، كريمي، وزهر. الترتيب بسيط والصور هي البطل. */
-:root{--ink:#2f3a1a;--mute:#565e42;--olive:#6B8035;--deep:#2f3a1a;--cream:#FAF4E4;--icing:#F6C9CF;--pink:#F4BFC9;--mist:#fff;--blush:#F8D3DA;--hov:#F8D3DA;--line:#d9d6c0;--r:24px;--pad:clamp(20px,5.5vw,88px);--gap:clamp(56px,6.5vw,92px)}
+:root{--ink:#2f3a1a;--mute:#565e42;--olive:#677c33;--deep:#2f3a1a;--cream:#FAF4E4;--icing:#F6C9CF;--pink:#F4BFC9;--mist:#fff;--blush:#F8D3DA;--hov:#F8D3DA;--line:#d9d6c0;--r:24px;--pad:clamp(20px,5.5vw,88px);--gap:clamp(56px,6.5vw,92px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:88px}
 body{font:400 17px/1.65 'Readex Pro',system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -13,7 +13,7 @@ button.btn{padding:14px 28px}
 .na{display:inline-block;white-space:nowrap;padding:3px 10px;border-radius:99px;background:var(--blush);color:#8f3b50;font-size:12px;line-height:1.6}
 
 /* header */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);background:var(--olive);color:var(--cream)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);background:var(--olive);color:#fff}
 .top .n{font:400 34px/1.2 Sacramento,cursive;white-space:nowrap}
 .menu{display:flex;align-items:center;gap:30px}.menu a,.menu summary{cursor:pointer;white-space:nowrap;list-style:none;padding:8px 0}.menu summary::-webkit-details-marker{display:none}
 .menu summary::after{content:'';display:inline-block;width:7px;height:7px;margin-inline-start:9px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
@@ -23,7 +23,7 @@ button.btn{padding:14px 28px}
 .pop button{text-align:start;padding:11px 14px;border-radius:12px}
 
 /* hero */
-.hero{background:var(--olive);color:var(--cream);padding-bottom:clamp(44px,5vw,72px)}.top :focus-visible,.hero :focus-visible{outline-color:var(--cream)}
+.hero{background:var(--olive);color:#fff;padding-bottom:clamp(44px,5vw,72px)}.top :focus-visible,.hero :focus-visible{outline-color:var(--cream)}
 .hg{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:center;padding:10px var(--pad) 0}
 .hero h1{font-size:clamp(38px,5vw,70px)}.hero h1 span,.hero h1 em{display:block;font-style:normal}.hero h1 em{color:var(--icing)}
 .hero p{font-size:19px;max-width:32ch;margin:22px 0 30px}
@@ -39,6 +39,7 @@ button.btn{padding:14px 28px}
 .rail{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);padding-inline:var(--pad);margin-inline:calc(var(--pad)*-1);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail>*{flex:none;scroll-snap-align:start}
 .rh{display:flex;align-items:center;gap:16px;margin:30px 0 16px}.rh>:first-child{flex:1}.rh h3{font-size:22px}.rh p{color:var(--mute);margin-top:6px}
 .arr{display:flex;gap:8px}.arr.no{display:none}.arr button{width:44px;height:44px;border-radius:50%;background:var(--mist);display:grid;place-items:center;transition:background .2s,opacity .2s}.arr button:disabled{opacity:.4;cursor:default}.arr svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.arr button:first-child svg{transform:scaleX(-1)}[dir=rtl] .arr button:first-child svg{transform:none}[dir=rtl] .arr button:last-child svg{transform:scaleX(-1)}
+.play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-inline-end:-8px}.play svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .soft{border-radius:99px;background:var(--mist);padding:10px 20px;white-space:nowrap}
 
 /* categories */
@@ -69,12 +70,24 @@ button.btn{padding:14px 28px}
 .sea[aria-pressed=true]{background:var(--ink);color:#fff}
 .c .rings{position:absolute;bottom:12px;inset-inline-start:12px;display:flex;gap:8px}
 
-/* wish: شمعة صغيرة بنافذة الطلب */
-.wishbox{display:flex;align-items:center;gap:16px;padding:12px 18px;margin:6px 0 16px;border-radius:18px;background:var(--blush);transition:background .8s,color .8s}
-.wishbox.night{background:var(--ink);color:#fff}.wishbox p{font-size:14.5px;line-height:1.5;opacity:.85}
-#candle{flex:none;width:46px;height:72px;-webkit-tap-highlight-color:transparent}.wax{width:100%;height:100%;display:block}
-.flame{transform-origin:48px 62px;transition:opacity .3s,transform .3s;animation:flame 1.6s ease-in-out infinite alternate}@keyframes flame{to{transform:scale(.94,1.05)}}
-#candle.out .flame{opacity:0;transform:scale(.3);animation:none}.smoke{opacity:0}.out .smoke{animation:smoke 2.2s ease-out}@keyframes smoke{20%{opacity:.6}to{opacity:0;transform:translateY(-16px)}}
+/* الشمعة: أساسية بالموقع. بتطفي لما تكبس عليها، وبتضوي بكبسة تانية */
+.wishbox{position:relative;overflow:hidden;text-align:center;padding:var(--gap) 20px 40px;transition:background 1.2s,color 1.2s}
+.wishbox.night{background:#232b13;color:var(--cream)}
+#candle{position:relative;display:block;width:min(240px,66vw);aspect-ratio:200/340;margin:40px auto 14px;-webkit-tap-highlight-color:transparent}
+.wax{width:100%;height:100%;display:block}
+.fire{position:absolute;left:50%;top:25%;width:14%;aspect-ratio:1/2.3;translate:-50% -97%;border-radius:50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 76%,#fff 0 22%,#ffe9a0 42%,#ffb23c 68%,#ff7a1800 100%);box-shadow:0 0 14px 4px #ffc45c88;transform-origin:50% 100%;animation:fire .18s ease-in-out infinite alternate;transition:opacity .25s,scale .25s}
+@keyframes fire{to{transform:scale(.9,1.1) rotate(4deg)}}
+.glow2{position:absolute;left:50%;top:19%;width:125%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffcf6a66,#ffcf6a00 68%);animation:glow 1.4s ease-in-out infinite alternate;transition:opacity .5s}
+@keyframes glow{to{transform:scale(1.08);filter:brightness(.85)}}
+#candle.out .fire{opacity:0;scale:.2}#candle.out .glow2{opacity:0}
+.puff{position:absolute;left:50%;top:24%;width:20%;translate:-50% -100%;overflow:visible;pointer-events:none}
+.smoke{opacity:0}.puff .smoke{stroke:#b9bda8}.out .smoke{animation:smoke 2.4s ease-out forwards}
+@keyframes smoke{15%{opacity:.8}to{opacity:0;transform:translateY(-24px)}}
+.sp{animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.3}}
+#wish{font-size:22px;min-height:3em}
+.speck{position:absolute;left:50%;top:40%;width:6px;height:6px;border-radius:50%;background:#f1d58a;pointer-events:none;animation:speck 2.4s ease-out forwards}
+@keyframes speck{from{opacity:0}20%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y))}}
 
 /* own design + workshop */
 .two{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;padding:var(--gap) var(--pad) 0}.two h2{font-size:clamp(24px,2.3vw,32px)}.two section{border-radius:32px;padding:clamp(24px,2.6vw,36px)}.two p{color:var(--mute);margin:12px 0 24px}
@@ -98,7 +111,7 @@ dialog :is(input,select,textarea){width:100%;min-width:0;min-height:52px;padding
 #gmap{display:block;width:100%;height:340px;border:0;border-radius:32px;background:var(--mist)}
 
 /* footer */
-footer{background:var(--olive);color:var(--cream);padding:64px var(--pad);display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:44px;align-items:start}
+footer{background:var(--olive);color:#fff;padding:64px var(--pad);display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:44px;align-items:start}
 .fb img{width:120px;height:auto}.fb p{margin-top:12px}footer h3{font-weight:500;margin-bottom:14px}
 .fn{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}.fn a,.l a{display:inline-block;padding:5px 0;color:inherit}
 .fc{display:grid;justify-items:start;gap:8px}.fc h3{margin-bottom:6px}#tel{font-size:22px;font-weight:500}.l{display:flex;flex-wrap:wrap;gap:4px 22px}#wa{display:none}
