@@ -259,6 +259,23 @@ class SiteTest extends TestCase
         $this->assertSame('', $cleared->refresh()->name['fr']);
     }
 
+    public function test_new_about_text_replaces_only_the_untouched_old_one(): void
+    {
+        $migration = require database_path('migrations/2026_12_25_200000_update_about_lead.php');
+        $about = Setting::find('about');
+        $new = $about->value['lead'];
+        $old = ['ar' => 'Wish in Layers محل حلويات بدده، الكورة. منحضّر كل طلب على ذوقك.', 'en' => 'Wish in Layers is a sweets shop in Dedde, Koura. Every order is made your way.'];
+
+        $about->update(['value' => ['lead' => $old] + $about->value]);
+        $migration->up();
+        $this->assertEquals($new, Setting::section('about')['lead']);
+
+        $edited = ['ar' => 'نص العميل'] + $old;
+        $about->refresh()->update(['value' => ['lead' => $edited] + $about->value]);
+        $migration->up();
+        $this->assertEquals($edited, Setting::section('about')['lead']);
+    }
+
     public function test_review_photo_is_optional(): void
     {
         Storage::fake('uploads');
