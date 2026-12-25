@@ -194,3 +194,4 @@ dialog{margin:auto 0 0;width:100%;border-radius:28px 28px 0 0}}
 
 /* footer credit */
 .credit{grid-column:1/-1;text-align:center;margin-top:12px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
+.credit a{display:inline-block;vertical-align:middle;margin-inline-start:6px}.credit img{display:block;height:32px;width:auto}
