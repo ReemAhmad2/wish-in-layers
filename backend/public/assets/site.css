@@ -155,3 +155,39 @@ dialog{margin:auto 0 0;width:100%;border-radius:28px 28px 0 0}}
 @media(max-width:760px){.c h3{flex:1 1 84px}}
 .ws .btn:active{background:var(--deep)}@media(hover:hover){.ws .btn:hover{background:var(--deep)}}
 @media(max-width:760px){.cats{grid-template-columns:repeat(4,1fr);gap:16px 4px;margin-top:6px}.cat{gap:7px}.cat .p{width:68px;height:68px}.cat b{font-size:13px}.cat .rings{top:44px;inset-inline-start:calc(50% + 10px)}.cat .ring{width:26px;height:26px}.sea{padding-inline-end:12px;gap:4px}.sea b{font-size:14.5px}}
+
+/* navbar: floating pill */
+.top{padding:20px calc(var(--pad) / 2 + 14px);color:var(--deep);isolation:isolate}
+.top::before{content:"";position:absolute;inset:9px calc(var(--pad) / 2);background:var(--cream);border-radius:999px;box-shadow:0 10px 28px -14px rgba(27,34,14,.55);z-index:-1}
+.top .n{color:var(--olive)}
+.menu{gap:6px}
+.menu a,.menu summary{padding:8px 16px;border-radius:999px;transition:background .18s}
+.menu a:hover,.menu summary:hover{text-decoration:none;background:var(--blush)}
+.menu details[open]>summary{background:var(--olive);color:#fff}
+.lang{gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.lang button{min-width:34px;height:34px}
+.lang button[aria-pressed="true"]{background:var(--olive);color:#fff}
+.lang button:not([aria-pressed="true"]):hover{background:var(--blush)}
+.top .bag{background:var(--pink);color:var(--deep)}
+.top :focus-visible{outline-color:var(--olive)}
+.pop{margin-top:2px;border:1px solid var(--line)}
+
+@media(max-width:860px){
+  .top{padding:16px 24px 18px;row-gap:10px}
+  .top::before{inset:8px 10px;border-radius:26px}
+  .menu{gap:8px;justify-content:stretch;font-size:15px}
+  .menu>a,.menu>details{flex:1;text-align:center}
+  .menu a,.menu summary{display:block;padding:8px 6px;background:#fff}
+}
+@media(max-width:360px){
+  .menu{font-size:14px}
+  .top .n{font-size:24px}
+}
+
+/* تصليحات الريسبونس */
+.top:has(details[open]){z-index:1000} /* القائمة المفتوحة فوق زر الشات */
+@media(max-width:360px){
+  .top{padding-inline:20px;column-gap:8px}
+  .top .n{font-size:22px}
+  .lang button{min-width:30px;height:30px;font-size:12px}
+}
