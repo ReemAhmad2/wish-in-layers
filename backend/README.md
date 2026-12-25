@@ -20,8 +20,22 @@ php artisan serve
 
 ## المحتوى (Seeder)
 
-كل شي موجود بـ `database/seeders/data/content.json`: الأقسام، الأصناف، المواسم، وكل النصوص عربي وإنكليزي.
+كل شي موجود بـ `database/seeders/data/content.json`: الأقسام، الأصناف، المواسم، الفريق، وكل النصوص عربي وإنكليزي وفرنسي.
 إعادة `php artisan db:seed` ما بتمسح تعديلات العميل. `migrate:fresh --seed` بتمسح كل شي وبترجع من الأول.
+
+## تحديث نسخة شغّالة
+
+بعد ما تنزّل الكود الجديد، وبلا ما تخسر تعديلات العميل:
+
+```bash
+composer install --no-dev
+php artisan migrate --seed --force
+php artisan optimize:clear
+```
+
+## اللغات
+
+الموقع عربي وإنكليزي وفرنسي (`?l=ar` و `?l=en` و `?l=fr`). العربي إجباري بالداشبورد، وإذا فضي الفرنسي بيبين الإنكليزي بداله.
 
 ## كيف بيتحدد «متوفر»
 

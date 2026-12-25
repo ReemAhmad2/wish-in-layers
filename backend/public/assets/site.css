@@ -160,3 +160,11 @@ footer h3{font-size:22px;line-height:1.4;margin-bottom:14px;padding-bottom:10px;
 .sea[aria-pressed=true] b{text-decoration:underline;text-underline-offset:5px}
 .cat .p,.c .p{position:relative}.rings{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;gap:8px;z-index:1}.cat .rings{inset-inline:0;justify-content:center}
 @media(max-width:760px){.sea{min-width:72px}.sea .ring{width:58px;height:58px}.rings{bottom:7px;inset-inline-start:7px}.rings .ring{width:32px;height:32px}}
+/* languages */
+.top .lang,header .lang{display:flex;gap:2px;padding:0}.lang:hover{text-decoration:none}.lang button{min-width:38px;height:38px;border-radius:99px;font:700 15px Figtree,Almarai,sans-serif;color:inherit;padding:0 8px}
+.lang button:hover{background:#ffffff26}.lang button[aria-pressed=true]{background:#FAF4E4;color:#2f3a1a}
+/* review photo */
+.rev blockquote img{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;object-fit:cover;box-shadow:0 0 0 4px #F8D3DA}
+.g{grid-template-columns:repeat(4,minmax(0,1fr))}.c h3{min-width:0;overflow-wrap:break-word}
+@media(max-width:1020px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.menu{gap:16px;font-size:16px}.top .n{font-size:28px}}

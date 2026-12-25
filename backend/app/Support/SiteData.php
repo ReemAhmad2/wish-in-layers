@@ -46,7 +46,11 @@ class SiteData
                 'featured' => $p->featured,
                 'seasons' => ($p->seasons->isEmpty() ? $p->category->seasons : $p->seasons)->pluck('key')->all(),
             ])->all(),
-            'reviews' => Review::latest()->latest('id')->get(['name', 'text'])->toArray(),
+            'reviews' => Review::latest()->latest('id')->get()->map(fn (Review $r) => [
+                'name' => $r->name,
+                'text' => $r->text,
+                'image' => Images::url($r->image ?: Review::DEFAULT_IMAGE),
+            ])->all(),
         ];
     }
 }

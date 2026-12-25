@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\Season;
 use App\Support\Images;
+use App\Support\Text;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -60,8 +61,7 @@ class ProductController extends Controller
     private function save(Request $request, Product $product)
     {
         $data = $request->validate([
-            'name.ar' => ['required', 'string', 'max:150'],
-            'name.en' => ['nullable', 'string', 'max:150'],
+            ...Text::rules('name', 150),
             'category_id' => ['required', 'exists:categories,id'],
             'image' => Images::RULES,
             'seasons' => ['array'],
@@ -69,7 +69,7 @@ class ProductController extends Controller
         ]);
 
         $product->fill([
-            'name' => ['ar' => $data['name']['ar'], 'en' => $data['name']['en'] ?? ''],
+            'name' => Text::clean($data['name']),
             'category_id' => $data['category_id'],
             'available' => $request->boolean('available'),
             'featured' => $request->boolean('featured'),

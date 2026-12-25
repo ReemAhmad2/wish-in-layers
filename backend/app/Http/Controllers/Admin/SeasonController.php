@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Season;
+use App\Support\Text;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -32,12 +33,11 @@ class SeasonController extends Controller
     public function update(Request $request, Season $season)
     {
         $data = $request->validate([
-            'name.ar' => ['required', 'string', 'max:60'],
-            'name.en' => ['nullable', 'string', 'max:60'],
+            ...Text::rules('name', 60),
             'icon' => ['required', Rule::in(array_keys(config('site.icons')))],
         ]);
         $season->fill([
-            'name' => ['ar' => $data['name']['ar'], 'en' => $data['name']['en'] ?? ''],
+            'name' => Text::clean($data['name']),
             'icon' => $data['icon'],
             'active' => $request->boolean('active'),
         ])->save();

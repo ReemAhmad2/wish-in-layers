@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Support\Images;
+use App\Support\Text;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -55,8 +56,8 @@ class ContentController extends Controller
         foreach ($fields as $name => $field) {
             $path = $prefix.$name;
             $rules += match ($field[1]) {
-                'bi' => ["$path.ar" => ['required', 'string', 'max:300'], "$path.en" => ['nullable', 'string', 'max:300']],
-                'bitext' => ["$path.ar" => ['required', 'string', 'max:2000'], "$path.en" => ['nullable', 'string', 'max:2000']],
+                'bi' => Text::rules($path, 300),
+                'bitext' => Text::rules($path, 2000),
                 'image' => [$path => Images::RULES],
                 'url' => [$path => ['nullable', 'url:https', 'max:1000']],
                 'phone' => [$path => ['required', 'regex:/^\+?[\d\s\-]{8,20}$/']],
@@ -65,7 +66,7 @@ class ContentController extends Controller
                 'select' => [$path => ['required', Rule::in(array_keys($field[2]))]],
                 'list' => [$path => ['nullable', 'array', 'max:30']] + ($field[2]
                     ? $this->rules($field[2], "$path.*.")
-                    : ["$path.*.ar" => ['required', 'string', 'max:300'], "$path.*.en" => ['nullable', 'string', 'max:300']]),
+                    : Text::rules("$path.*", 300)),
             };
         }
 
@@ -78,9 +79,12 @@ class ContentController extends Controller
         $names = [];
         foreach ($fields as $name => $field) {
             $path = $prefix.$name;
-            $names += [$path => $field[0], "$path.ar" => $field[0].' (عربي)', "$path.en" => $field[0].' (English)'];
+            $names[$path] = $field[0];
+            foreach (Text::LANGS as $lang => $label) {
+                $names["$path.$lang"] = $names["$path.*.$lang"] = "$field[0] ($label)";
+            }
             if ($field[1] === 'list') {
-                $names += $field[2] ? $this->names($field[2], "$path.*.") : ["$path.*.ar" => $field[0].' (عربي)', "$path.*.en" => $field[0].' (English)'];
+                $names += $this->names($field[2], "$path.*.");
             }
         }
 
@@ -89,7 +93,7 @@ class ContentController extends Controller
 
     private function clean(array $field, mixed $value): mixed
     {
-        $bi = fn ($v) => ['ar' => $v['ar'] ?? '', 'en' => $v['en'] ?? ''];
+        $bi = Text::clean(...);
 
         return match ($field[1]) {
             'bi', 'bitext' => $bi($value),

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Season;
 use App\Support\Images;
+use App\Support\Text;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -33,15 +34,14 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $data = $request->validate([
-            'name.ar' => ['required', 'string', 'max:150'],
-            'name.en' => ['nullable', 'string', 'max:150'],
+            ...Text::rules('name', 150),
             'image' => Images::RULES,
             'seasons' => ['array'],
             'seasons.*' => ['exists:seasons,id'],
         ]);
 
         $category->fill([
-            'name' => ['ar' => $data['name']['ar'], 'en' => $data['name']['en'] ?? ''],
+            'name' => Text::clean($data['name']),
             'available' => $request->boolean('available'),
         ]);
         if ($request->hasFile('image')) {

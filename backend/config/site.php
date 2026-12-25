@@ -2,7 +2,7 @@
 
 /*
 | شكل المحتوى اللي بيتعدّل من الداشبورد. كل حقل: [اسم الحقل للعميل, النوع].
-| الأنواع: bi (نص قصير عربي/إنكليزي), bitext (نص طويل عربي/إنكليزي), image, url, phone, coords, bool, select, list.
+| الأنواع: bi (نص قصير بلغات الموقع), bitext (نص طويل بلغات الموقع), image, url, phone, coords, bool, select, list.
 */
 
 $labels = [

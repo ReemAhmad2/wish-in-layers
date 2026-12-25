@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\TeamMember;
 use App\Support\Images;
+use App\Support\Text;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -33,18 +34,15 @@ class TeamController extends Controller
     public function update(Request $request, TeamMember $member)
     {
         $data = $request->validate([
-            'name.ar' => ['required', 'string', 'max:100'],
-            'name.en' => ['nullable', 'string', 'max:100'],
-            'role.ar' => ['required', 'string', 'max:100'],
-            'role.en' => ['nullable', 'string', 'max:100'],
-            'bio.ar' => ['nullable', 'string', 'max:600'],
-            'bio.en' => ['nullable', 'string', 'max:600'],
+            ...Text::rules('name', 100),
+            ...Text::rules('role', 100),
+            ...Text::rules('bio', 600, required: false),
             'color' => ['required', Rule::in(array_keys(config('site.team_colors')))],
             'image' => Images::RULES,
         ]);
 
         foreach (['name', 'role', 'bio'] as $field) {
-            $member->$field = ['ar' => $data[$field]['ar'] ?? '', 'en' => $data[$field]['en'] ?? ''];
+            $member->$field = Text::clean($data[$field] ?? null);
         }
         $member->color = $data['color'];
         if ($request->hasFile('image')) {

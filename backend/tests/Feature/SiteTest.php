@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Review;
 use App\Models\Season;
 use App\Models\Setting;
 use App\Models\TeamMember;
@@ -44,6 +45,12 @@ class SiteTest extends TestCase
         $old = json_decode(file_get_contents($path), true);
         $new = SiteData::store();
 
+        $dropFrench = function (array $node) use (&$dropFrench) {
+            unset($node['fr']);
+
+            return array_map(fn ($child) => is_array($child) ? $dropFrench($child) : $child, $node);
+        };
+        $new = $dropFrench($new);
         foreach (['hero', 'design', 'kitchen'] as $section) {
             $this->assertEquals($old[$section], $new[$section]);
         }
@@ -217,6 +224,54 @@ class SiteTest extends TestCase
         $this->assertSame(0, TeamMember::count());
         $this->assertFileExists(public_path('img/team/1.png'));
         $this->get('/about')->assertOk();
+    }
+
+    public function test_everything_is_seeded_in_three_languages(): void
+    {
+        $check = function (array $node, string $path) use (&$check) {
+            if (isset($node['ar'])) {
+                foreach (['ar', 'en', 'fr'] as $lang) {
+                    $this->assertNotEmpty($node[$lang] ?? null, "$path.$lang");
+                }
+
+                return;
+            }
+            foreach (array_filter($node, is_array(...)) as $key => $child) {
+                $check($child, "$path.$key");
+            }
+        };
+        $check(SiteData::store(), 'store');
+        $check($this->get('/about')->viewData('about'), 'about');
+    }
+
+    public function test_french_is_added_to_an_older_database_without_touching_edits(): void
+    {
+        [$plain, $edited, $cleared] = Product::ordered()->take(3)->get()->all();
+        $plain->update(['name' => ['ar' => $plain->name['ar'], 'en' => $plain->name['en']]]);
+        $edited->update(['name' => ['ar' => 'اسم جديد', 'en' => $edited->name['en']]]);
+        $cleared->update(['name' => ['fr' => ''] + $cleared->name]);
+
+        $this->seed(ContentSeeder::class);
+
+        $this->assertSame('Gâteau de fête multicolore', $plain->refresh()->name['fr']);
+        $this->assertArrayNotHasKey('fr', $edited->refresh()->name);
+        $this->assertSame('', $cleared->refresh()->name['fr']);
+    }
+
+    public function test_review_photo_is_optional(): void
+    {
+        Storage::fake('uploads');
+        $this->admin()->post('/admin/reviews', ['name' => 'هبة', 'text' => 'طيب'])->assertSessionHasNoErrors();
+        $this->assertStringEndsWith('/img/avatar.svg', SiteData::store()['reviews'][0]['image']);
+
+        $review = Review::first();
+        $this->put("/admin/reviews/{$review->id}", ['text' => 'طيب', 'image' => UploadedFile::fake()->image('h.jpg')])->assertSessionHasNoErrors();
+        $this->assertStringContainsString('/uploads/', SiteData::store()['reviews'][0]['image']);
+        $this->get('/admin/reviews')->assertOk();
+
+        $this->put("/admin/reviews/{$review->id}", ['text' => 'طيب', 'remove_image' => 1]);
+        $this->assertStringEndsWith('/img/avatar.svg', SiteData::store()['reviews'][0]['image']);
+        $this->assertSame([], Storage::disk('uploads')->allFiles());
     }
 
     public function test_drag_and_drop_order_is_saved(): void

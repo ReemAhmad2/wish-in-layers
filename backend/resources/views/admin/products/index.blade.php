@@ -36,7 +36,7 @@
     <span class="end">القسم متوفر <x-switch name="available" :on="$category->available" :label="'القسم متوفر: '.$category->name['ar']" :url="route('admin.toggle.category', $category)"/></span>
   </header>
   @forelse ($category->products as $product)
-  <article data-id="{{ $product->id }}" class="row" id="p{{ $product->id }}" data-name="{{ mb_strtolower($product->name['ar'].' '.($product->name['en'] ?? '')) }}" data-photo-missing="{{ \App\Support\Images::uploaded($product->image) ? 0 : 1 }}">
+  <article data-id="{{ $product->id }}" class="row" id="p{{ $product->id }}" data-name="{{ mb_strtolower(implode(' ', $product->name)) }}" data-photo-missing="{{ \App\Support\Images::uploaded($product->image) ? 0 : 1 }}">
     <a class="thumb" href="{{ route('admin.products.edit', $product) }}" aria-label="عدّل {{ $product->name['ar'] }}">@if ($product->image)<img src="{{ $product->imageUrl() }}" alt="" loading="lazy">@else<span>بلا صورة</span>@endif</a>
     <a class="who" href="{{ route('admin.products.edit', $product) }}"><b>{{ $product->name['ar'] }}</b><small dir="ltr">{{ $product->name['en'] ?? '' }}</small></a>
     <div class="picker small">

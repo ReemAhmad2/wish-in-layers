@@ -38,6 +38,8 @@ class ContentSeeder extends Seeder
                 }
             }
 
+            $this->addFrench($data);
+
             if (Category::exists() || Season::exists()) {
                 $this->command?->info('Content already there, products and categories left untouched.');
 
@@ -64,5 +66,42 @@ class ContentSeeder extends Seeder
                 Review::create($review);
             }
         });
+    }
+
+    /**
+     * الفرنسي انضاف بعد أول نسخة. بينعبّى للنصوص الموجودة اللي العميل ما غيّرها،
+     * والنص اللي غيّره بيضل بلا فرنسي حتى ما تطلع ترجمة لنص قديم.
+     */
+    private function addFrench(array $data): void
+    {
+        $known = [];
+        $collect = function (array $node) use (&$collect, &$known) {
+            if (isset($node['ar'], $node['fr'])) {
+                $known[$node['ar'].'|'.$node['en']] = $node['fr'];
+
+                return;
+            }
+            array_map($collect, array_filter($node, is_array(...)));
+        };
+        $collect($data);
+
+        $fill = function (mixed $node) use (&$fill, $known) {
+            if (! is_array($node)) {
+                return $node;
+            }
+            if (isset($node['ar']) && ! array_key_exists('fr', $node)) {
+                $french = $known[$node['ar'].'|'.($node['en'] ?? '')] ?? null;
+
+                return $french === null ? $node : $node + ['fr' => $french];
+            }
+
+            return array_map($fill, $node);
+        };
+
+        Setting::all()->each(fn ($row) => $row->update(['value' => $fill($row->value)]));
+        foreach ([Category::class, Product::class, Season::class] as $model) {
+            $model::all()->each(fn ($row) => $row->update(['name' => $fill($row->name)]));
+        }
+        TeamMember::all()->each(fn ($row) => $row->update(['name' => $fill($row->name), 'role' => $fill($row->role), 'bio' => $fill($row->bio)]));
     }
 }

@@ -3,26 +3,31 @@
   "hero": {
    "line1": {
     "ar": "نحنا منعمل عيدك.",
-    "en": "We make your birthday."
+    "en": "We make your birthday.",
+    "fr": "On prépare votre anniversaire."
    },
    "line2": {
     "ar": "إنت بس تمنّى",
-    "en": "Just make a wish"
+    "en": "Just make a wish",
+    "fr": "Faites juste un vœu"
    },
    "text": {
     "ar": "كيك وكوكيز وحلويات، منحضّرها على طلبك بدده، الكورة.",
-    "en": "Cakes, cookies and sweets, made to order in Dedde, Koura."
+    "en": "Cakes, cookies and sweets, made to order in Dedde, Koura.",
+    "fr": "Gâteaux, cookies et douceurs, faits sur commande à Dedde, Koura."
    },
    "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1300"
   },
   "design": {
    "title": {
     "ar": "عجبتك كيكة؟ ابعتلنا ياها.",
-    "en": "Saw a cake you love? Send it."
+    "en": "Saw a cake you love? Send it.",
+    "fr": "Un gâteau vous a plu ? Envoyez-le."
    },
    "text": {
     "ar": "ابعت الصورة والاسم اللي بدك ينكتب وعدد الأشخاص، ومنقلّك شو فينا نعمل.",
-    "en": "Share the photo, the name to write and the number of guests. We will tell you what we can do."
+    "en": "Share the photo, the name to write and the number of guests. We will tell you what we can do.",
+    "fr": "Envoyez la photo, le nom à écrire et le nombre d’invités. On vous dira ce qu’on peut faire."
    },
    "image1": "https://images.pexels.com/photos/38330448/pexels-photo-38330448.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
    "image2": "https://images.pexels.com/photos/16966131/pexels-photo-16966131.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900"
@@ -30,47 +35,56 @@
   "kitchen": {
    "title": {
     "ar": "من مطبخنا لطاولتك",
-    "en": "From our kitchen to your table"
+    "en": "From our kitchen to your table",
+    "fr": "De notre cuisine à votre table"
    },
    "steps": [
     {
      "title": {
       "ar": "بتختار",
-      "en": "You choose"
+      "en": "You choose",
+      "fr": "Vous choisissez"
      },
      "text": {
       "ar": "نقّي من الموجود أو ابعت تصميمك.",
-      "en": "Pick from the shelf or send your own design."
+      "en": "Pick from the shelf or send your own design.",
+      "fr": "Prenez parmi nos douceurs ou envoyez votre idée."
      }
     },
     {
      "title": {
       "ar": "منتفق",
-      "en": "We agree"
+      "en": "We agree",
+      "fr": "On se met d’accord"
      },
      "text": {
       "ar": "النكهة والتاريخ والسعر، كله عالواتساب.",
-      "en": "Flavor, date and price, all on WhatsApp."
+      "en": "Flavor, date and price, all on WhatsApp.",
+      "fr": "Goût, date et prix, tout sur WhatsApp."
      }
     },
     {
      "title": {
       "ar": "منخبز",
-      "en": "We bake"
+      "en": "We bake",
+      "fr": "On prépare"
      },
      "text": {
       "ar": "إيدين نظيفة، أدوات نظيفة، وعلبة بتحمي الطلب.",
-      "en": "Clean hands, clean tools, and a box that protects it."
+      "en": "Clean hands, clean tools, and a box that protects it.",
+      "fr": "Mains propres, ustensiles propres et une boîte qui protège le tout."
      }
     },
     {
      "title": {
       "ar": "بتعيّد",
-      "en": "You celebrate"
+      "en": "You celebrate",
+      "fr": "Vous fêtez"
      },
      "text": {
       "ar": "استلم من دده أو منوصّلك.",
-      "en": "Pick up in Dedde or have it delivered."
+      "en": "Pick up in Dedde or have it delivered.",
+      "fr": "À retirer à Dedde ou livré chez vous."
      }
     }
    ]
@@ -88,310 +102,385 @@
    "cakes": [
     {
      "ar": "ميني كيك",
-     "en": "Mini cake"
+     "en": "Mini cake",
+     "fr": "Mini gâteau"
     },
     {
      "ar": "كيك وسط",
-     "en": "Medium cake"
+     "en": "Medium cake",
+     "fr": "Gâteau moyen"
     },
     {
      "ar": "قياس تاني",
-     "en": "Another size"
+     "en": "Another size",
+     "fr": "Autre taille"
     }
    ]
   },
   "about": {
    "title": {
     "ar": "من نحنا",
-    "en": "About us"
+    "en": "About us",
+    "fr": "À propos"
    },
    "lead": {
     "ar": "Wish in Layers محل حلويات بدده، الكورة. منحضّر كل طلب على ذوقك.",
-    "en": "Wish in Layers is a sweets shop in Dedde, Koura. Every order is made your way."
+    "en": "Wish in Layers is a sweets shop in Dedde, Koura. Every order is made your way.",
+    "fr": "Wish in Layers est une pâtisserie à Dedde, Koura. Chaque commande est faite à votre goût."
    },
    "title1": {
     "ar": "غذاء نظيف",
-    "en": "Clean food"
+    "en": "Clean food",
+    "fr": "Une cuisine propre"
    },
    "text1": {
     "ar": "منهتم بالغذاء اللي منقدّمه: إيدين نظيفة، أدوات نظيفة، وعلبة بتحمي الطلب.",
-    "en": "We care about what we serve: clean hands, clean tools, and a box that protects your order."
+    "en": "We care about what we serve: clean hands, clean tools, and a box that protects your order.",
+    "fr": "On prend soin de ce qu’on vous sert : mains propres, ustensiles propres et une boîte qui protège votre commande."
    },
    "title2": {
     "ar": "شو منقدّم",
-    "en": "What we offer"
+    "en": "What we offer",
+    "fr": "Ce qu’on propose"
    },
    "list": [
     {
      "ar": "كيك وحلويات على الطلب",
-     "en": "Cakes and sweets made to order"
+     "en": "Cakes and sweets made to order",
+     "fr": "Gâteaux et douceurs sur commande"
     },
     {
      "ar": "بوكسات تزيين",
-     "en": "Decorating boxes"
+     "en": "Decorating boxes",
+     "fr": "Coffrets à décorer"
     },
     {
      "ar": "حلو كاسات لأعياد الميلاد",
-     "en": "Dessert cups for birthdays"
+     "en": "Dessert cups for birthdays",
+     "fr": "Verrines pour anniversaires"
     },
     {
      "ar": "شموع",
-     "en": "Candles"
+     "en": "Candles",
+     "fr": "Bougies"
     },
     {
      "ar": "استلام من دده أو توصيل ضمن الكورة",
-     "en": "Pickup in Dedde or delivery within Koura"
+     "en": "Pickup in Dedde or delivery within Koura",
+     "fr": "Retrait à Dedde ou livraison dans le Koura"
     }
    ]
   },
   "labels": {
    "cSend": {
     "ar": "ابعت",
-    "en": "Send"
+    "en": "Send",
+    "fr": "Envoyer"
    },
    "fBrowse": {
     "ar": "تصفّح",
-    "en": "Explore"
+    "en": "Explore",
+    "fr": "Explorer"
    },
    "fTalk": {
     "ar": "تواصل معنا",
-    "en": "Get in touch"
+    "en": "Get in touch",
+    "fr": "Contact"
    },
    "serv": {
     "ar": "الخدمات",
-    "en": "Services"
+    "en": "Services",
+    "fr": "Services"
    },
    "revT": {
     "ar": "آراء الزبائن",
-    "en": "What customers say"
+    "en": "What customers say",
+    "fr": "Avis de nos clients"
    },
    "revB": {
     "ar": "التقييمات على غوغل",
-    "en": "Reviews on Google"
+    "en": "Reviews on Google",
+    "fr": "Avis sur Google"
    },
    "wsNav": {
     "ar": "الورشة",
-    "en": "Workshop"
+    "en": "Workshop",
+    "fr": "Atelier"
    },
    "wsT": {
     "ar": "ورشة تزيين الكيك",
-    "en": "Cake decorating workshop"
+    "en": "Cake decorating workshop",
+    "fr": "Atelier de décoration de gâteaux"
    },
    "wsP": {
     "ar": "احجز محلّك، تعا زيّن الكيك تبعك عنا، وخدها معك عالبيت. منأكّدلك الحجز عالواتساب.",
-    "en": "Book a spot, decorate your cake with us and take it home. We confirm your booking on WhatsApp."
+    "en": "Book a spot, decorate your cake with us and take it home. We confirm your booking on WhatsApp.",
+    "fr": "Réservez votre place, décorez votre gâteau avec nous et emportez-le. On confirme la réservation sur WhatsApp."
    },
    "wsDay": {
     "ar": "أي يوم؟",
-    "en": "Which day?"
+    "en": "Which day?",
+    "fr": "Quel jour ?"
    },
    "wsWho": {
     "ar": "كم شخص؟",
-    "en": "How many people?"
+    "en": "How many people?",
+    "fr": "Combien de personnes ?"
    },
    "wsCake": {
     "ar": "أي كيك؟",
-    "en": "Which cake?"
+    "en": "Which cake?",
+    "fr": "Quel gâteau ?"
    },
    "wsBtn": {
     "ar": "احجز عالواتساب",
-    "en": "Book on WhatsApp"
+    "en": "Book on WhatsApp",
+    "fr": "Réserver sur WhatsApp"
    },
    "about": {
     "ar": "من نحنا",
-    "en": "About us"
+    "en": "About us",
+    "fr": "À propos"
    },
    "dnote": {
     "ar": "التوصيل حالياً ضمن الكورة فقط.",
-    "en": "Delivery is currently within Koura only."
+    "en": "Delivery is currently within Koura only.",
+    "fr": "Pour le moment, on livre uniquement dans le Koura."
    },
    "wishh": {
     "ar": "قبل ما تطلب، تمنّى",
-    "en": "Before you order, make a wish"
+    "en": "Before you order, make a wish",
+    "fr": "Avant de commander, faites un vœu"
    },
    "n1": {
     "ar": "الحلويات",
-    "en": "Sweets"
+    "en": "Sweets",
+    "fr": "Douceurs"
    },
    "n2": {
     "ar": "تصميمك",
-    "en": "Your design"
+    "en": "Your design",
+    "fr": "Votre idée"
    },
    "n3": {
     "ar": "مطبخنا",
-    "en": "Our kitchen"
+    "en": "Our kitchen",
+    "fr": "Notre cuisine"
    },
    "choose": {
     "ar": "نقّي حلوياتك",
-    "en": "Choose your sweets"
+    "en": "Choose your sweets",
+    "fr": "Choisir mes douceurs"
    },
    "crave": {
     "ar": "شو جايي ع بالك؟",
-    "en": "What are you craving?"
+    "en": "What are you craving?",
+    "fr": "De quoi avez-vous envie ?"
    },
    "tap": {
     "ar": "اكبس عاللي بتحبه",
-    "en": "Tap what you love"
+    "en": "Tap what you love",
+    "fr": "Touchez ce qui vous plaît"
    },
    "tapp": {
     "ar": "ضيف حلوياتك، اختار التاريخ، والطلب بيفتح بالواتساب. ومنتفق عالسعر هونيك.",
-    "en": "Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there."
+    "en": "Add your sweets, pick a date, and the order opens in WhatsApp. We agree on the price there.",
+    "fr": "Ajoutez vos douceurs, choisissez une date et la commande s’ouvre dans WhatsApp. On y fixe le prix ensemble."
    },
    "all": {
     "ar": "فرجيني الكل",
-    "en": "Show all"
+    "en": "Show all",
+    "fr": "Tout voir"
    },
    "send1": {
     "ar": "ابعتلنا تصميمك",
-    "en": "Send us your design"
+    "en": "Send us your design",
+    "fr": "Envoyez-nous votre idée"
    },
    "place": {
     "ar": "دده، الكورة",
-    "en": "Dedde, Koura"
+    "en": "Dedde, Koura",
+    "fr": "Dedde, Koura"
    },
    "wa": {
     "ar": "اطلب عالواتساب",
-    "en": "Order on WhatsApp"
+    "en": "Order on WhatsApp",
+    "fr": "Commander sur WhatsApp"
    },
    "view": {
     "ar": "شوف الطلب",
-    "en": "View order"
+    "en": "View order",
+    "fr": "Voir la commande"
    },
    "yours": {
     "ar": "طلبك",
-    "en": "Your order"
+    "en": "Your order",
+    "fr": "Votre commande"
    },
    "empty": {
     "ar": "بعد ما ضفت شي. اكبس + على اللي بتحبه.",
-    "en": "Nothing here yet. Tap + on what you love."
+    "en": "Nothing here yet. Tap + on what you love.",
+    "fr": "Rien pour l’instant. Touchez + sur ce qui vous plaît."
    },
    "custl": {
     "ar": "تصميم خاص: رفق الصورة بالواتساب بعد ما يفتح.",
-    "en": "Custom design: attach your photo in WhatsApp once it opens."
+    "en": "Custom design: attach your photo in WhatsApp once it opens.",
+    "fr": "Gâteau personnalisé : joignez votre photo dans WhatsApp une fois ouvert."
    },
    "name": {
     "ar": "الاسم",
-    "en": "Name"
+    "en": "Name",
+    "fr": "Nom"
    },
    "date": {
     "ar": "لأي تاريخ؟",
-    "en": "For which date?"
+    "en": "For which date?",
+    "fr": "Pour quelle date ?"
    },
    "pick": {
     "ar": "استلام من المحل",
-    "en": "Pickup"
+    "en": "Pickup",
+    "fr": "Retrait sur place"
    },
    "del": {
     "ar": "توصيل",
-    "en": "Delivery"
+    "en": "Delivery",
+    "fr": "Livraison"
    },
    "addr": {
     "ar": "عنوان التوصيل",
-    "en": "Delivery address"
+    "en": "Delivery address",
+    "fr": "Adresse de livraison"
    },
    "notes": {
     "ar": "النكهة، الكتابة، عدد الأشخاص، حساسية",
-    "en": "Flavor, writing, number of guests, allergies"
+    "en": "Flavor, writing, number of guests, allergies",
+    "fr": "Goût, texte à écrire, nombre d’invités, allergies"
    },
    "wa2": {
     "ar": "افتح الطلب بالواتساب",
-    "en": "Open order in WhatsApp"
+    "en": "Open order in WhatsApp",
+    "fr": "Ouvrir la commande dans WhatsApp"
    },
    "bag": {
     "ar": "الطلب",
-    "en": "Order"
+    "en": "Order",
+    "fr": "Commande"
    },
    "soon": {
     "ar": "الصورة قريبًا",
-    "en": "Photo coming soon"
+    "en": "Photo coming soon",
+    "fr": "Photo à venir"
    },
    "na": {
     "ar": "مش متوفر هلّق",
-    "en": "Not available now"
+    "en": "Not available now",
+    "fr": "Indisponible"
    },
    "callL": {
     "ar": "اتصل",
-    "en": "Call"
+    "en": "Call",
+    "fr": "Appeler"
    },
    "made": {
     "ar": "على طلبك",
-    "en": "Made to order"
+    "en": "Made to order",
+    "fr": "Fait sur commande"
    },
    "svCustom": {
     "ar": "تصميم كيك خاص",
-    "en": "Custom cake design"
+    "en": "Custom cake design",
+    "fr": "Gâteau personnalisé"
    },
    "svBox": {
     "ar": "بوكسات التزيين",
-    "en": "Decorating boxes"
+    "en": "Decorating boxes",
+    "fr": "Coffrets à décorer"
    },
    "svGlass": {
     "ar": "حلو الكاسات لأعياد الميلاد",
-    "en": "Dessert cups for birthdays"
+    "en": "Dessert cups for birthdays",
+    "fr": "Verrines pour anniversaires"
    },
    "svDel": {
     "ar": "توصيل ضمن الكورة أو استلام",
-    "en": "Delivery (Koura) or pickup"
+    "en": "Delivery (Koura) or pickup",
+    "fr": "Livraison (Koura) ou retrait"
    },
    "candleLit": {
     "ar": "تمنّى أمنية… واكبس عالشمعة",
-    "en": "Make a wish… and tap the candle"
+    "en": "Make a wish… and tap the candle",
+    "fr": "Faites un vœu… et touchez la bougie"
    },
    "candleOut": {
     "ar": "انطفت! اكبس كمان مرة لتضويها",
-    "en": "Out! Tap again to relight"
+    "en": "Out! Tap again to relight",
+    "fr": "Soufflée ! Touchez encore pour la rallumer"
    },
    "chatHi": {
     "ar": "أهلا! اكتب رسالتك وابعتها.",
-    "en": "Hi! Write your message and send it."
+    "en": "Hi! Write your message and send it.",
+    "fr": "Bonjour ! Écrivez votre message et envoyez-le."
    },
    "chatPh": {
     "ar": "اكتب هون…",
-    "en": "Write here…"
+    "en": "Write here…",
+    "fr": "Écrivez ici…"
    },
    "errNone": {
     "ar": "ضيف صنف واحد عالقليلة.",
-    "en": "Add at least one sweet first."
+    "en": "Add at least one sweet first.",
+    "fr": "Ajoutez d’abord au moins une douceur."
    },
    "errDate": {
     "ar": "اختار التاريخ أول.",
-    "en": "Pick a date first."
+    "en": "Pick a date first.",
+    "fr": "Choisissez d’abord une date."
    },
    "msgOrder": {
     "ar": "مرحبا Wish in Layers، بدي اطلب:",
-    "en": "Hello Wish in Layers, I would like to order:"
+    "en": "Hello Wish in Layers, I would like to order:",
+    "fr": "Bonjour Wish in Layers, je voudrais commander :"
    },
    "msgCustom": {
     "ar": "تصميم خاص (رح رفق الصورة)",
-    "en": "A custom design (I will attach the photo)"
+    "en": "A custom design (I will attach the photo)",
+    "fr": "Un gâteau personnalisé (je joindrai la photo)"
    },
    "msgWs": {
     "ar": "مرحبا Wish in Layers، بدي احجز ورشة التزيين:",
-    "en": "Hello Wish in Layers, I would like to book the decorating workshop:"
+    "en": "Hello Wish in Layers, I would like to book the decorating workshop:",
+    "fr": "Bonjour Wish in Layers, je voudrais réserver l’atelier de décoration :"
    },
    "back": {
     "ar": "الرئيسية",
-    "en": "Home"
+    "en": "Home",
+    "fr": "Accueil"
    },
    "mapT": {
     "ar": "وين نحنا",
-    "en": "Find us"
+    "en": "Find us",
+    "fr": "Nous trouver"
    },
    "mapP": {
     "ar": "دده، الكورة. مرّ لعنا، أو منوصّلك ضمن الكورة.",
-    "en": "Dedde, Koura. Drop by, or we deliver within Koura."
+    "en": "Dedde, Koura. Drop by, or we deliver within Koura.",
+    "fr": "Dedde, Koura. Passez nous voir, ou on vous livre dans le Koura."
    },
    "mapB": {
     "ar": "كيف بوصل؟",
-    "en": "Get directions"
+    "en": "Get directions",
+    "fr": "Itinéraire"
    },
    "teamT": {
     "ar": "فريق العمل",
-    "en": "Meet the team"
+    "en": "Meet the team",
+    "fr": "Notre équipe"
    },
    "teamP": {
     "ar": "الناس اللي ورا كل كيكة.",
-    "en": "The people behind every cake."
+    "en": "The people behind every cake.",
+    "fr": "Celles et ceux derrière chaque gâteau."
    }
   }
  },
@@ -400,7 +489,8 @@
    "key": "summer",
    "name": {
     "ar": "صيفي",
-    "en": "Summer"
+    "en": "Summer",
+    "fr": "Été"
    },
    "icon": "sun",
    "active": false
@@ -409,7 +499,8 @@
    "key": "winter",
    "name": {
     "ar": "شتوي",
-    "en": "Winter"
+    "en": "Winter",
+    "fr": "Hiver"
    },
    "icon": "snow",
    "active": false
@@ -418,7 +509,8 @@
    "key": "ramadan",
    "name": {
     "ar": "رمضان",
-    "en": "Ramadan"
+    "en": "Ramadan",
+    "fr": "Ramadan"
    },
    "icon": "moon",
    "active": false
@@ -429,7 +521,8 @@
    "key": "cake",
    "name": {
     "ar": "كيك وبيرثدي كيك",
-    "en": "Cakes"
+    "en": "Cakes",
+    "fr": "Gâteaux"
    },
    "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
    "available": true
@@ -438,7 +531,8 @@
    "key": "special",
    "name": {
     "ar": "حلويات Wish in Layers",
-    "en": "Wish in Layers specials"
+    "en": "Wish in Layers specials",
+    "fr": "Spécialités Wish in Layers"
    },
    "image": "",
    "available": true
@@ -447,7 +541,8 @@
    "key": "mini",
    "name": {
     "ar": "ميني كيك",
-    "en": "Mini cakes"
+    "en": "Mini cakes",
+    "fr": "Mini gâteaux"
    },
    "image": "",
    "available": true
@@ -456,7 +551,8 @@
    "key": "slice",
    "name": {
     "ar": "قطع كيك",
-    "en": "Cake slices"
+    "en": "Cake slices",
+    "fr": "Parts de gâteau"
    },
    "image": "",
    "available": true
@@ -465,7 +561,8 @@
    "key": "roll",
    "name": {
     "ar": "سويس رول",
-    "en": "Swiss roll"
+    "en": "Swiss roll",
+    "fr": "Gâteau roulé"
    },
    "image": "",
    "available": true
@@ -474,7 +571,8 @@
    "key": "cheese",
    "name": {
     "ar": "تشيز كيك",
-    "en": "Cheesecake"
+    "en": "Cheesecake",
+    "fr": "Cheesecake"
    },
    "image": "",
    "available": true
@@ -483,7 +581,8 @@
    "key": "glass",
    "name": {
     "ar": "حلو الكاسات",
-    "en": "Dessert cups"
+    "en": "Dessert cups",
+    "fr": "Verrines"
    },
    "image": "",
    "available": true
@@ -492,7 +591,8 @@
    "key": "cup",
    "name": {
     "ar": "كب كيك",
-    "en": "Cupcakes"
+    "en": "Cupcakes",
+    "fr": "Cupcakes"
    },
    "image": "https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
    "available": true
@@ -501,7 +601,8 @@
    "key": "pops",
    "name": {
     "ar": "كيك بوبس",
-    "en": "Cake pops"
+    "en": "Cake pops",
+    "fr": "Cake pops"
    },
    "image": "",
    "available": true
@@ -510,7 +611,8 @@
    "key": "brownie",
    "name": {
     "ar": "براونيز",
-    "en": "Brownies"
+    "en": "Brownies",
+    "fr": "Brownies"
    },
    "image": "",
    "available": true
@@ -519,7 +621,8 @@
    "key": "cookie",
    "name": {
     "ar": "كوكيز",
-    "en": "Cookies"
+    "en": "Cookies",
+    "fr": "Cookies"
    },
    "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
    "available": true
@@ -528,7 +631,8 @@
    "key": "tart",
    "name": {
     "ar": "تارت",
-    "en": "Tarts"
+    "en": "Tarts",
+    "fr": "Tartes"
    },
    "image": "",
    "available": true
@@ -537,7 +641,8 @@
    "key": "box",
    "name": {
     "ar": "بوكسات التزيين",
-    "en": "Decorating boxes"
+    "en": "Decorating boxes",
+    "fr": "Coffrets à décorer"
    },
    "image": "",
    "available": true
@@ -546,7 +651,8 @@
    "key": "arabic",
    "name": {
     "ar": "حلاوة الجبن وبقلاوة",
-    "en": "Halawet el jibn & baklava"
+    "en": "Halawet el jibn & baklava",
+    "fr": "Halawet el jibn et baklava"
    },
    "image": "",
    "available": true
@@ -555,7 +661,8 @@
    "key": "bulbul",
    "name": {
     "ar": "عش البلبل",
-    "en": "Ush el bulbul"
+    "en": "Ush el bulbul",
+    "fr": "Ush el bulbul"
    },
    "image": "",
    "available": true
@@ -564,7 +671,8 @@
    "key": "harisa",
    "name": {
     "ar": "هريسة (نمورة)",
-    "en": "Harissa (nammoura)"
+    "en": "Harissa (nammoura)",
+    "fr": "Harissa (nammoura)"
    },
    "image": "",
    "available": true
@@ -573,7 +681,8 @@
    "key": "maamoul",
    "name": {
     "ar": "معمول مدّ",
-    "en": "Maamoul mad"
+    "en": "Maamoul mad",
+    "fr": "Maamoul mad"
    },
    "image": "",
    "available": true
@@ -582,7 +691,8 @@
    "key": "petit",
    "name": {
     "ar": "بيتي فور",
-    "en": "Petits fours"
+    "en": "Petits fours",
+    "fr": "Petits fours"
    },
    "image": "",
    "available": true
@@ -591,7 +701,8 @@
    "key": "protein",
    "name": {
     "ar": "حلويات هاي بروتين",
-    "en": "High-protein sweets"
+    "en": "High-protein sweets",
+    "fr": "Douceurs protéinées"
    },
    "image": "",
    "available": true
@@ -600,7 +711,8 @@
    "key": "sugarfree",
    "name": {
     "ar": "حلويات بلا سكر",
-    "en": "Sugar-free sweets"
+    "en": "Sugar-free sweets",
+    "fr": "Douceurs sans sucre"
    },
    "image": "",
    "available": true
@@ -609,7 +721,8 @@
    "key": "deco",
    "name": {
     "ar": "زينة وشموع",
-    "en": "Toppers & candles"
+    "en": "Toppers & candles",
+    "fr": "Décorations et bougies"
    },
    "image": "",
    "available": true
@@ -618,7 +731,8 @@
    "key": "sprinkles",
    "name": {
     "ar": "سبرنكلز",
-    "en": "Sprinkles"
+    "en": "Sprinkles",
+    "fr": "Vermicelles colorés"
    },
    "image": "",
    "available": true
@@ -627,7 +741,8 @@
    "key": "winter",
    "name": {
     "ar": "حلويات الشتوية",
-    "en": "Winter sweets"
+    "en": "Winter sweets",
+    "fr": "Douceurs d’hiver"
    },
    "image": "",
    "available": true,
@@ -639,7 +754,8 @@
    "key": "summer",
    "name": {
     "ar": "حلويات الصيفية",
-    "en": "Summer sweets"
+    "en": "Summer sweets",
+    "fr": "Douceurs d’été"
    },
    "image": "",
    "available": true,
@@ -651,7 +767,8 @@
    "key": "eclair",
    "name": {
     "ar": "إكلير",
-    "en": "Éclairs"
+    "en": "Éclairs",
+    "fr": "Éclairs"
    },
    "image": "",
    "available": false
@@ -660,7 +777,8 @@
    "key": "donut",
    "name": {
     "ar": "دونات",
-    "en": "Donuts"
+    "en": "Donuts",
+    "fr": "Donuts"
    },
    "image": "",
    "available": false
@@ -669,7 +787,8 @@
    "key": "ramadan",
    "name": {
     "ar": "حلويات رمضان",
-    "en": "Ramadan sweets"
+    "en": "Ramadan sweets",
+    "fr": "Douceurs du Ramadan"
    },
    "image": "",
    "available": true,
@@ -682,7 +801,8 @@
   {
    "name": {
     "ar": "كيكة الحفلة الملوّنة",
-    "en": "Sprinkle party cake"
+    "en": "Sprinkle party cake",
+    "fr": "Gâteau de fête multicolore"
    },
    "category": "cake",
    "image": "https://images.pexels.com/photos/9405269/pexels-photo-9405269.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1100",
@@ -692,7 +812,8 @@
   {
    "name": {
     "ar": "كيكة عيد ميلاد بالكريمة",
-    "en": "Piped birthday cake"
+    "en": "Piped birthday cake",
+    "fr": "Gâteau d’anniversaire à la crème"
    },
    "category": "cake",
    "image": "https://images.pexels.com/photos/29192489/pexels-photo-29192489.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -702,7 +823,8 @@
   {
    "name": {
     "ar": "كيكة الفريز",
-    "en": "Strawberry cake"
+    "en": "Strawberry cake",
+    "fr": "Gâteau aux fraises"
    },
    "category": "cake",
    "image": "https://images.pexels.com/photos/32825146/pexels-photo-32825146.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -712,7 +834,8 @@
   {
    "name": {
     "ar": "كب كيك شوكولا",
-    "en": "Chocolate cupcakes"
+    "en": "Chocolate cupcakes",
+    "fr": "Cupcakes au chocolat"
    },
    "category": "cup",
    "image": "https://images.pexels.com/photos/8625932/pexels-photo-8625932.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -722,7 +845,8 @@
   {
    "name": {
     "ar": "كيكة زهري وذهبي",
-    "en": "Pink and gold cake"
+    "en": "Pink and gold cake",
+    "fr": "Gâteau rose et doré"
    },
    "category": "cake",
    "image": "https://images.pexels.com/photos/7180258/pexels-photo-7180258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -732,7 +856,8 @@
   {
    "name": {
     "ar": "كيكة كراميل وجوز",
-    "en": "Caramel walnut cake"
+    "en": "Caramel walnut cake",
+    "fr": "Gâteau caramel et noix"
    },
    "category": "cake",
    "image": "https://images.pexels.com/photos/14719702/pexels-photo-14719702.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -742,7 +867,8 @@
   {
    "name": {
     "ar": "كب كيك بالكريمة",
-    "en": "Golden swirl cupcakes"
+    "en": "Golden swirl cupcakes",
+    "fr": "Cupcakes à la crème"
    },
    "category": "cup",
    "image": "https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -752,7 +878,8 @@
   {
    "name": {
     "ar": "كيكة فريز صغيرة",
-    "en": "Mini strawberry cream cake"
+    "en": "Mini strawberry cream cake",
+    "fr": "Petit gâteau crème et fraises"
    },
    "category": "cake",
    "image": "https://images.pexels.com/photos/32397279/pexels-photo-32397279.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -762,7 +889,8 @@
   {
    "name": {
     "ar": "كيكة الأمنية",
-    "en": "Daisy wish cake"
+    "en": "Daisy wish cake",
+    "fr": "Gâteau du vœu"
    },
    "category": "cake",
    "image": "https://images.pexels.com/photos/30254810/pexels-photo-30254810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -772,7 +900,8 @@
   {
    "name": {
     "ar": "سويس رول",
-    "en": "Swiss roll"
+    "en": "Swiss roll",
+    "fr": "Gâteau roulé"
    },
    "category": "roll",
    "image": "",
@@ -782,7 +911,8 @@
   {
    "name": {
     "ar": "كيك بوبس",
-    "en": "Cake pops"
+    "en": "Cake pops",
+    "fr": "Cake pops"
    },
    "category": "pops",
    "image": "",
@@ -792,7 +922,8 @@
   {
    "name": {
     "ar": "براونيز",
-    "en": "Brownies"
+    "en": "Brownies",
+    "fr": "Brownies"
    },
    "category": "brownie",
    "image": "",
@@ -802,7 +933,8 @@
   {
    "name": {
     "ar": "كوكيز عادي",
-    "en": "Classic cookies"
+    "en": "Classic cookies",
+    "fr": "Cookies classiques"
    },
    "category": "cookie",
    "image": "https://images.pexels.com/photos/4187531/pexels-photo-4187531.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=760",
@@ -812,7 +944,8 @@
   {
    "name": {
     "ar": "كوكيز بلا سكر",
-    "en": "Sugar-free cookies"
+    "en": "Sugar-free cookies",
+    "fr": "Cookies sans sucre"
    },
    "category": "cookie",
    "image": "",
@@ -822,7 +955,8 @@
   {
    "name": {
     "ar": "جينجر كوكيز (زنجبيل وقرفة)",
-    "en": "Ginger cinnamon cookies"
+    "en": "Ginger cinnamon cookies",
+    "fr": "Cookies gingembre et cannelle"
    },
    "category": "cookie",
    "image": "",
@@ -832,7 +966,8 @@
   {
    "name": {
     "ar": "بوكس تزيين الكوكيز",
-    "en": "Cookie decorating box"
+    "en": "Cookie decorating box",
+    "fr": "Coffret de cookies à décorer"
    },
    "category": "box",
    "image": "",
@@ -842,7 +977,8 @@
   {
    "name": {
     "ar": "بوكس تزيين كاسات الكيك",
-    "en": "Cake cup decorating box"
+    "en": "Cake cup decorating box",
+    "fr": "Coffret de verrines à décorer"
    },
    "category": "box",
    "image": "",
@@ -852,7 +988,8 @@
   {
    "name": {
     "ar": "حلاوة الجبن",
-    "en": "Halawet el jibn"
+    "en": "Halawet el jibn",
+    "fr": "Halawet el jibn"
    },
    "category": "arabic",
    "image": "",
@@ -862,7 +999,8 @@
   {
    "name": {
     "ar": "بقلاوة كاجو",
-    "en": "Cashew baklava"
+    "en": "Cashew baklava",
+    "fr": "Baklava aux noix de cajou"
    },
    "category": "arabic",
    "image": "",
@@ -872,7 +1010,8 @@
   {
    "name": {
     "ar": "بقلاوة جوز",
-    "en": "Walnut baklava"
+    "en": "Walnut baklava",
+    "fr": "Baklava aux noix"
    },
    "category": "arabic",
    "image": "",
@@ -882,7 +1021,8 @@
   {
    "name": {
     "ar": "بقلاوة فستق",
-    "en": "Pistachio baklava"
+    "en": "Pistachio baklava",
+    "fr": "Baklava à la pistache"
    },
    "category": "arabic",
    "image": "",
@@ -892,7 +1032,8 @@
   {
    "name": {
     "ar": "عش البلبل العادي",
-    "en": "Classic ush el bulbul"
+    "en": "Classic ush el bulbul",
+    "fr": "Ush el bulbul classique"
    },
    "category": "bulbul",
    "image": "",
@@ -902,7 +1043,8 @@
   {
    "name": {
     "ar": "عش البلبل بالقشطة",
-    "en": "Ush el bulbul with ashta"
+    "en": "Ush el bulbul with ashta",
+    "fr": "Ush el bulbul à l’ashta"
    },
    "category": "bulbul",
    "image": "",
@@ -912,7 +1054,8 @@
   {
    "name": {
     "ar": "عش البلبل كاجو وورد وفستق",
-    "en": "Cashew, rose and pistachio ush el bulbul"
+    "en": "Cashew, rose and pistachio ush el bulbul",
+    "fr": "Ush el bulbul cajou, rose et pistache"
    },
    "category": "bulbul",
    "image": "",
@@ -922,7 +1065,8 @@
   {
    "name": {
     "ar": "بيتي فور شوكولا",
-    "en": "Chocolate petits fours"
+    "en": "Chocolate petits fours",
+    "fr": "Petits fours au chocolat"
    },
    "category": "petit",
    "image": "",
@@ -932,7 +1076,8 @@
   {
    "name": {
     "ar": "بيتي فور لوز",
-    "en": "Almond petits fours"
+    "en": "Almond petits fours",
+    "fr": "Petits fours aux amandes"
    },
    "category": "petit",
    "image": "",
@@ -942,7 +1087,8 @@
   {
    "name": {
     "ar": "سابليه",
-    "en": "Sablé"
+    "en": "Sablé",
+    "fr": "Sablés"
    },
    "category": "petit",
    "image": "",
@@ -952,7 +1098,8 @@
   {
    "name": {
     "ar": "بيتي فور صبّ",
-    "en": "Piped petits fours"
+    "en": "Piped petits fours",
+    "fr": "Petits fours à la douille"
    },
    "category": "petit",
    "image": "",
@@ -962,7 +1109,8 @@
   {
    "name": {
     "ar": "زينة كيك (غير قابلة للأكل)",
-    "en": "Cake toppers (not edible)"
+    "en": "Cake toppers (not edible)",
+    "fr": "Décorations de gâteau (non comestibles)"
    },
    "category": "deco",
    "image": "",
@@ -972,7 +1120,8 @@
   {
    "name": {
     "ar": "شموع",
-    "en": "Candles"
+    "en": "Candles",
+    "fr": "Bougies"
    },
    "category": "deco",
    "image": "",
@@ -982,7 +1131,8 @@
   {
    "name": {
     "ar": "قطعة كيك ملفوف",
-    "en": "Rolled cake slice"
+    "en": "Rolled cake slice",
+    "fr": "Part de gâteau roulé"
    },
    "category": "slice",
    "image": "",
@@ -992,7 +1142,8 @@
   {
    "name": {
     "ar": "قطعة كيك عادي",
-    "en": "Plain cake slice"
+    "en": "Plain cake slice",
+    "fr": "Part de gâteau nature"
    },
    "category": "slice",
    "image": "",
@@ -1002,7 +1153,8 @@
   {
    "name": {
     "ar": "قطعة كيك فانيلا",
-    "en": "Vanilla cake slice"
+    "en": "Vanilla cake slice",
+    "fr": "Part de gâteau à la vanille"
    },
    "category": "slice",
    "image": "",
@@ -1012,7 +1164,8 @@
   {
    "name": {
     "ar": "قطعة كيك شوكولا",
-    "en": "Chocolate cake slice"
+    "en": "Chocolate cake slice",
+    "fr": "Part de gâteau au chocolat"
    },
    "category": "slice",
    "image": "",
@@ -1022,7 +1175,8 @@
   {
    "name": {
     "ar": "قطعة كيك ميكس",
-    "en": "Mixed cake slice"
+    "en": "Mixed cake slice",
+    "fr": "Part de gâteau marbré"
    },
    "category": "slice",
    "image": "",
@@ -1032,7 +1186,8 @@
   {
    "name": {
     "ar": "قطعة كيك فواكه",
-    "en": "Fruit cake slice"
+    "en": "Fruit cake slice",
+    "fr": "Part de gâteau aux fruits"
    },
    "category": "slice",
    "image": "",
@@ -1042,7 +1197,8 @@
   {
    "name": {
     "ar": "ميني كيك لشخصين (تزيين أو كتابة بسيطة)",
-    "en": "Mini cake for two (simple decoration or writing)"
+    "en": "Mini cake for two (simple decoration or writing)",
+    "fr": "Mini gâteau pour deux (décor ou texte simple)"
    },
    "category": "mini",
    "image": "",
@@ -1052,7 +1208,8 @@
   {
    "name": {
     "ar": "ميني تارت",
-    "en": "Mini tart"
+    "en": "Mini tart",
+    "fr": "Mini tarte"
    },
    "category": "tart",
    "image": "",
@@ -1062,7 +1219,8 @@
   {
    "name": {
     "ar": "تارت",
-    "en": "Tart"
+    "en": "Tart",
+    "fr": "Tarte"
    },
    "category": "tart",
    "image": "",
@@ -1072,7 +1230,8 @@
   {
    "name": {
     "ar": "تارت مربى (حجار القلعة)",
-    "en": "Jam tart (hjar el al3a)"
+    "en": "Jam tart (hjar el al3a)",
+    "fr": "Tarte à la confiture (hjar el al3a)"
    },
    "category": "tart",
    "image": "",
@@ -1082,7 +1241,8 @@
   {
    "name": {
     "ar": "تارت شوكولا وكراميل",
-    "en": "Chocolate caramel tart"
+    "en": "Chocolate caramel tart",
+    "fr": "Tarte chocolat caramel"
    },
    "category": "tart",
    "image": "",
@@ -1092,7 +1252,8 @@
   {
    "name": {
     "ar": "هريسة (نمورة) باللوز",
-    "en": "Harissa (nammoura) with almonds"
+    "en": "Harissa (nammoura) with almonds",
+    "fr": "Harissa (nammoura) aux amandes"
    },
    "category": "harisa",
    "image": "",
@@ -1102,7 +1263,8 @@
   {
    "name": {
     "ar": "هريسة (نمورة) بالفستق الحلبي",
-    "en": "Harissa (nammoura) with pistachios"
+    "en": "Harissa (nammoura) with pistachios",
+    "fr": "Harissa (nammoura) à la pistache"
    },
    "category": "harisa",
    "image": "",
@@ -1112,7 +1274,8 @@
   {
    "name": {
     "ar": "معمول مدّ بالتمر",
-    "en": "Date maamoul mad"
+    "en": "Date maamoul mad",
+    "fr": "Maamoul mad aux dattes"
    },
    "category": "maamoul",
    "image": "",
@@ -1122,7 +1285,8 @@
   {
    "name": {
     "ar": "معمول مدّ بالجوز",
-    "en": "Walnut maamoul mad"
+    "en": "Walnut maamoul mad",
+    "fr": "Maamoul mad aux noix"
    },
    "category": "maamoul",
    "image": "",
@@ -1132,7 +1296,8 @@
   {
    "name": {
     "ar": "معمول مدّ بالقشطة والفستق الحلبي",
-    "en": "Ashta and pistachio maamoul mad"
+    "en": "Ashta and pistachio maamoul mad",
+    "fr": "Maamoul mad à l’ashta et à la pistache"
    },
    "category": "maamoul",
    "image": "",
@@ -1142,7 +1307,8 @@
   {
    "name": {
     "ar": "إكلير",
-    "en": "Éclair"
+    "en": "Éclair",
+    "fr": "Éclair"
    },
    "category": "eclair",
    "image": "",
@@ -1152,7 +1318,8 @@
   {
    "name": {
     "ar": "دونات",
-    "en": "Donuts"
+    "en": "Donuts",
+    "fr": "Donuts"
    },
    "category": "donut",
    "image": "",
@@ -1162,7 +1329,8 @@
   {
    "name": {
     "ar": "عوّامة",
-    "en": "Awwameh"
+    "en": "Awwameh",
+    "fr": "Awwameh"
    },
    "category": "ramadan",
    "image": "",
@@ -1172,7 +1340,8 @@
   {
    "name": {
     "ar": "مشبّك",
-    "en": "Mshabbak"
+    "en": "Mshabbak",
+    "fr": "Mshabbak"
    },
    "category": "ramadan",
    "image": "",
@@ -1182,7 +1351,8 @@
   {
    "name": {
     "ar": "زنود الست",
-    "en": "Znoud el sit"
+    "en": "Znoud el sit",
+    "fr": "Znoud el sit"
    },
    "category": "ramadan",
    "image": "",
@@ -1192,7 +1362,8 @@
   {
    "name": {
     "ar": "طبقات بيستاشيو وشوكولا",
-    "en": "Pistachio and chocolate layers"
+    "en": "Pistachio and chocolate layers",
+    "fr": "Couches de pistache et chocolat"
    },
    "category": "special",
    "image": "",
@@ -1202,7 +1373,8 @@
   {
    "name": {
     "ar": "حلو محشي شوكولا بيضا وسودا",
-    "en": "White and dark chocolate filled dessert"
+    "en": "White and dark chocolate filled dessert",
+    "fr": "Dessert fourré au chocolat blanc et noir"
    },
    "category": "special",
    "image": "",
@@ -1212,7 +1384,8 @@
   {
    "name": {
     "ar": "تشيز كيك",
-    "en": "Cheesecake"
+    "en": "Cheesecake",
+    "fr": "Cheesecake"
    },
    "category": "cheese",
    "image": "",
@@ -1222,7 +1395,8 @@
   {
    "name": {
     "ar": "تيراميسو",
-    "en": "Tiramisu"
+    "en": "Tiramisu",
+    "fr": "Tiramisu"
    },
    "category": "cheese",
    "image": "",
@@ -1232,7 +1406,8 @@
   {
    "name": {
     "ar": "كاسات كيك",
-    "en": "Cake cups"
+    "en": "Cake cups",
+    "fr": "Verrines de gâteau"
    },
    "category": "glass",
    "image": "",
@@ -1242,7 +1417,8 @@
   {
    "name": {
     "ar": "كاسات كاسترد",
-    "en": "Custard cups"
+    "en": "Custard cups",
+    "fr": "Verrines à la crème custard"
    },
    "category": "glass",
    "image": "",
@@ -1252,7 +1428,8 @@
   {
    "name": {
     "ar": "كاسات جيلي",
-    "en": "Jelly cups"
+    "en": "Jelly cups",
+    "fr": "Verrines de gelée"
    },
    "category": "glass",
    "image": "",
@@ -1262,7 +1439,8 @@
   {
    "name": {
     "ar": "سبرنكلز",
-    "en": "Sprinkles"
+    "en": "Sprinkles",
+    "fr": "Vermicelles colorés"
    },
    "category": "sprinkles",
    "image": "",
@@ -1272,7 +1450,8 @@
   {
    "name": {
     "ar": "حلويات هاي بروتين",
-    "en": "High-protein sweets"
+    "en": "High-protein sweets",
+    "fr": "Douceurs protéinées"
    },
    "category": "protein",
    "image": "",
@@ -1282,7 +1461,8 @@
   {
    "name": {
     "ar": "حلويات بلا سكر",
-    "en": "Sugar-free sweets"
+    "en": "Sugar-free sweets",
+    "fr": "Douceurs sans sucre"
    },
    "category": "sugarfree",
    "image": "",
@@ -1292,7 +1472,8 @@
   {
    "name": {
     "ar": "سينابون",
-    "en": "Cinnabon rolls"
+    "en": "Cinnabon rolls",
+    "fr": "Roulés à la cannelle (Cinnabon)"
    },
    "category": "winter",
    "image": "",
@@ -1302,7 +1483,8 @@
   {
    "name": {
     "ar": "كيكة القرفة",
-    "en": "Cinnamon cake"
+    "en": "Cinnamon cake",
+    "fr": "Gâteau à la cannelle"
    },
    "category": "winter",
    "image": "",
@@ -1312,7 +1494,8 @@
   {
    "name": {
     "ar": "براونيز مع بوظة",
-    "en": "Brownies with ice cream"
+    "en": "Brownies with ice cream",
+    "fr": "Brownies et glace"
    },
    "category": "summer",
    "image": "",
@@ -1322,7 +1505,8 @@
   {
    "name": {
     "ar": "كيك بقلبه بوظة",
-    "en": "Ice cream filled cake"
+    "en": "Ice cream filled cake",
+    "fr": "Gâteau fourré à la glace"
    },
    "category": "summer",
    "image": "",
@@ -1335,15 +1519,18 @@
   {
    "name": {
     "ar": "سارة",
-    "en": "Sara"
+    "en": "Sara",
+    "fr": "Sara"
    },
    "role": {
     "ar": "شيف الكيك",
-    "en": "Cake chef"
+    "en": "Cake chef",
+    "fr": "Cheffe pâtissière"
    },
    "bio": {
     "ar": "بتخبز وبتركّب الطبقات، وما بتطلع كيكة من المطبخ قبل ما تدوقها.",
-    "en": "Bakes and stacks every layer, and tastes before anything leaves the kitchen."
+    "en": "Bakes and stacks every layer, and tastes before anything leaves the kitchen.",
+    "fr": "Elle prépare chaque couche et goûte tout avant que rien ne sorte de la cuisine."
    },
    "image": "img/team/1.png",
    "cutout": true,
@@ -1352,15 +1539,18 @@
   {
    "name": {
     "ar": "كريم",
-    "en": "Karim"
+    "en": "Karim",
+    "fr": "Karim"
    },
    "role": {
     "ar": "التوصيل والطلبات",
-    "en": "Orders and delivery"
+    "en": "Orders and delivery",
+    "fr": "Commandes et livraison"
    },
    "bio": {
     "ar": "بيرتّب المواعيد، وبيوصّل طلبك متل ما طلع من المطبخ.",
-    "en": "Keeps the calendar and brings your order just as it left the kitchen."
+    "en": "Keeps the calendar and brings your order just as it left the kitchen.",
+    "fr": "Il organise les rendez-vous et livre votre commande telle qu’elle est sortie de la cuisine."
    },
    "image": "img/team/2.png",
    "cutout": true,
@@ -1369,15 +1559,18 @@
   {
    "name": {
     "ar": "لين",
-    "en": "Lynn"
+    "en": "Lynn",
+    "fr": "Lynn"
    },
    "role": {
     "ar": "تزيين وتصميم",
-    "en": "Decoration and design"
+    "en": "Decoration and design",
+    "fr": "Décoration et design"
    },
    "bio": {
     "ar": "بتحوّل الصورة اللي بعتها لكيكة، من الورود للكتابة.",
-    "en": "Turns the photo you sent into a cake, from the flowers to the writing."
+    "en": "Turns the photo you sent into a cake, from the flowers to the writing.",
+    "fr": "Elle transforme votre photo en gâteau, des fleurs jusqu’au texte."
    },
    "image": "img/team/3.png",
    "cutout": true,
@@ -1386,15 +1579,18 @@
   {
    "name": {
     "ar": "مايا",
-    "en": "Maya"
+    "en": "Maya",
+    "fr": "Maya"
    },
    "role": {
     "ar": "كوكيز وورش التزيين",
-    "en": "Cookies and workshops"
+    "en": "Cookies and workshops",
+    "fr": "Cookies et ateliers"
    },
    "bio": {
     "ar": "بتحضّر الكوكيز، وبتعلّمك تزيّن بإيدك بالورشة.",
-    "en": "Makes the cookies and teaches you to decorate at the workshop."
+    "en": "Makes the cookies and teaches you to decorate at the workshop.",
+    "fr": "Elle prépare les cookies et vous apprend à décorer pendant l’atelier."
    },
    "image": "img/team/4.png",
    "cutout": true,
