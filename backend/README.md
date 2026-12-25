@@ -61,6 +61,7 @@ php artisan optimize:clear
 4. لازم السيرفر يقدر يكتب على `storage` و `bootstrap/cache` و `public/uploads`.
 
 الصور المرفوعة بتنحفظ بـ `public/uploads` ومش جزء من git، فخود منها نسخة احتياطية مع الداتابيز.
+صور الزباين وطلباتهم بـ `storage/app/private/customers`: ما بتنفتح إلا من الداشبورد بعد الدخول، وكمان بدها نسخة احتياطية.
 
 ## الاختبارات
 

@@ -19,6 +19,7 @@
     <a href="{{ route('admin.seasons.index') }}" @class(['on' => request()->routeIs('admin.seasons.*')])>المواسم</a>
     <a href="{{ route('admin.team.index') }}" @class(['on' => request()->routeIs('admin.team.*')])>فريق العمل</a>
     <a href="{{ route('admin.reviews.index') }}" @class(['on' => request()->routeIs('admin.reviews.*')])>آراء الزبائن</a>
+    <a href="{{ route('admin.customers.index') }}" @class(['on' => request()->routeIs('admin.customers.*')])>الزباين</a>
     <h2>محتوى الموقع</h2>
     @foreach (config('site.content') as $key => $item)
       <a href="{{ route('admin.content.edit', $key) }}" @class(['on' => request()->route('section') === $key])>{{ $item['title'] }}</a>

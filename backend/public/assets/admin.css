@@ -72,3 +72,8 @@ main{padding-top:20px}h1{font-size:27px}
 /* team */
 .row.three{grid-template-columns:60px minmax(0,1fr) auto}.ring.dot{background:var(--c)}.pick input:checked+.ring.dot{border-color:var(--deep)}
 @media(max-width:860px){.row.three{grid-template-columns:52px minmax(0,1fr) auto}}
+/* customers */
+.search{display:flex;gap:10px;margin-bottom:18px;max-width:520px}.ini{font-size:22px}.times{display:grid;justify-items:end;text-align:end}.times small{font-size:13px}
+.order{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:start;padding:16px 20px;border-top:1px solid var(--line)}.order>div{flex:1 1 200px;min-width:0}.order p{white-space:pre-line;overflow-wrap:anywhere}
+.order summary{cursor:pointer;font-weight:700;padding:6px 0}.order details[open]{flex-basis:100%}.order details .form{padding-top:10px}
+.side,.side nav{scrollbar-width:none}.side::-webkit-scrollbar,.side nav::-webkit-scrollbar{display:none}

@@ -191,3 +191,8 @@ dialog{margin:auto 0 0;width:100%;border-radius:28px 28px 0 0}}
   .top .n{font-size:22px}
   .lang button{min-width:30px;height:30px;font-size:12px}
 }
+
+/* النوافذ والقوائم: بتنزل عادي، بس بلا شريط السكرول عالجنب */
+dialog,.pop,#clog{scrollbar-width:none;overscroll-behavior:contain}
+dialog::-webkit-scrollbar,.pop::-webkit-scrollbar,#clog::-webkit-scrollbar{display:none}
+html:has(dialog[open]){overflow:hidden}

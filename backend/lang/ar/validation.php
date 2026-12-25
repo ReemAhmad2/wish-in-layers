@@ -2,6 +2,8 @@
 
 return [
     'required' => 'عبّي «:attribute».',
+    'required_with' => 'عبّي «:attribute».',
+    'date_format' => '«:attribute» مش تاريخ صحيح.',
     'email' => '«:attribute» مش إيميل صحيح.',
     'image' => '«:attribute» لازم تكون صورة.',
     'mimes' => '«:attribute» لازم تكون JPG أو PNG أو WebP.',
@@ -26,6 +28,9 @@ return [
         'name.en' => 'الاسم بالإنكليزي',
         'name.fr' => 'الاسم بالفرنسي',
         'name' => 'الاسم',
+        'phone' => 'رقم التلفون',
+        'details' => 'شو طلب',
+        'ordered_on' => 'تاريخ الطلب',
         'text' => 'الرأي',
         'role.ar' => '«شو بيعمل» بالعربي',
         'color' => 'اللون',

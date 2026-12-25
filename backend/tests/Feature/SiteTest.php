@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\Customer;
+use App\Models\CustomerOrder;
 use App\Models\Product;
 use App\Models\Review;
 use App\Models\Season;
@@ -157,7 +159,7 @@ class SiteTest extends TestCase
     {
         $this->admin();
         [$product, $category, $season] = [Product::first()->id, Category::first()->id, Season::first()->id];
-        $pages = ['products', 'products/home', 'products/create', "products/$product/edit", 'categories', 'categories/create', "categories/$category/edit", 'team', 'team/create', 'seasons', 'seasons/create', "seasons/$season/edit", 'reviews', 'password'];
+        $pages = ['products', 'products/home', 'products/create', "products/$product/edit", 'categories', 'categories/create', "categories/$category/edit", 'team', 'team/create', 'seasons', 'seasons/create', "seasons/$season/edit", 'reviews', 'customers', 'customers/create', 'password'];
         foreach (array_keys(config('site.content')) as $section) {
             $pages[] = "content/$section";
         }
@@ -369,5 +371,46 @@ class SiteTest extends TestCase
         $this->put('/admin/content/design', ['title' => $design['title'], 'text' => $design['text'], 'image1' => UploadedFile::fake()->image('n.jpg')])->assertSessionHasNoErrors();
         $this->assertStringStartsWith('uploads/', Setting::section('design')['image1']);
         $this->assertSame($design['image2'], Setting::section('design')['image2']);
+    }
+
+    public function test_customers_and_their_orders_stay_private(): void
+    {
+        Storage::fake('local');
+        $photo = fn () => UploadedFile::fake()->image('c.jpg', 50, 50);
+        $this->get('/admin/customers')->assertRedirect('/admin/login');
+
+        $this->admin()->post('/admin/customers', [
+            'name' => 'زبون تجربة', 'phone' => '+961 3 123 456', 'image' => $photo(),
+            'details' => 'كيك شوكولا', 'ordered_on' => '2026-12-01',
+        ])->assertSessionHasNoErrors();
+        $customer = Customer::sole();
+        $this->assertSame('كيك شوكولا', $customer->orders()->sole()->details);
+
+        // نفس الرقم بكتابة تانية: ما بينضاف مرتين
+        $this->post('/admin/customers', ['name' => 'غيره', 'phone' => '٠٣ ١٢٣ ٤٥٦'])->assertSessionHasErrors('phone');
+        $this->put("/admin/customers/$customer->id", ['name' => 'زبون تجربة', 'phone' => '03123456'])->assertSessionHasNoErrors();
+
+        $this->post("/admin/customers/$customer->id/orders", ['details' => 'كوكيز', 'ordered_on' => '2026-12-20', 'image' => $photo()])->assertSessionHasNoErrors();
+        $this->post("/admin/customers/$customer->id/orders", ['details' => '', 'ordered_on' => 'x'])->assertSessionHasErrors(['details', 'ordered_on']);
+        $order = $customer->orders()->first();
+        $this->assertSame('كوكيز', $order->details);
+
+        $this->get('/admin/customers?q=03123')->assertSee('زبون تجربة')->assertSee('طلب مرتين')->assertSee('20/12/2026');
+        $this->get('/admin/customers?q=nobody')->assertDontSee('زبون تجربة');
+        $this->get("/admin/customers/$customer->id/edit")->assertSee('كيك شوكولا')->assertSee('كوكيز');
+        $this->get("/admin/customers/$customer->id/photo")->assertOk();
+        $this->get("/admin/orders/$order->id/photo")->assertOk();
+        $this->get('/')->assertDontSee('زبون تجربة');
+
+        $old = $customer->fresh()->image;
+        $this->put("/admin/customers/$customer->id", ['name' => 'زبون تجربة', 'remove_image' => 1])->assertSessionHasNoErrors();
+        Storage::disk('local')->assertMissing($old);
+
+        auth()->logout();
+        $this->get("/admin/orders/$order->id/photo")->assertRedirect('/admin/login');
+
+        $this->admin()->delete("/admin/customers/$customer->id");
+        $this->assertSame(0, CustomerOrder::count());
+        $this->assertSame([], Storage::disk('local')->allFiles());
     }
 }

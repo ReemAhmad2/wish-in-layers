@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\CustomerOrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReorderController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -35,6 +37,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('seasons', SeasonController::class)->except('show');
     Route::resource('team', TeamController::class)->except('show')->parameters(['team' => 'member']);
     Route::resource('reviews', ReviewController::class)->only(['index', 'store', 'update', 'destroy']);
+
+    Route::resource('customers', CustomerController::class)->except('show');
+    Route::get('customers/{customer}/photo', [CustomerController::class, 'photo'])->name('customers.photo');
+    Route::post('customers/{customer}/orders', [CustomerOrderController::class, 'store'])->name('orders.store');
+    Route::put('orders/{order}', [CustomerOrderController::class, 'update'])->name('orders.update');
+    Route::delete('orders/{order}', [CustomerOrderController::class, 'destroy'])->name('orders.destroy');
+    Route::get('orders/{order}/photo', [CustomerOrderController::class, 'photo'])->name('orders.photo');
 
     Route::get('content/{section}', [ContentController::class, 'edit'])->name('content.edit');
     Route::put('content/{section}', [ContentController::class, 'update'])->name('content.update');

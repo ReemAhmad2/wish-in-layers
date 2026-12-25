@@ -67,3 +67,5 @@ function filter(){
   $('none').hidden=any;
 }
 if($('q')){$('q').oninput=$('show').onchange=filter;$('jump').onchange=e=>{const g=$(e.target.value);if(g){$('q').value=$('show').value='';filter();g.scrollIntoView({behavior:'smooth'})}e.target.value=''}}
+// عالموبايل القائمة بالعرض: منبيّن الصفحة المفتوحة
+document.querySelector('.side nav .on')?.scrollIntoView({block:'nearest',inline:'center'});
