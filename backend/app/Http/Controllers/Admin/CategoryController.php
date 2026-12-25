@@ -64,11 +64,4 @@ class CategoryController extends Controller
 
         return redirect()->route('admin.categories.index')->with('ok', 'انمحى قسم «'.$category->name['ar'].'».');
     }
-
-    public function move(Request $request, Category $category)
-    {
-        $category->move($request->validate(['direction' => ['required', 'in:up,down']])['direction']);
-
-        return back()->withFragment('c'.$category->id);
-    }
 }

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ReorderController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SeasonController;
 use App\Http\Controllers\Admin\TeamController;
@@ -29,18 +30,16 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::put('password', [AuthController::class, 'updatePassword']);
 
     Route::get('products/home', [ProductController::class, 'home'])->name('products.home');
-    Route::post('products/{product}/move', [ProductController::class, 'move'])->name('products.move');
-    Route::post('categories/{category}/move', [CategoryController::class, 'move'])->name('categories.move');
     Route::resource('products', ProductController::class)->except('show');
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('seasons', SeasonController::class)->except('show');
-    Route::post('team/{member}/move', [TeamController::class, 'move'])->name('team.move');
     Route::resource('team', TeamController::class)->except('show')->parameters(['team' => 'member']);
     Route::resource('reviews', ReviewController::class)->only(['index', 'store', 'update', 'destroy']);
 
     Route::get('content/{section}', [ContentController::class, 'edit'])->name('content.edit');
     Route::put('content/{section}', [ContentController::class, 'update'])->name('content.update');
 
+    Route::patch('reorder/{type}', ReorderController::class)->name('reorder');
     Route::patch('toggle/product/{product}', [ToggleController::class, 'product'])->name('toggle.product');
     Route::patch('toggle/category/{category}', [ToggleController::class, 'category'])->name('toggle.category');
     Route::patch('toggle/season/{season}', [ToggleController::class, 'season'])->name('toggle.season');

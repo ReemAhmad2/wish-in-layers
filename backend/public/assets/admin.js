@@ -5,7 +5,10 @@ function toast(text,bad){const t=$('toast');t.textContent=text;t.className='on'+
 // مفاتيح وحلقات بتنحفظ فوراً، وإذا ما انحفظت بترجع متل ما كانت
 async function save(el,on){
   const body={on};if(el.dataset.field)body.field=el.dataset.field;
-  const r=await fetch(el.dataset.toggle,{method:'PATCH',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify(body)}).catch(()=>null);
+  return send(el.dataset.toggle,body);
+}
+async function send(url,body){
+  const r=await fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify(body)}).catch(()=>null);
   if(r?.ok)return toast('انحفظ'),true;
   toast(r&&[401,419].includes(r.status)?'خلصت الجلسة. حدّث الصفحة وادخل من جديد.':'ما انحفظ. تأكد من الإنترنت وجرّب كمان مرة.',true);return false;
 }
@@ -38,6 +41,22 @@ document.querySelectorAll('[data-photo]').forEach(box=>{
     }catch{input.value='';toast('ما قدرنا نفتح هالصورة. جرّب JPG أو PNG.',true)}
     delete form.dataset.busy;
   };
+});
+
+// ترتيب بالسحب. data-sort بينحفظ فوراً، ولوائح المحتوى (data-rows) بتنحفظ مع زر الحفظ
+document.querySelectorAll('[data-sort],[data-rows]').forEach(box=>{
+  const row=box.dataset.sort?'.row':'.item',rows=()=>[...box.children].filter(x=>x.matches(row));let last=rows(),queue=Promise.resolve();
+  const commit=()=>{
+    if(!box.dataset.sort)return;const now=rows();if(now.every((x,i)=>x===last[i]))return;const before=last;last=now;
+    // الحفظ بالدور، حتى سحبتين ورا بعض ما يتخربطوا
+    queue=queue.then(async()=>{if(!await send(box.dataset.sort,{ids:now.map(x=>+x.dataset.id)})&&last===now){last=before;before.forEach(x=>box.append(x))}});
+  };
+  new Sortable(box,{handle:'.grip',draggable:row,animation:180,forceFallback:true,fallbackOnBody:false,fallbackTolerance:3,ghostClass:'ghost-row',fallbackClass:'lift',scrollSensitivity:90,scrollSpeed:14,onEnd:commit});
+  box.addEventListener('keydown',e=>{
+    if(!e.target.matches('.grip')||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
+    const me=e.target.closest(row),list=rows().filter(x=>!x.hidden),to=list[list.indexOf(me)+(e.key==='ArrowUp'?-1:1)];if(!to)return;
+    e.key==='ArrowUp'?to.before(me):to.after(me);e.target.focus();commit();
+  });
 });
 
 function filter(){

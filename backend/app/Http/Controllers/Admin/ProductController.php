@@ -91,15 +91,4 @@ class ProductController extends Controller
 
         return redirect(route('admin.products.index').'#c'.$product->category_id)->with('ok', 'انمحى «'.$product->name['ar'].'».');
     }
-
-    public function move(Request $request, Product $product)
-    {
-        $data = $request->validate(['direction' => ['required', 'in:up,down'], 'home' => ['boolean']]);
-        $within = ! empty($data['home'])
-            ? Product::where('featured', true)
-            : Product::where('category_id', $product->category_id);
-        $product->move($data['direction'], $within);
-
-        return back()->withFragment('p'.$product->id);
-    }
 }

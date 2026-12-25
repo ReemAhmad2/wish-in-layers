@@ -64,11 +64,4 @@ class TeamController extends Controller
 
         return redirect()->route('admin.team.index')->with('ok', 'انمحى «'.$member->name['ar'].'».');
     }
-
-    public function move(Request $request, TeamMember $member)
-    {
-        $member->move($request->validate(['direction' => ['required', 'in:up,down']])['direction']);
-
-        return back()->withFragment('t'.$member->id);
-    }
 }

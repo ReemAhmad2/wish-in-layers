@@ -28,7 +28,7 @@
 <p class="empty" id="none" hidden>ما لقينا أصناف.</p>
 
 @foreach ($categories as $category)
-<section class="group" id="c{{ $category->id }}">
+<section class="group" data-sort="{{ route('admin.reorder', 'products') }}" id="c{{ $category->id }}">
   <header>
     <h2>{{ $category->name['ar'] }}</h2>
     @foreach ($category->seasons as $season)<span class="tag" style="--c:{{ $season->iconData()['color'] }}">{{ $season->name['ar'] }}</span>@endforeach
@@ -36,7 +36,7 @@
     <span class="end">القسم متوفر <x-switch name="available" :on="$category->available" :label="'القسم متوفر: '.$category->name['ar']" :url="route('admin.toggle.category', $category)"/></span>
   </header>
   @forelse ($category->products as $product)
-  <article class="row" id="p{{ $product->id }}" data-name="{{ mb_strtolower($product->name['ar'].' '.($product->name['en'] ?? '')) }}" data-photo-missing="{{ \App\Support\Images::uploaded($product->image) ? 0 : 1 }}">
+  <article data-id="{{ $product->id }}" class="row" id="p{{ $product->id }}" data-name="{{ mb_strtolower($product->name['ar'].' '.($product->name['en'] ?? '')) }}" data-photo-missing="{{ \App\Support\Images::uploaded($product->image) ? 0 : 1 }}">
     <a class="thumb" href="{{ route('admin.products.edit', $product) }}" aria-label="عدّل {{ $product->name['ar'] }}">@if ($product->image)<img src="{{ $product->imageUrl() }}" alt="" loading="lazy">@else<span>بلا صورة</span>@endif</a>
     <a class="who" href="{{ route('admin.products.edit', $product) }}"><b>{{ $product->name['ar'] }}</b><small dir="ltr">{{ $product->name['en'] ?? '' }}</small></a>
     <div class="picker small">
@@ -45,7 +45,7 @@
       @endforeach
     </div>
     <div class="avail"><small>متوفر</small><x-switch name="available" :on="$product->available" :label="'متوفر: '.$product->name['ar']" :url="route('admin.toggle.product', $product)" field="available"/></div>
-    <x-move :url="route('admin.products.move', $product)" :name="$product->name['ar']" :first="$loop->first" :last="$loop->last"/>
+    <x-grip :name="$product->name['ar']"/>
   </article>
   @empty
   <p class="empty">ما في أصناف بهالقسم بعد.</p>

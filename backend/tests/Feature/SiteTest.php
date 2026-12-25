@@ -219,12 +219,29 @@ class SiteTest extends TestCase
         $this->get('/about')->assertOk();
     }
 
-    public function test_move_swaps_inside_the_category(): void
+    public function test_drag_and_drop_order_is_saved(): void
     {
-        $ids = fn () => Category::where('key', 'cookie')->first()->products->pluck('id')->all();
-        [$a, $b, $c] = $ids();
-        $this->admin()->post("/admin/products/$b/move", ['direction' => 'up']);
-        $this->assertSame([$b, $a, $c], $ids());
+        $in = fn (string $key) => Category::where('key', $key)->first()->products->pluck('id')->all();
+        $home = fn () => Product::where('featured', true)->ordered()->pluck('id')->all();
+        [$a, $b, $c] = $in('cookie');
+        $tarts = $in('tart');
+        $this->patchJson('/admin/reorder/products', ['ids' => [$c, $a, $b]])->assertUnauthorized();
+
+        $this->admin()->patchJson('/admin/reorder/products', ['ids' => [$c, $a, $b]])->assertOk();
+        $this->assertSame([$c, $a, $b], $in('cookie'));
+        $this->assertSame($tarts, $in('tart'));
+
+        $reversed = array_reverse($home());
+        $this->patchJson('/admin/reorder/products', ['ids' => $reversed])->assertOk();
+        $this->assertSame($reversed, $home());
+
+        foreach (['categories' => Category::class, 'seasons' => Season::class, 'team' => TeamMember::class] as $type => $model) {
+            $ids = $model::ordered()->pluck('id')->reverse()->values()->all();
+            $this->patchJson("/admin/reorder/$type", ['ids' => $ids])->assertOk();
+            $this->assertSame($ids, $model::ordered()->pluck('id')->all());
+        }
+        $this->patchJson('/admin/reorder/users', ['ids' => [1]])->assertNotFound();
+        $this->patchJson('/admin/reorder/team', ['ids' => ['x']])->assertUnprocessable();
     }
 
     public function test_content_forms_save_unchanged_and_validate(): void

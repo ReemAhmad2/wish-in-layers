@@ -38,6 +38,7 @@
   {{ $slot }}
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="{{ asset('assets/sortable.min.js') }}"></script>
 <script src="{{ asset('assets/admin.js') }}?v={{ filemtime(public_path('assets/admin.js')) }}"></script>
 </body>
 </html>

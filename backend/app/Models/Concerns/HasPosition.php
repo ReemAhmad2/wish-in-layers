@@ -19,20 +19,21 @@ trait HasPosition
         $query->orderBy('position')->orderBy('id');
     }
 
-    /** يبدّل المحل مع العنصر اللي قبله أو بعده ضمن نفس اللائحة. */
-    public function move(string $direction, ?Builder $within = null): void
+    /**
+     * يرتّب هالعناصر حسب اللائحة. بياخدوا نفس المحلات اللي كانوا فيها،
+     * فترتيب جزء (أصناف قسم واحد مثلاً) ما بيأثر عالباقي.
+     *
+     * @param  array<int, int>  $ids
+     */
+    public static function reorder(array $ids): void
     {
-        DB::transaction(function () use ($direction, $within) {
-            $up = $direction === 'up';
-            $neighbour = ($within ?? static::query())
-                ->where('position', $up ? '<' : '>', $this->position)
-                ->orderBy('position', $up ? 'desc' : 'asc')
-                ->first();
+        DB::transaction(function () use ($ids) {
+            $items = static::whereKey($ids)->ordered()->lockForUpdate()->get()->keyBy('id');
+            $places = $items->pluck('position')->values();
+            $order = collect($ids)->filter(fn ($id) => $items->has($id))->values();
 
-            if ($neighbour) {
-                [$mine, $theirs] = [$this->position, $neighbour->position];
-                $this->update(['position' => $theirs]);
-                $neighbour->update(['position' => $mine]);
+            foreach ($order as $i => $id) {
+                $items[$id]->update(['position' => $places[$i]]);
             }
         });
     }
