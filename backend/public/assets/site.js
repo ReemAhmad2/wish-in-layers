@@ -41,7 +41,7 @@ function shelf(){
   $('grid').replaceChildren(...L.map(card));$('grid').hidden=!L.length;$('also').replaceChildren(...more.map(card));$('more').hidden=!more.length;$('grid').scrollLeft=$('also').scrollLeft=0;
   $('seas').hidden=!D.seasons.length;
   $('seas').replaceChildren(...D.seasons.filter(x=>D.products.some(p=>p.seasons.includes(x.key))).map(x=>{const b=el('button','sea');b.type='button';b.setAttribute('aria-pressed',sea===x.key);b.append(ring(x),el('b','',t(x.name)));if(!x.active)b.setAttribute('aria-label',t(x.name)+', '+s('na'));b.onclick=()=>{sea=sea===x.key?'':x.key;cat='';shelf()};return b}));
-  document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cat));order();arrows();
+  document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cat));order();arrows();fit();
 }
 // أسهم يمين وشمال، بتبين بس إذا في شي مخبّى
 function arrows(){document.querySelectorAll('.arr').forEach(a=>{const r=$(a.dataset.for),x=Math.abs(r.scrollLeft),m=r.scrollWidth-r.clientWidth;a.classList.toggle('no',m<8);a.firstChild.disabled=x<8;a.lastChild.disabled=x>m-8})}
@@ -49,7 +49,15 @@ document.querySelectorAll('.arr').forEach(a=>{
   const r=$(a.dataset.for);a.querySelectorAll('button').forEach(b=>{b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';b.onclick=()=>r.scrollBy({left:b.dataset.d*(document.documentElement.dir==='rtl'?-1:1)*r.clientWidth*.75,behavior:still?'auto':'smooth'})});
   r.addEventListener('scroll',arrows,{passive:true});
 });
-addEventListener('resize',arrows);
+addEventListener('resize',()=>{arrows();fit()});document.fonts?.ready.then(()=>fit());
+// الأقسام: سطرين بالأكتر حسب عرض الشاشة، والباقي ورا زر "المزيد". القسم المختار بيضل باين دايماً
+let allCats=false;
+function fit(){
+  const box=$('cats'),b=box.querySelector('.more');if(!b)return;const L=[...box.children].filter(x=>x!==b),rows=()=>new Set([...box.children].filter(x=>!x.hidden).map(x=>x.offsetTop)).size;
+  L.forEach(x=>x.hidden=false);b.hidden=true;if(rows()<=2)return;
+  b.hidden=false;b.setAttribute('aria-expanded',allCats);b.textContent=allCats?tr('أقل','Show less','Voir moins'):tr('المزيد','More','Plus');
+  if(!allCats)for(let i=L.length-1;i>0&&rows()>2;i--)if(L[i].dataset.k!==cat)L[i].hidden=true;
+}
 // كاروسيل بيمشي لحاله كرت كرت، وعالآخر بيرجع بالعكس. بيوقف لما الزبون يوقف عليه أو يلمسه أو يبحث أو يفتح نافذة
 let paused=still;const canHover=matchMedia('(hover:hover)').matches;
 function auto(id,every){
@@ -82,6 +90,7 @@ function draw(){
   $('h1').textContent=t(D.hero.line1);$('h2').textContent=t(D.hero.line2);$('hp').textContent=t(D.hero.text);
   $('dt').textContent=t(D.design.title);$('dp').textContent=t(D.design.text);
   $('cats').replaceChildren(...[{key:'*',name:D.labels.all},...D.categories].map(c=>{const b=el('button','cat');b.type='button';b.dataset.k=c.key;b.append(pic(c.image),el('b','',t(c.name)));if(c.seasons)rings(b,c.seasons);if(c.available===false)b.append(na());b.onclick=()=>{cat=cat===c.key?'':c.key;sea='';$('q').value='';shelf()};return b}));
+  const more=el('button','cat more');more.type='button';more.onclick=()=>{allCats=!allCats;fit()};$('cats').append(more);
   $('q').placeholder=s('find');$('q').setAttribute('aria-label',s('find'));$('wsq').setAttribute('aria-label',tr('سكّر','Close','Fermer'));document.querySelectorAll('.arr button').forEach(b=>b.setAttribute('aria-label',+b.dataset.d>0?tr('التالي','Next','Suivant'):tr('السابق','Previous','Précédent')));
   const c=D.contact;$('links').replaceChildren(...[[s('callL'),'tel:+'+num()],['Instagram',c.instagram],['Facebook',c.facebook]].filter(x=>/^(https:\/\/|tel:)/.test(x[1]||'')).map(([n,u])=>{const a=el('a','',n);a.href=u;if(u[0]==='h'){a.target='_blank';a.rel='noopener'}return a}));
   const gm='https://www.google.com/maps?q='+encodeURIComponent(D.contact.coords)+'&z=17&output=embed&hl='+L;if($('gmap').getAttribute('src')!==gm)$('gmap').src=gm;

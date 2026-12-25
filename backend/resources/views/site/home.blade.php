@@ -6,7 +6,7 @@
 <div class="hero"><div class="hg"><div><h1><span id="h1"></span><em id="h2"></em></h1><p id="hp"></p><a class="btn" href="#sweets" data-s="choose"></a></div><div class="arch" id="arch"></div></div></div>
 <div class="ribbon" aria-hidden="true"><div id="rib"></div></div>
 <main><section class="shelf" id="sweets"><div class="sh"><h2 data-s="crave"></h2><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search"></label></div>
-<div class="rail cats" id="cats"></div><div class="rail seas" id="seas" hidden></div>
+<div class="cats" id="cats"></div><div class="seas" id="seas" hidden></div>
 <div class="rh"><h3 id="gt" aria-live="polite"></h3><button type="button" class="play" id="play"></button><div class="arr" data-for="grid"><button type="button" data-d="-1"></button><button type="button" data-d="1"></button></div></div><div class="rail" id="grid"></div>
 <div id="more" hidden><div class="rh"><h3 data-s="sug"></h3><div class="arr" data-for="also"><button type="button" data-d="-1"></button><button type="button" data-d="1"></button></div></div><div class="rail" id="also"></div></div>
 <p class="tip" data-s="tapp"></p></section>

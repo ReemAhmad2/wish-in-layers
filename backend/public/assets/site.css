@@ -45,7 +45,7 @@ button.btn{padding:14px 28px}
 /* categories */
 .find{position:relative;flex:0 1 380px}.find svg{position:absolute;inset-inline-start:18px;top:50%;width:22px;translate:0 -50%;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
 .find input{width:100%;height:54px;border:1px solid transparent;border-radius:99px;background:var(--mist);padding-inline:50px 18px;font-size:16px}.find input::placeholder{color:var(--mute)}.find input:focus{outline:0;background:#fff;border-color:var(--olive)}
-.cats,.seas{gap:8px}
+.cats,.seas{display:flex;flex-wrap:wrap;gap:8px}.cat.more{padding-inline:20px;background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .cat{display:flex;align-items:center;gap:12px;min-height:52px;padding:5px;padding-inline-end:20px;border-radius:99px;background:var(--mist);transition:background .2s,color .2s}
 .cat .p{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden}.cat .p.none{display:none}.cat:has(.p.none){padding-inline-start:20px}
 .cat b{font-weight:400;font-size:16px;white-space:nowrap}.cat[aria-pressed=true]{background:var(--olive);color:#fff}
@@ -148,3 +148,4 @@ dialog{margin:auto 0 0;width:100%;border-radius:28px 28px 0 0}}
 @media(max-width:480px){#wsf{grid-template-columns:1fr}.top .n{font-size:27px}}
 @media(max-width:760px){.c h3{flex:1 1 84px}}
 .ws .btn:active{background:var(--deep)}@media(hover:hover){.ws .btn:hover{background:var(--deep)}}
+@media(max-width:760px){.cats,.seas{gap:7px 6px}.cat,.cat:has(.p.none){min-height:44px;padding:4px 13px}.cat.more{padding-inline:13px}.cat .p{display:none}.cat b,.cat.more{font-size:14.5px}.sea{padding-inline-end:12px;gap:4px}.sea b{font-size:14.5px}}
