@@ -6,7 +6,7 @@ use App\Support\Money;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** سطر بالحسابات: مصروف، راتب، حصة شريك، مرتجع، دفعة من زبون، أو دين سابق على زبون. */
+/** سطر بالحسابات: مصروف، راتب، حصة شريك، مرتجع، دفعة من زبون، باقي رجعله، أو دين سابق على زبون. */
 class AccountEntry extends Model
 {
     public const TYPES = [
@@ -14,6 +14,7 @@ class AccountEntry extends Model
         'payroll' => 'الرواتب',
         'refund' => 'المرتجعات',
         'payment' => 'دفعة من الزبون',
+        'change' => 'الباقي المُعاد للزبون',
         'charge' => 'دين سابق',
         'partner' => 'حصة الشريك',
     ];
@@ -38,7 +39,16 @@ class AccountEntry extends Model
     public function receivedText(): ?string
     {
         return $this->received_currency === null ? null
-            : ($this->type === 'refund' ? 'أعدنا ' : 'قبضنا ').Money::format($this->received_amount, $this->received_currency).' على سعر صرف '.number_format($this->rate);
+            : (in_array($this->type, ['refund', 'change']) ? 'أعدنا ' : 'قبضنا ').Money::format($this->received_amount, $this->received_currency).($this->received_currency === $this->currency ? '' : ' على سعر صرف '.number_format($this->rate));
+    }
+
+    /** قيمة السطر بالعملتين. اللي على طلب محسوب على سعر الطلب. */
+    public function both(): array
+    {
+        $both = Money::both($this->amount, $this->currency, $this->order?->rate ?? $this->rate);
+
+        // المقبوض بالعملة التانية بيبيّن متل ما هو: 300,000 مش 299,700
+        return $this->received_currency === Money::other($this->currency) ? [$this->received_currency => (float) $this->received_amount] + $both : $both;
     }
 
     public function label(): string

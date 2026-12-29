@@ -3,14 +3,11 @@
 <x-slot:actions>@if ($customer->whatsappUrl())<a class="btn ghost" href="{{ $customer->whatsappUrl() }}" target="_blank" rel="noopener">واتساب</a>@endif<a class="btn ghost" href="{{ route('admin.customers.index') }}">كل الزبائن</a></x-slot:actions>
 <p class="lead"><b>{{ \App\Models\Customer::timesText($customer->orders->count()) }}</b></p>
 
-@if ($balances->isNotEmpty())
+@if ($total)
 <div class="stats">
-  @foreach ($balances as $currency => $sum)
-  <a class="stat" href="{{ route('admin.accounts.receivables', [$currency, 'customer' => $customer->id]) }}">
-    <span>{{ $sum['balance'] < 0 ? 'رصيد للزبون' : 'الدين على الزبون' }} ({{ \App\Support\Money::CURRENCIES[$currency] }})</span>
-    <x-money :amount="abs($sum['balance'])" :currency="$currency"/><small>عرض كشف الحساب</small>
+  <a class="stat" href="{{ route('admin.accounts.receivables', ['customer' => $customer->id]) }}">
+    <span>{{ $total['usd'] < 0 ? 'رصيد للزبون' : 'الدين على الزبون' }}</span><x-both :amounts="array_map('abs', $total)"/><small>عرض كشف الحساب</small>
   </a>
-  @endforeach
 </div>
 @endif
 

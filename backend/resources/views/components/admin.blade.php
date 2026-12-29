@@ -1,10 +1,12 @@
 @props(['title', 'wide' => false])
 @php
   $link = fn (string $label, string $name) => [$label, route("admin.$name.index"), request()->routeIs("admin.$name.*")];
-  $money = fn (string $label, string $currency) => [$label, route('admin.accounts.report', $currency), request()->route('currency') === $currency];
   $menu = [
     'المبيعات' => [$link('الطلبات', 'orders'), $link('الزبائن', 'customers')],
-    'الحسابات' => [$money('حسابات الدولار', 'usd'), $money('حسابات الليرة', 'lbp')],
+    'الحسابات' => [
+      ['الأرباح والديون', route('admin.accounts.report'), request()->routeIs('admin.accounts.*')],
+      ['سعر الصرف', route('admin.rate'), request()->routeIs('admin.rate')],
+    ],
     'المنتجات' => [$link('الأصناف', 'products'), $link('الأقسام', 'categories'), $link('المواسم', 'seasons')],
     'الموقع' => [
       ...collect(config('site.content'))->map(fn ($item, $key) => [$item['title'], route('admin.content.edit', $key), request()->route('section') === $key])->values(),

@@ -77,17 +77,26 @@ const who=document.querySelector('[data-new-customer]');
 if(who){const box=$('new-customer');(who.onchange=()=>{box.hidden=!!who.value;box.querySelector('[name=name]').required=!who.value})()}
 // تاريخ الدفعة بيلحق تاريخ الطلب، إلا إذا تغيّر لحاله
 document.querySelectorAll('[name=paid_on]').forEach(p=>{const o=p.form.elements.ordered_on;let last=o.value;o.addEventListener('change',()=>{if(p.value===last)p.value=o.value;last=o.value})});
-// الدفع بالعملتين: منفرجي قديش بيسوى المجموع بعملة الدين. الحساب الأكيد بالسيرفر
-document.querySelectorAll('[data-mixed]').forEach(box=>{
-  const f=box.closest('form').elements,out=box.querySelector('[data-equals]');
-  const num=n=>+(f[n]?.value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'')||0,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
-  const draw=()=>{
-    const kind=f.kind?.value||f.type?.value;box.hidden=box.disabled=!!kind&&!['payment','refund_cash','refund'].includes(kind)||!!f.reduces_debt?.checked;
-    const order=box.dataset.mixed==='order',cur=order?f.currency.value:box.dataset.mixed,usd=cur==='usd';
-    const same=order?num('paid_'+cur):num('amount'),other=order?num(usd?'paid_lbp':'paid_usd'):num('other_amount'),rate=num('rate');
-    if(!other||!rate)return out.textContent='';
-    const total=same+(usd?Math.round(other/rate*100)/100:Math.round(other*rate));
-    out.textContent='المجموع: '+(usd?fmt(total)+' دولار':fmt(total)+' ليرة');
+// الدفع بالعملتين والباقي للزبون. الحساب الأكيد بالسيرفر (Till.php)
+document.querySelectorAll('[data-calc]').forEach(box=>{
+  const form=box.closest('form'),f=form.elements,fixed=box.dataset.due&&JSON.parse(box.dataset.due),rate=+box.dataset.rate,q=s=>box.querySelector(s),out=q('[data-result]'),back=q('[data-back]'),worth=form.querySelector('[data-worth]');
+  const num=n=>+(f[n]?.value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[,٬\s]/g,'')||0;
+  const round=(n,usd)=>usd?Math.round(n*100)/100:Math.round(n),text=(n,usd)=>round(n,usd).toLocaleString('en-US',usd&&n%1?{minimumFractionDigits:2,maximumFractionDigits:2}:{});
+  const both=v=>`<bdi dir="ltr">$${text(v.usd,1)}</bdi> أي <bdi dir="ltr">${text(v.lbp)} ل.ل</bdi>`,put=(n,v,usd)=>f[n].value=v>0?text(v,usd):'';
+  let mine=!!(num('back_usd')||num('back_lbp')); // الباقي انكتب باليد؟
+  const draw=e=>{
+    const pay=!f.kind||f.kind.value==='payment',due=fixed?0:num('amount'),usd=!fixed&&f.currency.value==='usd';
+    const price=fixed||{usd:usd?due:round(due/rate,1),lbp:usd?round(due*rate):due},paid={usd:num('paid_usd'),lbp:num('paid_lbp')},any=!!(paid.usd||paid.lbp),known=!!fixed||!!due;
+    if(worth){worth.hidden=!due;worth.innerHTML='قيمة الطلب: '+both(price)}
+    const left={usd:round(paid.usd+round(paid.lbp/rate,1)-price.usd,1),lbp:round(paid.lbp+round(paid.usd*rate)-price.lbp)},over=pay&&any&&known&&left.usd>=.01&&left.lbp>=1;
+    out.hidden=!pay||!any||!known;out.classList.toggle('over',over);
+    out.innerHTML=over?'الباقي للزبون: '+both(left):left.usd>-.01||left.lbp>-1?'المبلغ مدفوع بالكامل.':'الباقي على الزبون: '+both({usd:-left.usd,lbp:-left.lbp});
+    back.hidden=!over;
+    if(!over){mine=false;f.back_usd.value=f.back_lbp.value='';return}
+    const name=e?.target.name;
+    if(name==='back_usd'){mine=true;put('back_lbp',left.lbp-num('back_usd')*rate)}
+    else if(name==='back_lbp'){mine=true;put('back_usd',round(left.usd-num('back_lbp')/rate,1),1)}
+    else if(!mine||['paid_usd','paid_lbp','amount','currency','kind'].includes(name)){mine=false;const whole=paid.usd?Math.floor(left.usd):0;put('back_usd',whole,1);put('back_lbp',left.lbp-whole*rate)}
   };
-  box.closest('form').addEventListener('input',draw);box.closest('form').addEventListener('change',draw);draw();
+  form.addEventListener('input',draw);draw();
 });

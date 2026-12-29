@@ -8,13 +8,13 @@ use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\CustomerOrderController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\RateController;
 use App\Http\Controllers\Admin\ReorderController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SeasonController;
 use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\ToggleController;
 use App\Http\Controllers\SiteController;
-use App\Support\Money;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class, 'home'])->name('home');
@@ -52,17 +52,21 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::delete('orders/{order}', [CustomerOrderController::class, 'destroy'])->name('orders.destroy');
     Route::get('orders/{order}/photo', [CustomerOrderController::class, 'photo'])->name('orders.photo');
 
-    // كل عملة حساباتها لحال: /admin/accounts/usd و /admin/accounts/lbp
     Route::put('accounts/entries/{entry}', [AccountController::class, 'update'])->name('accounts.update');
     Route::delete('accounts/entries/{entry}', [AccountController::class, 'destroy'])->name('accounts.destroy');
     Route::post('partner', [PartnerController::class, 'store'])->name('partner.store');
     Route::delete('partner/{share}', [PartnerController::class, 'destroy'])->name('partner.destroy');
-    Route::prefix('accounts/{currency}')->name('accounts.')->whereIn('currency', array_keys(Money::CURRENCIES))->group(function () {
+    Route::get('rate', [RateController::class, 'edit'])->name('rate');
+    Route::put('rate', [RateController::class, 'update']);
+    Route::prefix('accounts')->name('accounts.')->group(function () {
         Route::get('/', [AccountController::class, 'report'])->name('report');
         Route::post('/', [AccountController::class, 'store'])->name('store');
         Route::get('receivables', [AccountController::class, 'receivables'])->name('receivables');
         Route::get('partner', [PartnerController::class, 'index'])->name('partner');
         Route::get('{type}', [AccountController::class, 'entriesPage'])->whereIn('type', ['expense', 'payroll', 'refund'])->name('entries');
+        // الروابط القديمة، لما كان لكل عملة صفحة
+        Route::redirect('usd', '/admin/accounts');
+        Route::redirect('lbp', '/admin/accounts');
     });
 
     Route::get('content/{section}', [ContentController::class, 'edit'])->name('content.edit');

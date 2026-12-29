@@ -1,20 +1,20 @@
 @php $current = $shares->first(fn ($s) => $s->starts_on->lte(today())) ?? $shares->last(); @endphp
-<x-admin :title="'حصة الشريك ('.\App\Support\Money::CURRENCIES[$currency].')'">
+<x-admin title="حصة الشريك">
 @include('admin.accounts.tabs')
 @if ($shares->isNotEmpty())
 @include('admin.accounts.period')
 <div class="stats">
-  <div class="stat"><span>صافي الربح في هذه الفترة</span><x-money :amount="$profit" :currency="$currency" tone/></div>
-  <div class="stat"><span>حصة الشريك من هذه الفترة</span><x-money :amount="$share" :currency="$currency" tone/></div>
-  <div class="stat main"><span>{{ $balance['balance'] < 0 ? 'أخذ الشريك أكثر من حصته' : 'الباقي للشريك' }}</span><x-money :amount="abs($balance['balance'])" :currency="$currency"/><small>كل حصصه <x-money :amount="$balance['earned']" :currency="$currency"/>، أخذ منها <x-money :amount="$balance['paid']" :currency="$currency"/> حتى <bdi>{{ \Illuminate\Support\Carbon::parse($period->to)->format('d/m/Y') }}</bdi></small></div>
+  <div class="stat"><span>صافي الربح في هذه الفترة</span><x-both :amounts="$profit" tone/></div>
+  <div class="stat"><span>حصة الشريك من هذه الفترة</span><x-both :amounts="$share" tone/></div>
+  <div class="stat main"><span>{{ $balance['balance']['usd'] < 0 ? 'أخذ الشريك أكثر من حصته' : 'الباقي للشريك' }}</span><x-both :amounts="array_map('abs', $balance['balance'])"/><small>كل حصصه <x-money :amount="$balance['earned']['usd']" currency="usd"/>، أخذ منها <x-money :amount="$balance['paid']['usd']" currency="usd"/> حتى <bdi>{{ \Illuminate\Support\Carbon::parse($period->to)->format('d/m/Y') }}</bdi></small></div>
 </div>
 <p class="hint">إذا كانت فترة خاسرة، تُخصم نسبة الشريك من الخسارة من حصصه التالية.</p>
-<form class="card form" method="post" action="{{ route('admin.accounts.store', $currency) }}">
+<form class="card form" method="post" action="{{ route('admin.accounts.store') }}">
   <h2>دفع حصة إلى {{ $current->name }}</h2>
-  @include('admin.accounts.form', ['entry' => null, 'type' => 'partner', 'suggest' => max($balance['balance'], 0) ?: null])
+  @include('admin.accounts.form', ['entry' => null, 'type' => 'partner', 'suggest' => max($balance['balance']['usd'], 0) ?: null])
 </form>
 <section class="group">
-  <header><h2>ما دُفع للشريك</h2><span class="end">المجموع <b><x-money :amount="$entries->sum(fn ($e) => (float) $e->amount)" :currency="$currency"/></b></span></header>
+  <header><h2>ما دُفع للشريك</h2><span class="end">المجموع <b><x-both :amounts="$total"/></b></span></header>
   @include('admin.accounts.list', ['type' => 'partner'])
   @if ($entries->isEmpty())<p class="empty">لا يوجد شيء في هذه الفترة.</p>@endif
 </section>
@@ -28,7 +28,7 @@
     <label>النسبة من الربح (%)<input name="percent" inputmode="decimal" dir="ltr" autocomplete="off" required placeholder="15" value="{{ old('percent') }}"></label>
     <label>ابتداءً من تاريخ<input type="date" name="starts_on" required value="{{ old('starts_on', today()->startOfMonth()->format('Y-m-d')) }}"></label>
   </div>
-  <p class="hint">النسبة نفسها للدولار والليرة. الأرباح قبل هذا التاريخ لا تتغيّر. لإيقاف الشراكة، ضع النسبة 0 من تاريخ التوقف.</p>
+  <p class="hint">تُحسب النسبة من صافي ربح المحل كله، بالدولار والليرة معاً. الأرباح قبل هذا التاريخ لا تتغيّر. لإيقاف الشراكة، ضع النسبة 0 من تاريخ التوقف.</p>
   <button class="btn {{ $shares->isEmpty() ? '' : 'ghost' }}">حفظ النسبة</button>
 </form>
 @if ($shares->isNotEmpty())

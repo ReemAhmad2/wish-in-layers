@@ -12,19 +12,20 @@ use Illuminate\Http\Request;
 
 class PartnerController extends Controller
 {
-    public function index(Request $request, string $currency)
+    public function index(Request $request, Accounts $accounts)
     {
         $period = Period::fromRequest($request);
-        $accounts = new Accounts($currency);
+
+        $entries = $period->apply(AccountEntry::with(['customer', 'order'])->where('type', 'partner'), 'entry_date')
+            ->orderByDesc('entry_date')->orderByDesc('id')->get();
 
         return view('admin.accounts.partner', [
-            'currency' => $currency, 'period' => $period,
+            'period' => $period,
             'shares' => PartnerShare::orderByDesc('starts_on')->get(),
             'profit' => $accounts->report($period)['profit'],
             'share' => $accounts->partnerShare($period),
             'balance' => $accounts->partnerBalance($period->to),
-            'entries' => $period->apply(AccountEntry::with(['customer', 'order'])->where(['currency' => $currency, 'type' => 'partner']), 'entry_date')
-                ->orderByDesc('entry_date')->orderByDesc('id')->get(),
+            'entries' => $entries, 'total' => $accounts->sum($entries),
         ]);
     }
 

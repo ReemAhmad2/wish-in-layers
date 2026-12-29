@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\CustomerOrder;
 use App\Support\Images;
-use App\Support\MixedPayment;
 use App\Support\Money;
 use App\Support\OrderInput;
 use App\Support\Period;
@@ -33,11 +32,12 @@ class CustomerOrderController extends Controller
             ->when(isset(Money::CURRENCIES[$show]), fn ($query) => $query->where('currency', $show));
 
         return view('admin.orders.index', [
-            'rate' => MixedPayment::lastRate(),
             'q' => $q, 'show' => $show, 'from' => $from, 'to' => $to,
             'count' => (clone $query)->count(),
-            'totals' => (clone $query)->whereNotNull('amount')->toBase()->groupBy('currency')
-                ->selectRaw('currency, sum(amount) as total')->pluck('total', 'currency'),
+            // نفس المجموع بالعملتين، كل طلب على سعر صرفه
+            'total' => (array) (clone $query)->whereNotNull('amount')->toBase()->selectRaw(
+                "coalesce(sum(case when currency = 'usd' then amount else amount * 1.0 / rate end), 0) as usd,
+                coalesce(sum(case when currency = 'lbp' then amount else amount * rate end), 0) as lbp")->first(),
             'orders' => $query->with(['customer', 'entries'])->orderByDesc('ordered_on')->orderByDesc('id')
                 ->simplePaginate(50)->withQueryString(),
         ]);
@@ -84,6 +84,9 @@ class CustomerOrderController extends Controller
         if ($currency !== $order->currency && $order->entries()->exists()) {
             throw ValidationException::withMessages(['currency' => 'لا يمكن تغيير عملة الطلب أو حذف سعره لأن عليه دفعات أو مرتجعات. احذفها أولاً من الحسابات.']);
         }
+        if ($currency && filled($data['rate'] ?? null) && (int) $data['rate'] !== (int) $order->rate && $order->entries()->whereColumn('received_currency', '!=', 'currency')->exists()) {
+            throw ValidationException::withMessages(['rate' => 'لا يمكن تغيير سعر الصرف لأن على الطلب دفعات بالعملة الأخرى محسوبة عليه. احذفها أولاً من الحسابات.']);
+        }
         $this->save($request, $order, $data, pay: false);
 
         return back(fallback: route('admin.customers.edit', $order->customer_id))->with('ok', 'تم حفظ الطلب.');
@@ -108,10 +111,9 @@ class CustomerOrderController extends Controller
     private function save(Request $request, CustomerOrder $order, array $data, bool $pay = true): void
     {
         OrderInput::fill($order, $data);
+        $lines = $pay ? OrderInput::payment($order, $data) : [];
         $order->takeImage($request);
         $order->save();
-        if ($pay) {
-            OrderInput::pay($order, $data);
-        }
+        $order->record($lines, $data['paid_on'] ?? null);
     }
 }

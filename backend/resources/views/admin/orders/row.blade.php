@@ -1,8 +1,7 @@
 @php
-  use App\Support\Money;
   $mine = old('_order') === (string) $order->id;
   $paying = old('_pay') === (string) $order->id;
-  $paid = $order->entries->where('type', 'payment')->sum(fn ($e) => (float) $e->amount);
+  $due = $order->amount === null ? 0 : $order->due();
 @endphp
 <article class="order">
   @if ($order->image)<a class="thumb" href="{{ $order->imageUrl() }}" target="_blank" rel="noopener" aria-label="تكبير صورة الطلب"><img src="{{ $order->imageUrl() }}" alt="" loading="lazy"></a>@endif
@@ -12,7 +11,9 @@
   </div>
   <div class="times">
     @if ($order->amount === null)<b class="warn">بدون سعر</b>
-    @else<b><x-money :amount="$order->amount" :currency="$order->currency"/></b><small>دُفع منه <x-money :amount="$paid" :currency="$order->currency"/></small>@endif
+    @else<b><x-both :amounts="$order->both()" :first="$order->currency"/></b>
+    @if ($due > 0)<small class="warn">{{ $order->paid() > 0 ? 'الباقي' : 'لم يُدفع' }}</small><x-both class="warn" :amounts="$order->dueBoth()" :first="$order->currency"/>@else<small>مدفوع بالكامل</small>@endif
+    @endif
   </div>
   <details @if ($mine) open @endif><summary>تعديل</summary>
     <form class="form" method="post" enctype="multipart/form-data" action="{{ route('admin.orders.update', $order) }}">
@@ -30,22 +31,19 @@
       @foreach ($order->entries as $entry)
       @php $month = \App\Support\Period::month($entry->entry_date)->query(); @endphp
       <li><bdi>{{ $entry->entry_date->format('d/m/Y') }}</bdi> {{ $entry->label() }} <x-money :amount="$entry->amount" :currency="$entry->currency"/>@if ($entry->received_currency) <small>({{ $entry->receivedText() }})</small>@endif
-        <a href="{{ $entry->type === 'refund' ? route('admin.accounts.entries', [$entry->currency, 'refund', ...$month]) : route('admin.accounts.receivables', [$entry->currency, 'customer' => $entry->customer_id, ...$month]) }}#e{{ $entry->id }}">تعديل</a></li>
+        <a href="{{ $entry->type === 'refund' ? route('admin.accounts.entries', ['refund', ...$month]) : route('admin.accounts.receivables', ['customer' => $entry->customer_id, ...$month]) }}#e{{ $entry->id }}">تعديل</a></li>
       @endforeach
     </ul>
     @endif
-    <form class="form" data-pay method="post" action="{{ route('admin.orders.entries', $order) }}">
+    <form class="form" method="post" action="{{ route('admin.orders.entries', $order) }}">
       @csrf <input type="hidden" name="_pay" value="{{ $order->id }}">
       <label>النوع<select name="kind">
         @foreach (['payment' => 'دفعة من الزبون', 'refund_cash' => 'مرتجع: أعدنا المبلغ نقداً', 'refund_debt' => 'مرتجع: خُصم من دين الزبون'] as $key => $label)
         <option value="{{ $key }}" @selected($paying && old('kind') === $key)>{{ $label }}</option>
         @endforeach
       </select></label>
-      <div class="cols">
-        <label>المبلغ ({{ Money::CURRENCIES[$order->currency] }})<input name="amount" inputmode="decimal" dir="ltr" autocomplete="off" data-money value="{{ $paying ? old('amount') : '' }}"></label>
-        <label>التاريخ<input type="date" name="entry_date" required value="{{ $paying ? old('entry_date') : today()->format('Y-m-d') }}"></label>
-      </div>
-      @include('admin.accounts.mixed', ['currency' => $order->currency, 'val' => fn ($name, $default = '') => $paying ? old($name) : $default])
+      @include('admin.accounts.calc', ['val' => fn ($name, $default = '') => $paying ? old($name) : $default])
+      <label>التاريخ<input type="date" name="entry_date" required value="{{ $paying ? old('entry_date') : today()->format('Y-m-d') }}"></label>
       <label>ملاحظة (اختياري)<input name="note" maxlength="500" value="{{ $paying ? old('note') : '' }}"></label>
       <button class="btn ghost">تسجيل</button>
     </form>

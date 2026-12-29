@@ -4,14 +4,12 @@
   <label class="wide">بحث<input type="search" name="q" value="{{ $q }}" placeholder="اسم الزبون أو تفاصيل الطلب"></label>
   <label>من تاريخ<input type="date" name="from" value="{{ $from }}"></label>
   <label>إلى تاريخ<input type="date" name="to" value="{{ $to }}"></label>
-  <label>عرض<select name="show">@foreach (['' => 'كل الطلبات', 'usd' => 'بالدولار', 'lbp' => 'بالليرة', 'unpriced' => 'بدون سعر'] as $key => $label)<option value="{{ $key }}" @selected($show === $key)>{{ $label }}</option>@endforeach</select></label>
+  <label>عرض<select name="show">@foreach (['' => 'كل الطلبات', 'usd' => 'المسعّرة بالدولار', 'lbp' => 'المسعّرة بالليرة', 'unpriced' => 'بدون سعر'] as $key => $label)<option value="{{ $key }}" @selected($show === $key)>{{ $label }}</option>@endforeach</select></label>
   <button class="btn ghost">عرض</button>
 </form>
 <div class="stats">
   <div class="stat"><span>عدد الطلبات</span><b>{{ $count }}</b></div>
-  @foreach (\App\Support\Money::CURRENCIES as $currency => $label)
-  <div class="stat"><span>المجموع ({{ $label }})</span><x-money :amount="$totals[$currency] ?? 0" :currency="$currency"/></div>
-  @endforeach
+  <div class="stat"><span>مجموع الأسعار</span><x-both :amounts="$total"/></div>
 </div>
 <section class="group">
   @forelse ($orders as $order)

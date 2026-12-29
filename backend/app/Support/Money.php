@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-/** الدولار والليرة: كل عملة حساباتها لحال، وما في تحويل بيناتهم. */
+/** الدولار والليرة: كتابة المبالغ وتحويلها. */
 class Money
 {
     public const CURRENCIES = ['usd' => 'دولار', 'lbp' => 'ليرة لبنانية'];
@@ -10,6 +10,20 @@ class Money
     public static function other(string $currency): string
     {
         return $currency === 'usd' ? 'lbp' : 'usd';
+    }
+
+    /** قيمة مبلغ من العملة التانية، بالعملة $to. */
+    public static function convert(float|string $amount, string $to, int|string $rate): float
+    {
+        return $to === 'usd' ? round((float) $amount / (int) $rate, 2) : round((float) $amount * (int) $rate);
+    }
+
+    /** @return array{usd: float, lbp: float} */
+    public static function both(float|string $amount, string $currency, int|string $rate): array
+    {
+        $other = self::other($currency);
+
+        return array_merge(['usd' => 0, 'lbp' => 0], [$currency => (float) $amount, $other => self::convert($amount, $other, $rate)]);
     }
 
     public static function format(float|string $amount, string $currency): string
@@ -52,9 +66,9 @@ class Money
         ));
     }
 
-    /** الليرة بلا كسور، والدولار لحد سنتين. */
+    /** الليرة بلا كسور، والدولار لحد سنتين. أقل من ألف ليرة يعني انكتبت "300" بدل 300,000. */
     public static function rules(?string $currency): array
     {
-        return ['bail', 'regex:'.($currency === 'lbp' ? '/^\d{1,13}$/' : '/^\d{1,12}(\.\d{1,2})?$/'), 'numeric', 'gt:0'];
+        return ['bail', 'regex:'.($currency === 'lbp' ? '/^\d{1,13}$/' : '/^\d{1,12}(\.\d{1,2})?$/'), 'numeric', $currency === 'lbp' ? 'gte:1000' : 'gt:0'];
     }
 }

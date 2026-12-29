@@ -11,14 +11,13 @@
   <label>سعر الطلب<input name="amount" inputmode="decimal" dir="ltr" autocomplete="off" data-money value="{{ $val('amount', Money::input($order?->amount)) }}"></label>
   <label>العملة<select name="currency">@foreach (Money::CURRENCIES as $key => $label)<option value="{{ $key }}" @selected($val('currency', $order?->currency ?? 'usd') === $key)>{{ $label }}</option>@endforeach</select></label>
 </div>
-@if (! $order)
-<fieldset class="mixed" data-mixed="order"><legend>الدفع (اختياري)</legend>
-  <div class="cols">
-    <label>المدفوع بالدولار<input name="paid_usd" inputmode="decimal" dir="ltr" autocomplete="off" data-money value="{{ $val('paid_usd') }}"></label>
-    <label>المدفوع بالليرة<input name="paid_lbp" inputmode="numeric" dir="ltr" autocomplete="off" data-money value="{{ $val('paid_lbp') }}"></label>
-    <label>سعر صرف الدولار (ل.ل)<input name="rate" inputmode="numeric" dir="ltr" autocomplete="off" data-money data-rate value="{{ $val('rate', Money::input(\App\Support\MixedPayment::lastRate())) }}"></label>
-    <label>تاريخ الدفعة<input type="date" name="paid_on" value="{{ $val('paid_on', $now) }}"></label>
-  </div>
-  <p class="hint">يمكن الدفع بالعملتين معاً. سعر الصرف مطلوب فقط إذا كان جزء من الدفع بغير عملة الطلب. ما لم يُدفع يُسجّل ديناً على الزبون. <b data-equals></b></p>
+@if ($order)
+<label>سعر الصرف لهذا الطلب (ل.ل)<input name="rate" inputmode="numeric" dir="ltr" autocomplete="off" data-money value="{{ $val('rate', Money::input($order->rate ?? \App\Support\Rate::current())) }}"></label>
+@else
+<p class="due" data-worth hidden></p>
+<fieldset><legend>الدفع (اختياري)</legend>
+  @include('admin.accounts.calc')
+  <div class="cols"><label>تاريخ الدفعة<input type="date" name="paid_on" value="{{ $val('paid_on', $now) }}"></label></div>
+  <p class="hint">ما لم يُدفع يُسجّل ديناً على الزبون.</p>
 </fieldset>
 @endif

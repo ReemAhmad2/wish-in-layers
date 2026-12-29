@@ -6,8 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Support\Accounts;
 use App\Support\Images;
-use App\Support\MixedPayment;
-use App\Support\Money;
 use App\Support\OrderInput;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -43,12 +41,13 @@ class CustomerController extends Controller
             ...OrderInput::rules($request, optional: true),
         ]);
         $customer = new Customer;
-        DB::transaction(function () use ($request, $customer, $data) {
+        $order = filled($data['details'] ?? null) ? OrderInput::fill($customer->orders()->make(), $data) : null;
+        $lines = $order ? OrderInput::payment($order, $data) : [];
+        DB::transaction(function () use ($request, $customer, $data, $order, $lines) {
             $this->save($request, $customer, $data);
-            if (filled($data['details'] ?? null)) {
-                $order = OrderInput::fill($customer->orders()->make(), $data);
-                $order->save();
-                OrderInput::pay($order, $data);
+            if ($order) {
+                $customer->orders()->save($order);
+                $order->record($lines, $data['paid_on'] ?? null);
             }
         });
 
@@ -56,11 +55,13 @@ class CustomerController extends Controller
     }
 
     /** صفحة الزبون: معلوماته، وكل طلباته. */
-    public function edit(Customer $customer)
+    public function edit(Customer $customer, Accounts $accounts)
     {
+        $left = $accounts->balances(null, $customer)->first();
+
         return view('admin.customers.edit', [
-            'customer' => $customer->load('orders.entries'), 'rate' => MixedPayment::lastRate(),
-            'balances' => collect(Money::CURRENCIES)->map(fn ($label, $currency) => (new Accounts($currency))->balances(null, $customer)->first())->filter(),
+            'customer' => $customer->load('orders.entries'),
+            'left' => $left, 'total' => $left ? $accounts->total([$left]) : null,
         ]);
     }
 
