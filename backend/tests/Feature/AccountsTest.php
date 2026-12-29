@@ -1,0 +1,154 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\AccountEntry;
+use App\Models\Customer;
+use App\Models\CustomerOrder;
+use App\Models\User;
+use App\Support\Accounts;
+use App\Support\Money;
+use App\Support\Period;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class AccountsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->travelTo('2026-12-29 12:00');
+        $this->actingAs(User::factory()->create());
+    }
+
+    private function entry(string $currency, array $data): void
+    {
+        $this->post("/admin/accounts/$currency", $data)->assertSessionHasNoErrors()->assertRedirect();
+    }
+
+    private function report(string $currency, string $from, string $to): array
+    {
+        return (new Accounts($currency))->report(new Period($from, $to));
+    }
+
+    public function test_needs_login(): void
+    {
+        auth()->logout();
+        foreach (['orders', 'accounts/usd', 'accounts/lbp/receivables', 'accounts/usd/payroll'] as $page) {
+            $this->get("/admin/$page")->assertRedirect('/admin/login');
+        }
+        $this->post('/admin/accounts/usd', ['type' => 'expense'])->assertRedirect('/admin/login');
+    }
+
+    public function test_profit_uses_the_entered_date_and_keeps_currencies_apart(): void
+    {
+        $order = ['name' => 'سارة', 'details' => 'كيك', 'ordered_on' => '2026-11-30', 'amount' => '100.50', 'currency' => 'usd', 'paid' => '40', 'paid_on' => '2026-12-01'];
+        $this->post('/admin/orders', $order)->assertSessionHasNoErrors();
+        $sara = Customer::sole();
+        $this->post('/admin/orders', ['customer_id' => $sara->id, 'details' => 'كوكيز', 'ordered_on' => '2026-11-10', 'amount' => '٩٬٠٠٠٬٠٠٠', 'currency' => 'lbp'])->assertSessionHasNoErrors();
+        $this->entry('usd', ['type' => 'expense', 'title' => 'إيجار', 'amount' => '20.25', 'entry_date' => '2026-11-01']);
+        $this->entry('usd', ['type' => 'payroll', 'title' => 'ليلى', 'amount' => '50', 'entry_date' => '2026-11-30']);
+        $this->entry('usd', ['type' => 'refund', 'amount' => '10', 'entry_date' => '2026-12-31']);
+        $this->entry('lbp', ['type' => 'expense', 'title' => 'توصيل', 'amount' => '1,000,000', 'entry_date' => '2026-11-15']);
+
+        $november = $this->report('usd', '2026-11-01', '2026-11-30');
+        $this->assertSame([100.5, 0.0, 20.25, 50.0, 30.25], [$november['sales'], $november['refunds'], $november['expenses'], $november['payroll'], $november['profit']]);
+        $this->assertSame([0.0, 70.25, -70.25, 100.5], [$november['collected'], $november['paidOut'], $november['cash'], $november['receivable']]);
+
+        $december = $this->report('usd', '2026-12-01', '2026-12-31');
+        $this->assertSame([-10.0, 40.0, 30.0, 60.5], [$december['profit'], $december['collected'], $december['cash'], $december['receivable']]);
+        $this->assertSame(['2026-11', '2026-12'], $this->report('usd', '2026-01-01', '2026-12-31')['months']->keys()->all());
+        $this->assertSame(8000000.0, $this->report('lbp', '2026-11-01', '2026-11-30')['profit']);
+
+        // تعديل التاريخ بينقل المبلغ لشهر تاني
+        $rent = AccountEntry::where('title', 'إيجار')->sole();
+        $this->put("/admin/accounts/entries/$rent->id", ['title' => 'إيجار', 'amount' => '20.25', 'entry_date' => '2026-10-31'])
+            ->assertRedirect('/admin/accounts/usd/expense?from=2026-10-01&to=2026-10-31');
+        $this->assertSame(50.5, $this->report('usd', '2026-11-01', '2026-11-30')['profit']);
+
+        $this->get('/admin/accounts/usd?from=2026-11-01&to=2026-11-30')->assertOk()->assertSee('صافي الربح')->assertSee('$50.50')->assertDontSee('ل.ل');
+        $this->get('/admin/accounts/usd')->assertOk()->assertSee('صافي الخسارة')->assertSee('-$10');
+        $this->get('/admin/accounts/lbp?from=2026-11-01&to=2026-11-30')->assertSee('8,000,000 ل.ل')->assertDontSee('$');
+        $this->get('/admin/accounts/eur')->assertNotFound();
+    }
+
+    public function test_receivables_go_up_and_down(): void
+    {
+        $omar = Customer::create(['name' => 'عمر']);
+        $this->post("/admin/customers/$omar->id/orders", ['details' => 'كيك', 'ordered_on' => '2026-12-05', 'amount' => '100', 'currency' => 'usd'])->assertSessionHasNoErrors();
+        $order = CustomerOrder::sole();
+        $this->entry('usd', ['type' => 'charge', 'customer_id' => $omar->id, 'amount' => '30', 'entry_date' => '2026-12-01']);
+        $this->entry('usd', ['type' => 'payment', 'customer_id' => $omar->id, 'amount' => '50', 'entry_date' => '2026-12-10']);
+        $this->entry('lbp', ['type' => 'payment', 'customer_id' => $omar->id, 'amount' => '500000', 'entry_date' => '2026-12-10']);
+        $this->post("/admin/orders/$order->id/entries", ['kind' => 'refund_debt', 'amount' => '15', 'entry_date' => '2026-12-11'])->assertSessionHasNoErrors();
+        $this->post("/admin/orders/$order->id/entries", ['kind' => 'refund_cash', 'amount' => '5', 'entry_date' => '2026-12-12'])->assertSessionHasNoErrors();
+
+        $usd = new Accounts('usd');
+        $this->assertEquals(['plus' => 130, 'minus' => 65, 'balance' => 65], $usd->balances()[$omar->id]);
+        $this->assertEquals([30, 130, 80, 65], $usd->statement($omar)->pluck('balance')->all());
+        $this->assertEquals(-500000, (new Accounts('lbp'))->balances()[$omar->id]['balance']);
+        // الدين السابق والدفعات ما بيدخلوا بالربح
+        $december = $this->report('usd', '2026-12-01', '2026-12-31');
+        $this->assertSame([80.0, 45.0], [$december['profit'], $december['cash']]);
+
+        $this->get('/admin/accounts/usd/receivables')->assertOk()->assertSee('عمر')->assertSee('$65');
+        $this->get("/admin/accounts/usd/receivables?customer=$omar->id")->assertOk()->assertSee('كشف الحساب')->assertSee('+$100');
+        $this->get("/admin/customers/$omar->id/edit")->assertOk()->assertSee('$65')->assertSee('رصيد للزبون');
+        $this->get('/admin/orders')->assertOk()->assertSee('مرتجع نقداً');
+        foreach (['expense', 'payroll', 'refund'] as $type) {
+            $this->get("/admin/accounts/usd/$type")->assertOk();
+        }
+
+        // حذف الطلب أو الزبون ممنوع إذا بيخرّب الحسابات
+        $this->delete("/admin/orders/$order->id")->assertSessionHas('bad');
+        $this->delete("/admin/customers/$omar->id")->assertSessionHas('bad');
+        $this->put("/admin/orders/$order->id", ['details' => 'كيك', 'ordered_on' => '2026-12-05', 'amount' => '100', 'currency' => 'lbp'])->assertSessionHasErrors('currency');
+        $this->put("/admin/orders/$order->id", ['details' => 'كيك', 'ordered_on' => '2026-12-05'])->assertSessionHasErrors('currency');
+        $this->put("/admin/orders/$order->id", ['details' => 'كيك', 'ordered_on' => '2026-12-05', 'amount' => '110', 'currency' => 'usd'])->assertSessionHasNoErrors();
+        $this->assertEquals(75, $usd->balances()[$omar->id]['balance']);
+
+        $payment = AccountEntry::where(['type' => 'payment', 'currency' => 'usd'])->sole();
+        $this->delete("/admin/accounts/entries/$payment->id")->assertSessionHas('ok');
+        $this->assertEquals(125, $usd->balances()[$omar->id]['balance']);
+    }
+
+    public function test_bad_input_is_rejected(): void
+    {
+        $omar = Customer::create(['name' => 'عمر']);
+        $valid = ['type' => 'expense', 'title' => 'x', 'amount' => '5', 'entry_date' => '2026-12-01'];
+        foreach (['amount' => ['', '0', '-5', '12,5', '1.234', 'abc'], 'entry_date' => ['', '2026-02-30', '0026-12-01'], 'title' => [''], 'type' => ['x']] as $field => $values) {
+            foreach ($values as $value) {
+                $this->post('/admin/accounts/usd', [$field => $value] + $valid)->assertSessionHasErrors($field);
+            }
+        }
+        $this->post('/admin/accounts/lbp', ['amount' => '1.500'] + $valid)->assertSessionHasErrors('amount');
+        $this->post('/admin/accounts/usd', ['type' => 'payment', 'amount' => '5', 'entry_date' => '2026-12-01'])->assertSessionHasErrors('customer_id');
+        $this->post('/admin/accounts/usd', ['type' => 'refund', 'reduces_debt' => 1, 'amount' => '5', 'entry_date' => '2026-12-01'])->assertSessionHasErrors('customer_id');
+        $this->assertSame(0, AccountEntry::count());
+
+        $order = ['customer_id' => $omar->id, 'details' => 'كيك', 'ordered_on' => '2026-12-01', 'currency' => 'usd', 'paid_on' => '2026-12-01'];
+        $this->post('/admin/orders', ['amount' => '10', 'paid' => '100'] + $order)->assertSessionHasErrors('paid');
+        $this->post('/admin/orders', ['paid' => '10'] + $order)->assertSessionHasErrors('amount');
+        $this->post('/admin/orders', ['customer_id' => ''] + $order)->assertSessionHasErrors('name');
+        $this->post('/admin/customers', ['name' => 'جديد', 'amount' => '10', 'currency' => 'usd'])->assertSessionHasErrors('details');
+        $this->assertSame(0, CustomerOrder::count());
+
+        // بلا سعر: مقبول، بس التقرير بينبّه
+        $this->post('/admin/orders', $order)->assertSessionHasNoErrors();
+        $this->get('/admin/accounts/usd')->assertSee('طلبات بدون سعر');
+        $this->get('/admin/orders?show=unpriced')->assertOk()->assertSee('بدون سعر');
+        $this->get('/admin/orders?from=2026-12-02')->assertDontSee('كيك</p>', false);
+        $this->get('/admin/orders/create')->assertOk();
+        $this->get('/admin/accounts/usd?from=bad&to[]=x')->assertOk();
+    }
+
+    public function test_money_text(): void
+    {
+        $this->assertSame('1500000', Money::parse('١٬٥٠٠٬٠٠٠'));
+        $this->assertSame('12,5', Money::parse('12,5'));
+        $this->assertSame('-$1,250.50', Money::format(-1250.5, 'usd'));
+        $this->assertSame('1,500,000 ل.ل', Money::format('1500000.00', 'lbp'));
+    }
+}

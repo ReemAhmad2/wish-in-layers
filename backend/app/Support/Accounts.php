@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\AccountEntry;
+use App\Models\Customer;
+use App\Models\CustomerOrder;
+use Illuminate\Support\Collection;
+
+/** حسابات عملة وحدة. كل شي حسب التاريخ اللي حطه المستخدم، ولا مرة حسب created_at. */
+class Accounts
+{
+    public function __construct(private string $currency) {}
+
+    /**
+     * الربح = المبيعات (سعر الطلبات) − المرتجعات − المصاريف − الرواتب.
+     * الدفعات والديون السابقة ما بتدخل بالربح، لأن سعر الطلب محسوب من يوم الطلب.
+     */
+    public function report(Period $period): array
+    {
+        $orders = $period->apply(CustomerOrder::where('currency', $this->currency)->whereNotNull('amount'), 'ordered_on')->get();
+        $entries = $period->apply(AccountEntry::where('currency', $this->currency), 'entry_date')->get();
+        $byType = fn (string $type) => $entries->where('type', $type);
+
+        $months = $orders->map(fn ($o) => $o->ordered_on)->concat($entries->whereIn('type', ['refund', 'expense', 'payroll'])->map(fn ($e) => $e->entry_date))
+            ->map(fn ($date) => $date->format('Y-m'))->unique()->sort()->values();
+
+        $cashRefunds = $this->sum($byType('refund')->where('reduces_debt', false));
+        $total = $this->profit($orders, $entries);
+        $collected = $this->sum($byType('payment'));
+        $paidOut = round($cashRefunds + $total['expenses'] + $total['payroll'], 2);
+
+        return [
+            ...$total,
+            'orders' => $orders->count(),
+            'months' => $months->mapWithKeys(fn ($month) => [$month => $this->profit(
+                $orders->filter(fn ($o) => $o->ordered_on->format('Y-m') === $month),
+                $entries->filter(fn ($e) => $e->entry_date->format('Y-m') === $month),
+            )]),
+            'expenseGroups' => $this->groups($byType('expense')),
+            'payrollGroups' => $this->groups($byType('payroll')),
+            'collected' => $collected,
+            'paidOut' => $paidOut,
+            'cash' => round($collected - $paidOut, 2),
+            'receivable' => round($this->balances($period->to)->sum('balance'), 2),
+        ];
+    }
+
+    /** الدين على كل زبون: + طلبات وديون سابقة، − دفعات ومرتجعات مخصومة من الدين. */
+    public function balances(?string $until = null, ?Customer $customer = null): Collection
+    {
+        $plus = $minus = [];
+        foreach ($this->movements($until, $customer) as $row) {
+            $id = $row['customer_id'];
+            $plus[$id] = ($plus[$id] ?? 0) + max($row['change'], 0);
+            $minus[$id] = ($minus[$id] ?? 0) - min($row['change'], 0);
+        }
+
+        return collect($plus)->map(fn ($amount, $id) => [
+            'plus' => round($amount, 2),
+            'minus' => round($minus[$id], 2),
+            'balance' => round($amount - $minus[$id], 2),
+        ]);
+    }
+
+    /** كشف حساب زبون: كل حركة والرصيد بعدها، الأقدم أولاً. */
+    public function statement(Customer $customer): Collection
+    {
+        $balance = 0;
+
+        return $this->movements(null, $customer)
+            ->sort(fn ($a, $b) => [$a['date'], $a['change'] < 0] <=> [$b['date'], $b['change'] < 0])->values()
+            ->map(function ($row) use (&$balance) {
+                $balance = round($balance + $row['change'], 2);
+
+                return [...$row, 'balance' => $balance];
+            });
+    }
+
+    private function movements(?string $until, ?Customer $customer): Collection
+    {
+        $scope = fn ($query, $column) => $query->where('currency', $this->currency)
+            ->when($until, fn ($q) => $q->whereDate($column, '<=', $until))
+            ->when($customer, fn ($q) => $q->where('customer_id', $customer->id))->orderBy('id')->get();
+
+        $orders = $scope(CustomerOrder::whereNotNull('amount'), 'ordered_on')->toBase()->map(fn ($order) => [
+            'customer_id' => $order->customer_id, 'date' => $order->ordered_on->format('Y-m-d'),
+            'label' => 'طلب', 'note' => $order->details, 'change' => (float) $order->amount,
+        ]);
+        $entries = $scope(AccountEntry::whereNotNull('customer_id')->where(fn ($q) => $q
+            ->whereIn('type', ['payment', 'charge'])
+            ->orWhere(fn ($q) => $q->where('type', 'refund')->where('reduces_debt', true))), 'entry_date')
+            ->toBase()->map(fn ($entry) => [
+                'customer_id' => $entry->customer_id, 'date' => $entry->entry_date->format('Y-m-d'),
+                'label' => $entry->label(), 'note' => $entry->note,
+                'change' => (float) $entry->amount * ($entry->type === 'charge' ? 1 : -1),
+            ]);
+
+        return $orders->concat($entries);
+    }
+
+    private function profit(Collection $orders, Collection $entries): array
+    {
+        $sales = $this->sum($orders);
+        $refunds = $this->sum($entries->where('type', 'refund'));
+        $expenses = $this->sum($entries->where('type', 'expense'));
+        $payroll = $this->sum($entries->where('type', 'payroll'));
+
+        return compact('sales', 'refunds', 'expenses', 'payroll') + ['profit' => round($sales - $refunds - $expenses - $payroll, 2)];
+    }
+
+    private function groups(Collection $entries): Collection
+    {
+        return $entries->groupBy('title')->map(fn ($group) => $this->sum($group))->sortDesc();
+    }
+
+    private function sum(Collection $rows): float
+    {
+        return round((float) $rows->sum(fn ($row) => (float) $row->amount), 2);
+    }
+}

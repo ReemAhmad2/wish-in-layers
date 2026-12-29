@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ContentController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\Admin\SeasonController;
 use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\ToggleController;
 use App\Http\Controllers\SiteController;
+use App\Support\Money;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class, 'home'])->name('home');
@@ -40,10 +42,24 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('customers', CustomerController::class)->except('show');
     Route::get('customers/{customer}/photo', [CustomerController::class, 'photo'])->name('customers.photo');
+    Route::get('orders', [CustomerOrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/create', [CustomerOrderController::class, 'create'])->name('orders.create');
+    Route::post('orders', [CustomerOrderController::class, 'add'])->name('orders.add');
+    Route::post('orders/{order}/entries', [AccountController::class, 'storeForOrder'])->name('orders.entries');
     Route::post('customers/{customer}/orders', [CustomerOrderController::class, 'store'])->name('orders.store');
     Route::put('orders/{order}', [CustomerOrderController::class, 'update'])->name('orders.update');
     Route::delete('orders/{order}', [CustomerOrderController::class, 'destroy'])->name('orders.destroy');
     Route::get('orders/{order}/photo', [CustomerOrderController::class, 'photo'])->name('orders.photo');
+
+    // كل عملة حساباتها لحال: /admin/accounts/usd و /admin/accounts/lbp
+    Route::put('accounts/entries/{entry}', [AccountController::class, 'update'])->name('accounts.update');
+    Route::delete('accounts/entries/{entry}', [AccountController::class, 'destroy'])->name('accounts.destroy');
+    Route::prefix('accounts/{currency}')->name('accounts.')->whereIn('currency', array_keys(Money::CURRENCIES))->group(function () {
+        Route::get('/', [AccountController::class, 'report'])->name('report');
+        Route::post('/', [AccountController::class, 'store'])->name('store');
+        Route::get('receivables', [AccountController::class, 'receivables'])->name('receivables');
+        Route::get('{type}', [AccountController::class, 'entriesPage'])->whereIn('type', ['expense', 'payroll', 'refund'])->name('entries');
+    });
 
     Route::get('content/{section}', [ContentController::class, 'edit'])->name('content.edit');
     Route::put('content/{section}', [ContentController::class, 'update'])->name('content.update');

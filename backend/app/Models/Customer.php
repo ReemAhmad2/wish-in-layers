@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasPrivateImage;
+use App\Support\Money;
+use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -24,14 +26,36 @@ class Customer extends Model
         return $this->hasMany(CustomerOrder::class)->orderByDesc('ordered_on')->orderByDesc('id');
     }
 
+    public function entries(): HasMany
+    {
+        return $this->hasMany(AccountEntry::class);
+    }
+
+    /** إله طلبات بسعر أو حركات بالحسابات: محيه بيغيّر الأرباح القديمة. */
+    public function hasAccounts(): bool
+    {
+        return $this->entries()->exists() || $this->orders()->whereNotNull('amount')->exists();
+    }
+
+    /** نفس الرقم ما بينضاف مرتين. */
+    public static function phoneRule(?int $exceptId = null): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail) use ($exceptId) {
+            $key = self::phoneKey($value);
+            if (strlen((string) $key) < 6) {
+                return $fail('تحقق من رقم الهاتف، الصيغة غير صحيحة.');
+            }
+            $other = self::where('phone_key', $key)->whereKeyNot($exceptId ?? 0)->first();
+            if ($other) {
+                $fail('هذا الرقم مسجّل مسبقاً باسم «'.$other->name.'». ابحث عنه في الزبائن وأضف الطلب إلى صفحته.');
+            }
+        };
+    }
+
     /** أرقام بس: "٠٣ ١٢٣ ٤٥٦" و "+961 3 123 456" بيطلعوا نفس الشي. */
     public static function phoneKey(?string $phone): ?string
     {
-        $phone = strtr((string) $phone, array_combine(
-            ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
-            [...range(0, 9), ...range(0, 9)],
-        ));
-        $digits = preg_replace('/^00/', '', preg_replace('/\D/', '', $phone));
+        $digits = preg_replace('/^00/', '', preg_replace('/\D/', '', Money::digits((string) $phone)));
         if (strlen($digits) > 8) {
             $digits = preg_replace('/^961/', '', $digits);
         }

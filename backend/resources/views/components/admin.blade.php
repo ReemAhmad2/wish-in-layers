@@ -20,6 +20,10 @@
     <a href="{{ route('admin.team.index') }}" @class(['on' => request()->routeIs('admin.team.*')])>فريق العمل</a>
     <a href="{{ route('admin.reviews.index') }}" @class(['on' => request()->routeIs('admin.reviews.*')])>آراء الزبائن</a>
     <a href="{{ route('admin.customers.index') }}" @class(['on' => request()->routeIs('admin.customers.*')])>الزبائن</a>
+    <h2>الطلبات والحسابات</h2>
+    <a href="{{ route('admin.orders.index') }}" @class(['on' => request()->routeIs('admin.orders.*')])>الطلبات</a>
+    <a href="{{ route('admin.accounts.report', 'usd') }}" @class(['on' => request()->route('currency') === 'usd'])>حسابات الدولار</a>
+    <a href="{{ route('admin.accounts.report', 'lbp') }}" @class(['on' => request()->route('currency') === 'lbp'])>حسابات الليرة</a>
     <h2>محتوى الموقع</h2>
     @foreach (config('site.content') as $key => $item)
       <a href="{{ route('admin.content.edit', $key) }}" @class(['on' => request()->route('section') === $key])>{{ $item['title'] }}</a>
