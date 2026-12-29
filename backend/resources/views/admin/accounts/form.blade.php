@@ -19,7 +19,7 @@
 @endif
 @if (in_array($type, ['expense', 'payroll']))
 <label>{{ $type === 'expense' ? 'نوع المصروف' : 'اسم الموظف' }}<input name="title" list="names" maxlength="100" required autocomplete="off" value="{{ $val('title', $entry?->title) }}"></label>
-@elseif (! $entry?->customer_order_id)
+@elseif ($type !== 'partner' && ! $entry?->customer_order_id)
 <label>الزبون{{ $type === 'refund' ? ' (اختياري)' : '' }}<select name="customer_id" @required($type !== 'refund')>
   <option value="">{{ $type === 'refund' ? 'بدون زبون' : 'اختر الزبون' }}</option>
   @foreach ($customers as $person)<option value="{{ $person->id }}" @selected($picked === (string) $person->id)>{{ $person->name }}{{ $person->phone ? ' - '.$person->phone : '' }}</option>@endforeach
@@ -27,7 +27,7 @@
 @endif
 @php $foreign = $entry?->received_currency; $mixed = in_array($type, ['receivable', 'refund']) && ! $entry; @endphp
 <div class="cols">
-  <label>المبلغ ({{ \App\Support\Money::CURRENCIES[$foreign ?? $currency] }})<input name="amount" inputmode="decimal" dir="ltr" autocomplete="off" data-money @required(! $mixed) value="{{ $val('amount', \App\Support\Money::input($foreign ? $entry->received_amount : $entry?->amount)) }}"></label>
+  <label>المبلغ ({{ \App\Support\Money::CURRENCIES[$foreign ?? $currency] }})<input name="amount" inputmode="decimal" dir="ltr" autocomplete="off" data-money @required(! $mixed) value="{{ $val('amount', \App\Support\Money::input($foreign ? $entry->received_amount : ($entry?->amount ?? $suggest ?? null))) }}"></label>
   <label>التاريخ<input type="date" name="entry_date" required value="{{ $val('entry_date', $entry?->entry_date->format('Y-m-d') ?? today()->format('Y-m-d')) }}"></label>
 </div>
 @if ($foreign)<label>سعر صرف الدولار (ل.ل)<input name="rate" inputmode="numeric" dir="ltr" autocomplete="off" data-money required value="{{ $val('rate', \App\Support\Money::input($entry->rate)) }}"></label>@endif

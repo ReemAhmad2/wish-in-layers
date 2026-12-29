@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\AccountEntry;
 use App\Models\Customer;
 use App\Models\CustomerOrder;
+use App\Models\PartnerShare;
 use Illuminate\Support\Collection;
 
 /** حسابات عملة وحدة. كل شي حسب التاريخ اللي حطه المستخدم، ولا مرة حسب created_at. */
@@ -33,10 +34,11 @@ class Accounts
         $cashRefunds = $this->sum($byType('refund')->where('reduces_debt', false)->whereNull('received_currency')) + $refundedForeign;
         $total = $this->profit($orders, $entries);
         $collected = round($this->sum($byType('payment')->whereNull('received_currency')) + $collectedForeign, 2);
-        $paidOut = round($cashRefunds + $total['expenses'] + $total['payroll'], 2);
+        $paidOut = round($cashRefunds + $total['expenses'] + $total['payroll'] + $this->sum($byType('partner')), 2);
 
         return [
             ...$total,
+            'partnerShare' => $this->partnerShare($period),
             'orders' => $orders->count(),
             'months' => $months->mapWithKeys(fn ($month) => [$month => $this->profit(
                 $orders->filter(fn ($o) => $o->ordered_on->format('Y-m') === $month),
@@ -51,6 +53,34 @@ class Accounts
             'cash' => round($collected - $paidOut, 2),
             'receivable' => round($this->balances($period->to)->sum('balance'), 2),
         ];
+    }
+
+    /**
+     * حصة الشريك: كل مبلغ على النسبة اللي كانت ماشية بتاريخه. مش مصروف، فما بتنقّص الربح نفسه.
+     * الخسارة كمان إله منها نسبته، فبتنخصم من حصصه.
+     */
+    public function partnerShare(Period $period): float
+    {
+        $shares = PartnerShare::orderByDesc('starts_on')->get()->map(fn ($s) => [$s->starts_on->format('Y-m-d'), (float) $s->percent]);
+        if ($shares->isEmpty()) {
+            return 0;
+        }
+        $part = fn ($date, $amount) => (float) $amount * ($shares->first(fn ($s) => $s[0] <= $date->format('Y-m-d'))[1] ?? 0) / 100;
+        $sales = $period->apply(CustomerOrder::where('currency', $this->currency)->whereNotNull('amount'), 'ordered_on')->get()
+            ->sum(fn ($o) => $part($o->ordered_on, $o->amount));
+        $costs = $period->apply(AccountEntry::where('currency', $this->currency)->whereIn('type', ['refund', 'expense', 'payroll']), 'entry_date')->get()
+            ->sum(fn ($e) => $part($e->entry_date, $e->amount));
+
+        return round($sales - $costs, $this->currency === 'usd' ? 2 : 0);
+    }
+
+    /** كل اللي إله من أول الشراكة، ناقص اللي أخده. */
+    public function partnerBalance(string $until): array
+    {
+        $earned = $this->partnerShare(new Period('2000-01-01', $until));
+        $paid = $this->sum(AccountEntry::where(['currency' => $this->currency, 'type' => 'partner'])->whereDate('entry_date', '<=', $until)->get());
+
+        return ['earned' => $earned, 'paid' => $paid, 'balance' => round($earned - $paid, 2)];
     }
 
     /** الدين على كل زبون: + طلبات وديون سابقة، − دفعات ومرتجعات مخصومة من الدين. */

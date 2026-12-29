@@ -6,7 +6,7 @@ use App\Support\Money;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** سطر بالحسابات: مصروف، راتب، مرتجع، دفعة من زبون، أو دين سابق على زبون. */
+/** سطر بالحسابات: مصروف، راتب، حصة شريك، مرتجع، دفعة من زبون، أو دين سابق على زبون. */
 class AccountEntry extends Model
 {
     public const TYPES = [
@@ -15,6 +15,7 @@ class AccountEntry extends Model
         'refund' => 'المرتجعات',
         'payment' => 'دفعة من الزبون',
         'charge' => 'دين سابق',
+        'partner' => 'حصة الشريك',
     ];
 
     protected $fillable = ['type', 'currency', 'amount', 'entry_date', 'title', 'note', 'reduces_debt', 'customer_id', 'customer_order_id', 'received_amount', 'received_currency', 'rate'];

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AccountEntry;
 use App\Models\Customer;
 use App\Models\CustomerOrder;
+use App\Models\PartnerShare;
 use App\Models\TeamMember;
 use App\Support\Accounts;
 use App\Support\MixedPayment;
@@ -23,6 +24,7 @@ class AccountController extends Controller
 
         return view('admin.accounts.report', [
             'currency' => $currency, 'period' => $period, 'report' => (new Accounts($currency))->report($period),
+            'hasPartner' => PartnerShare::exists(),
             'unpriced' => $period->apply(CustomerOrder::whereNull('amount'), 'ordered_on')->count(),
         ]);
     }
@@ -68,6 +70,13 @@ class AccountController extends Controller
         $type = $request->validate(['type' => ['required', Rule::in(array_keys(AccountEntry::TYPES))]])['type'];
 
         $entry = new AccountEntry(['type' => $type, 'currency' => $currency]);
+        if ($type === 'partner') {
+            $partner = PartnerShare::whereDate('starts_on', '<=', today())->orderByDesc('starts_on')->first() ?? PartnerShare::orderBy('starts_on')->first();
+            if (! $partner) {
+                return back()->with('bad', 'حدّد نسبة الشريك أولاً.');
+            }
+            $entry->title = $partner->name;
+        }
         if ($type !== 'payment' && ($type !== 'refund' || $request->boolean('reduces_debt'))) {
             return $this->save($request, $entry);
         }
@@ -132,7 +141,7 @@ class AccountController extends Controller
     {
         $named = in_array($entry->type, ['expense', 'payroll']);
         // سطر مربوط بطلب: زبونه هو زبون الطلب
-        $picksCustomer = ! $named && ! $entry->customer_order_id;
+        $picksCustomer = ! $named && $entry->type !== 'partner' && ! $entry->customer_order_id;
         $needsCustomer = $entry->type !== 'refund' || ($request->boolean('reduces_debt') && $entry->received_currency === null);
 
         // دفعة أو مرتجع بغير عملة الحساب: منعدّل المبلغ الفعلي وسعر الصرف، والباقي بينحسب
@@ -183,9 +192,11 @@ class AccountController extends Controller
             $period = Period::month($entry->entry_date);
         }
         $query = ['currency' => $entry->currency, ...$period->query()];
-        $url = in_array($entry->type, ['payment', 'charge'])
-            ? route('admin.accounts.receivables', $query + ($request->filled('customer') ? ['customer' => $request->integer('customer')] : []))
-            : route('admin.accounts.entries', $query + ['type' => $entry->type]);
+        $url = match ($entry->type) {
+            'payment', 'charge' => route('admin.accounts.receivables', $query + ($request->filled('customer') ? ['customer' => $request->integer('customer')] : [])),
+            'partner' => route('admin.accounts.partner', $query),
+            default => route('admin.accounts.entries', $query + ['type' => $entry->type]),
+        };
 
         return redirect($url)->with('ok', $message);
     }

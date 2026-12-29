@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\AccountEntry;
 use App\Models\Customer;
 use App\Models\CustomerOrder;
+use App\Models\PartnerShare;
 use App\Models\User;
 use App\Support\Accounts;
 use App\Support\Money;
@@ -220,6 +221,51 @@ class AccountsTest extends TestCase
         $this->post("/admin/orders/$order->id/entries", ['kind' => 'refund_cash', 'other_amount' => '900000', 'entry_date' => '2026-12-06'])->assertSessionHasErrors('rate');
         $this->post('/admin/accounts/usd', ['type' => 'refund', 'entry_date' => '2026-12-06'])->assertSessionHasErrors('amount');
         $this->assertSame($count, AccountEntry::count());
+    }
+
+    public function test_partner_takes_a_share_of_the_profit(): void
+    {
+        $omar = Customer::create(['name' => 'عمر']);
+        $sell = fn ($amount, $date, $currency = 'usd') => $this->post("/admin/customers/$omar->id/orders", ['details' => 'كيك', 'ordered_on' => $date, 'amount' => $amount, 'currency' => $currency])->assertSessionHasNoErrors();
+        $share = fn ($from, $to, $currency = 'usd') => (new Accounts($currency))->partnerShare(new Period($from, $to));
+        $sell('1000', '2026-09-30');
+        $sell('200', '2026-10-31');
+        $sell('300', '2026-11-01');
+        $sell('9000000', '2026-11-05', 'lbp');
+        $this->entry('usd', ['type' => 'expense', 'title' => 'إيجار', 'amount' => '100', 'entry_date' => '2026-11-10']);
+        $this->get('/admin/accounts/usd')->assertDontSee('الباقي لصاحبة المحل');
+        $this->get('/admin/accounts/usd/partner')->assertOk()->assertSee('تحديد نسبة الشريك');
+        $this->post('/admin/accounts/usd', ['type' => 'partner', 'amount' => '5', 'entry_date' => '2026-11-30'])->assertSessionHas('bad');
+
+        // 10% من أول تشرين الأول، و15% من أول تشرين الثاني
+        $this->post('/admin/partner', ['name' => 'ليلى', 'percent' => '10', 'starts_on' => '2026-10-01'])->assertSessionHasNoErrors();
+        $this->post('/admin/partner', ['name' => 'ليلى', 'percent' => '١٢%', 'starts_on' => '2026-11-01'])->assertSessionHasNoErrors();
+        $this->post('/admin/partner', ['name' => 'ليلى', 'percent' => '15', 'starts_on' => '2026-11-01'])->assertSessionHasNoErrors();
+        $this->assertSame(2, PartnerShare::count());
+        foreach (['101', '-5', 'x', ''] as $bad) {
+            $this->post('/admin/partner', ['name' => 'ليلى', 'percent' => $bad, 'starts_on' => '2026-12-01'])->assertSessionHasErrors('percent');
+        }
+        $this->assertEquals([0, 20, 30, 50], [$share('2026-09-01', '2026-09-30'), $share('2026-10-01', '2026-10-31'), $share('2026-11-01', '2026-11-30'), $share('2026-01-01', '2026-12-31')]);
+        $this->assertEquals(1350000, $share('2026-11-01', '2026-11-30', 'lbp'));
+
+        // الدفعة بتطلع من الصندوق، وما بتغيّر الربح
+        $this->entry('usd', ['type' => 'partner', 'amount' => '35', 'entry_date' => '2026-11-30']);
+        $november = $this->report('usd', '2026-11-01', '2026-11-30');
+        $this->assertEquals([200, 30, -135], [$november['profit'], $november['partnerShare'], $november['cash']]);
+        $usd = new Accounts('usd');
+        $this->assertEquals(['earned' => 50, 'paid' => 35, 'balance' => 15], $usd->partnerBalance('2026-12-31'));
+
+        // خسارة كانون بتنخصم من حصته
+        $this->entry('usd', ['type' => 'payroll', 'title' => 'سعاد', 'amount' => '200', 'entry_date' => '2026-12-01']);
+        $this->assertEquals(-15, $usd->partnerBalance('2026-12-31')['balance']);
+
+        $this->get('/admin/accounts/usd/partner?from=2026-11-01&to=2026-11-30')->assertOk()->assertSee('ليلى')->assertSee('$35')->assertSee('الباقي للشريك');
+        $this->get('/admin/accounts/usd?from=2026-11-01&to=2026-11-30')->assertSee('الباقي لصاحبة المحل')->assertSee('$170');
+        $payout = AccountEntry::where('type', 'partner')->sole();
+        $this->put("/admin/accounts/entries/$payout->id", ['amount' => '20', 'entry_date' => '2026-11-30'])->assertSessionHasNoErrors()->assertRedirectContains('/partner');
+        $this->assertSame('ليلى', $payout->fresh()->title);
+        auth()->logout();
+        $this->post('/admin/partner')->assertRedirect('/admin/login');
     }
 
     public function test_money_text(): void

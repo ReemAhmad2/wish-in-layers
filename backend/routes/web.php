@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\CustomerOrderController;
+use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReorderController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -54,10 +55,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     // كل عملة حساباتها لحال: /admin/accounts/usd و /admin/accounts/lbp
     Route::put('accounts/entries/{entry}', [AccountController::class, 'update'])->name('accounts.update');
     Route::delete('accounts/entries/{entry}', [AccountController::class, 'destroy'])->name('accounts.destroy');
+    Route::post('partner', [PartnerController::class, 'store'])->name('partner.store');
+    Route::delete('partner/{share}', [PartnerController::class, 'destroy'])->name('partner.destroy');
     Route::prefix('accounts/{currency}')->name('accounts.')->whereIn('currency', array_keys(Money::CURRENCIES))->group(function () {
         Route::get('/', [AccountController::class, 'report'])->name('report');
         Route::post('/', [AccountController::class, 'store'])->name('store');
         Route::get('receivables', [AccountController::class, 'receivables'])->name('receivables');
+        Route::get('partner', [PartnerController::class, 'index'])->name('partner');
         Route::get('{type}', [AccountController::class, 'entriesPage'])->whereIn('type', ['expense', 'payroll', 'refund'])->name('entries');
     });
 

@@ -92,3 +92,5 @@ main{padding-top:20px}h1{font-size:27px}
 @media(max-width:860px){th,td{padding:10px 8px;font-size:14px}th:first-child,td:first-child{padding-right:14px}th:last-child,td:last-child{padding-left:14px}.filters label{flex:1 1 130px}.filters .wide{flex-basis:100%}}
 @media print{body{display:block;background:#fff}.side,.tabs,.filters,.acts,#toast,.hint{display:none!important}main{padding:0;max-width:none}.group,.stat{border:1px solid var(--line);break-inside:avoid}}
 .form>label.check{display:flex;margin:0}.mixed .cols{align-items:end}.mixed .hint{margin-top:8px}.mixed [data-equals]{color:var(--deep);display:block}
+.sum tfoot .after td{font-size:16px;font-weight:400;background:none}td .danger button{padding:0}
+.sum .after td:first-child{text-align:right}

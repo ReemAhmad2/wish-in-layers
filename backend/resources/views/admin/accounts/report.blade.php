@@ -20,13 +20,17 @@
     <tbody>@foreach ($lines as [$label, $amount, $sign, $url])
       <tr><th scope="row"><a href="{{ $url }}">{{ $label }}</a></th><td><bdi dir="ltr" class="money">{{ $sign }} {{ \App\Support\Money::format($amount, $currency) }}</bdi></td></tr>
     @endforeach</tbody>
-    <tfoot><tr><th scope="row">{{ $verdict }}</th><td><x-money :amount="$r['profit']" :currency="$currency" tone/></td></tr></tfoot>
+    <tfoot><tr><th scope="row">{{ $verdict }}</th><td><x-money :amount="$r['profit']" :currency="$currency" tone/></td></tr>
+    @if ($hasPartner)
+      <tr class="after"><td><a href="{{ route('admin.accounts.partner', [$currency, ...$period->query()]) }}">حصة الشريك</a></td><td><x-money :amount="$r['partnerShare']" :currency="$currency" tone/></td></tr>
+      <tr class="after"><td><b>الباقي لصاحبة المحل</b></td><td><b><x-money :amount="$r['profit'] - $r['partnerShare']" :currency="$currency" tone/></b></td></tr>
+    @endif</tfoot>
   </table>
 </section>
 
 <div class="stats">
   <div class="stat"><span>قبضنا من الزبائن</span><x-money :amount="$r['collected']" :currency="$currency"/>@if ($r['collectedForeign'] > 0)<small>منها <x-money :amount="$r['collectedForeign']" :currency="$currency"/> عن <a href="{{ route('admin.accounts.receivables', [\App\Support\Money::other($currency), ...$period->query()]) }}">حسابات العملة الأخرى</a></small>@endif</div>
-  <div class="stat"><span>دفعنا نقداً</span><x-money :amount="$r['paidOut']" :currency="$currency"/><small>مصاريف ورواتب ومرتجعات</small>@if ($r['refundedForeign'] > 0)<small>منها <x-money :amount="$r['refundedForeign']" :currency="$currency"/> عن <a href="{{ route('admin.accounts.entries', [\App\Support\Money::other($currency), 'refund', ...$period->query()]) }}">مرتجعات العملة الأخرى</a></small>@endif</div>
+  <div class="stat"><span>دفعنا نقداً</span><x-money :amount="$r['paidOut']" :currency="$currency"/><small>مصاريف ورواتب ومرتجعات{{ $hasPartner ? ' وما أخذه الشريك' : '' }}</small>@if ($r['refundedForeign'] > 0)<small>منها <x-money :amount="$r['refundedForeign']" :currency="$currency"/> عن <a href="{{ route('admin.accounts.entries', [\App\Support\Money::other($currency), 'refund', ...$period->query()]) }}">مرتجعات العملة الأخرى</a></small>@endif</div>
   <div class="stat"><span>حركة الصندوق</span><x-money :amount="$r['cash']" :currency="$currency" tone/></div>
   <div class="stat"><span>ديون الزبائن</span><x-money :amount="$r['receivable']" :currency="$currency"/><small>حتى <bdi>{{ \Illuminate\Support\Carbon::parse($period->to)->format('d/m/Y') }}</bdi></small></div>
 </div>
