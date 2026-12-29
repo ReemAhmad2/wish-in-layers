@@ -25,15 +25,15 @@
   @foreach ($customers as $person)<option value="{{ $person->id }}" @selected($picked === (string) $person->id)>{{ $person->name }}{{ $person->phone ? ' - '.$person->phone : '' }}</option>@endforeach
 </select></label>
 @endif
-@php $foreign = $entry?->received_currency; $newPayment = $type === 'receivable' && ! $entry; @endphp
+@php $foreign = $entry?->received_currency; $mixed = in_array($type, ['receivable', 'refund']) && ! $entry; @endphp
 <div class="cols">
-  <label>المبلغ ({{ \App\Support\Money::CURRENCIES[$foreign ?? $currency] }})<input name="amount" inputmode="decimal" dir="ltr" autocomplete="off" data-money @required(! $newPayment) value="{{ $val('amount', \App\Support\Money::input($foreign ? $entry->received_amount : $entry?->amount)) }}"></label>
+  <label>المبلغ ({{ \App\Support\Money::CURRENCIES[$foreign ?? $currency] }})<input name="amount" inputmode="decimal" dir="ltr" autocomplete="off" data-money @required(! $mixed) value="{{ $val('amount', \App\Support\Money::input($foreign ? $entry->received_amount : $entry?->amount)) }}"></label>
   <label>التاريخ<input type="date" name="entry_date" required value="{{ $val('entry_date', $entry?->entry_date->format('Y-m-d') ?? today()->format('Y-m-d')) }}"></label>
 </div>
 @if ($foreign)<label>سعر صرف الدولار (ل.ل)<input name="rate" inputmode="numeric" dir="ltr" autocomplete="off" data-money required value="{{ $val('rate', \App\Support\Money::input($entry->rate)) }}"></label>@endif
-@if ($newPayment) @include('admin.accounts.mixed') @endif
-@if ($type === 'refund')
+@if ($type === 'refund' && ! $foreign)
 <label class="check"><input type="checkbox" name="reduces_debt" value="1" @checked($val('reduces_debt', $entry?->reduces_debt))> خُصم من دين الزبون، ولم نُعد نقوداً</label>
 @endif
+@if ($mixed) @include('admin.accounts.mixed') @endif
 <label>ملاحظة (اختياري)<input name="note" maxlength="500" value="{{ $val('note', $entry?->note) }}"></label>
 <button class="{{ $entry ? 'btn ghost' : 'btn' }}">{{ $entry ? 'حفظ' : 'إضافة' }}</button>

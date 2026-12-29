@@ -33,11 +33,11 @@ class AccountEntry extends Model
         return $this->belongsTo(CustomerOrder::class, 'customer_order_id');
     }
 
-    /** "1,000,000 ل.ل على سعر 89,500" إذا اندفعت بغير عملة الدين. */
+    /** "1,000,000 ل.ل على سعر 89,500" إذا انقبضت أو رجعت بغير عملة الحساب. */
     public function receivedText(): ?string
     {
         return $this->received_currency === null ? null
-            : 'قبضنا '.Money::format($this->received_amount, $this->received_currency).' على سعر صرف '.number_format($this->rate);
+            : ($this->type === 'refund' ? 'أعدنا ' : 'قبضنا ').Money::format($this->received_amount, $this->received_currency).' على سعر صرف '.number_format($this->rate);
     }
 
     public function label(): string

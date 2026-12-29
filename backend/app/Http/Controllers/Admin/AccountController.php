@@ -57,7 +57,7 @@ class AccountController extends Controller
 
         return view('admin.accounts.entries', [
             'currency' => $currency, 'type' => $type, 'period' => $period,
-            'entries' => $this->entries($currency, [$type], $period)->get(),
+            'entries' => $this->entries($currency, [$type], $period)->get(), 'rate' => MixedPayment::lastRate(),
             'names' => $names->concat($defaults)->unique()->values(),
             'customers' => $type === 'refund' ? Customer::orderBy('name')->get()->keyBy('id') : collect(),
         ]);
@@ -68,12 +68,12 @@ class AccountController extends Controller
         $type = $request->validate(['type' => ['required', Rule::in(array_keys(AccountEntry::TYPES))]])['type'];
 
         $entry = new AccountEntry(['type' => $type, 'currency' => $currency]);
-        if ($type !== 'payment') {
+        if ($type !== 'payment' && ($type !== 'refund' || $request->boolean('reduces_debt'))) {
             return $this->save($request, $entry);
         }
 
-        $data = $this->validatedPayment($request, $currency, ['customer_id' => ['required', 'integer', 'exists:customers,id']]);
-        $this->recordPayment($data, ['currency' => $currency, 'customer_id' => $data['customer_id']]);
+        $data = $this->validatedMixed($request, $currency, ['customer_id' => [$type === 'payment' ? 'required' : 'nullable', 'integer', 'exists:customers,id']]);
+        $this->recordMixed($data, ['type' => $type, 'currency' => $currency, 'customer_id' => $data['customer_id'] ?? null]);
         $entry->fill(['entry_date' => $data['entry_date']]);
 
         return $this->backTo($request, $entry, 'تم الحفظ بتاريخ '.$entry->entry_date->format('d/m/Y').'.');
@@ -98,24 +98,19 @@ class AccountController extends Controller
             return back()->with('bad', 'حدّد سعر الطلب أولاً، ثم سجّل الدفعة.');
         }
         $kind = $request->validate(['kind' => ['required', 'in:payment,refund_cash,refund_debt']])['kind'];
-        if ($kind === 'payment') {
-            $data = $this->validatedPayment($request, $order->currency);
-            $this->recordPayment($data, ['currency' => $order->currency, 'customer_id' => $order->customer_id, 'customer_order_id' => $order->id]);
-
-            return back()->with('ok', 'تم تسجيل الدفعة.');
-        }
-        $data = $this->validated($request, $order->currency);
-        $order->entries()->create([
-            'type' => 'refund', 'reduces_debt' => $kind === 'refund_debt',
-            'currency' => $order->currency, 'customer_id' => $order->customer_id,
-            'amount' => $data['amount'], 'entry_date' => $data['entry_date'], 'note' => $data['note'] ?? null,
+        $type = $kind === 'payment' ? 'payment' : 'refund';
+        // المخصوم من الدين ما فيه نقود، فهو دايماً بعملة الطلب
+        $data = $kind === 'refund_debt' ? $this->validated($request, $order->currency) : $this->validatedMixed($request, $order->currency);
+        $this->recordMixed($data, [
+            'type' => $type, 'reduces_debt' => $kind === 'refund_debt',
+            'currency' => $order->currency, 'customer_id' => $order->customer_id, 'customer_order_id' => $order->id,
         ]);
 
-        return back()->with('ok', 'تم تسجيل المرتجع.');
+        return back()->with('ok', $type === 'payment' ? 'تم تسجيل الدفعة.' : 'تم تسجيل المرتجع.');
     }
 
-    /** دفعة بعملة الدين، أو بالعملة التانية، أو بالتنين سوا. */
-    private function validatedPayment(Request $request, string $currency, array $rules = []): array
+    /** دفعة أو مرتجع نقدي بعملة الحساب، أو بالعملة التانية، أو بالتنين سوا. */
+    private function validatedMixed(Request $request, string $currency, array $rules = []): array
     {
         $request->merge(array_map(Money::parse(...), $request->only(['other_amount', 'rate'])));
 
@@ -125,7 +120,7 @@ class AccountController extends Controller
         ]);
     }
 
-    private function recordPayment(array $data, array $base): void
+    private function recordMixed(array $data, array $base): void
     {
         DB::transaction(fn () => MixedPayment::record(
             [...$base, 'entry_date' => $data['entry_date'], 'note' => $data['note'] ?? null],
@@ -138,9 +133,9 @@ class AccountController extends Controller
         $named = in_array($entry->type, ['expense', 'payroll']);
         // سطر مربوط بطلب: زبونه هو زبون الطلب
         $picksCustomer = ! $named && ! $entry->customer_order_id;
-        $needsCustomer = $entry->type !== 'refund' || $request->boolean('reduces_debt');
+        $needsCustomer = $entry->type !== 'refund' || ($request->boolean('reduces_debt') && $entry->received_currency === null);
 
-        // دفعة انقبضت بغير عملة الدين: منعدّل المقبوض وسعر الصرف، والباقي بينحسب
+        // دفعة أو مرتجع بغير عملة الحساب: منعدّل المبلغ الفعلي وسعر الصرف، والباقي بينحسب
         $foreign = $entry->received_currency !== null;
         if ($foreign) {
             $request->merge(['rate' => Money::parse($request->input('rate'))]);
@@ -160,7 +155,7 @@ class AccountController extends Controller
         if ($picksCustomer) {
             $entry->customer_id = $data['customer_id'] ?? null;
         }
-        if ($entry->type === 'refund') {
+        if ($entry->type === 'refund' && ! $foreign) {
             $entry->reduces_debt = $request->boolean('reduces_debt');
         }
         $entry->save();

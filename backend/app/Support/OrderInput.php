@@ -49,6 +49,7 @@ class OrderInput
         }
         $other = 'paid_'.Money::other($order->currency);
         MixedPayment::record([
+            'type' => 'payment',
             'currency' => $order->currency, 'customer_id' => $order->customer_id,
             'customer_order_id' => $order->id, 'entry_date' => $data['paid_on'] ?? null,
         ], $data["paid_$order->currency"] ?? null, $data[$other] ?? null, $data['rate'] ?? null, $other);

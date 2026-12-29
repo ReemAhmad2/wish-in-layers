@@ -5,7 +5,7 @@ namespace App\Support;
 use App\Models\AccountEntry;
 use Illuminate\Validation\ValidationException;
 
-/** زبون بيدفع دولار وليرة مع بعض: سطر لكل عملة، والدين بينزل بعملته هو. */
+/** دفعة أو مرتجع نقدي بالدولار والليرة مع بعض: سطر لكل عملة، والحساب بعملة الطلب. */
 class MixedPayment
 {
     /** خانة المبلغ بالعملة التانية، ومعها سعر الصرف. */
@@ -34,10 +34,9 @@ class MixedPayment
         return ['amount' => $amount, 'received_amount' => $received, 'received_currency' => Money::other($debtCurrency), 'rate' => $rate];
     }
 
-    /** @param array $base كل شي مشترك: currency و customer_id و entry_date ... */
+    /** @param array $base كل شي مشترك: type و currency و customer_id و entry_date ... */
     public static function record(array $base, float|string|null $same, float|string|null $other, int|string|null $rate, string $field = 'other_amount'): void
     {
-        $base['type'] = 'payment';
         // قبل الحفظ، حتى ما ينحفظ نص الدفعة إذا التاني غلط
         $converted = filled($other) ? self::attributes($other, $base['currency'], $rate, $field) : null;
         if (filled($same)) {

@@ -25,11 +25,13 @@ class Accounts
         $months = $orders->map(fn ($o) => $o->ordered_on)->concat($entries->whereIn('type', ['refund', 'expense', 'payroll'])->map(fn ($e) => $e->entry_date))
             ->map(fn ($date) => $date->format('Y-m'))->unique()->sort()->values();
 
-        $cashRefunds = $this->sum($byType('refund')->where('reduces_debt', false));
-        $total = $this->profit($orders, $entries);
         // الصندوق حسب العملة اللي انقبضت فعلاً، مش عملة الدين
-        $foreign = $period->apply(AccountEntry::where('type', 'payment')->where('received_currency', $this->currency), 'entry_date')->get();
-        $collectedForeign = round((float) $foreign->sum(fn ($e) => (float) $e->received_amount), 2);
+        $foreign = $period->apply(AccountEntry::whereIn('type', ['payment', 'refund'])->where('received_currency', $this->currency), 'entry_date')->get();
+        $foreignSum = fn (string $type) => round((float) $foreign->where('type', $type)->sum(fn ($e) => (float) $e->received_amount), 2);
+        $collectedForeign = $foreignSum('payment');
+        $refundedForeign = $foreignSum('refund');
+        $cashRefunds = $this->sum($byType('refund')->where('reduces_debt', false)->whereNull('received_currency')) + $refundedForeign;
+        $total = $this->profit($orders, $entries);
         $collected = round($this->sum($byType('payment')->whereNull('received_currency')) + $collectedForeign, 2);
         $paidOut = round($cashRefunds + $total['expenses'] + $total['payroll'], 2);
 
@@ -43,6 +45,7 @@ class Accounts
             'expenseGroups' => $this->groups($byType('expense')),
             'payrollGroups' => $this->groups($byType('payroll')),
             'collected' => $collected,
+            'refundedForeign' => $refundedForeign,
             'collectedForeign' => $collectedForeign,
             'paidOut' => $paidOut,
             'cash' => round($collected - $paidOut, 2),

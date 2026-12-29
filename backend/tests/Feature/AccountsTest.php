@@ -186,6 +186,42 @@ class AccountsTest extends TestCase
         $this->get('/admin/accounts/lbp')->assertOk()->assertSee('حسابات العملة الأخرى');
     }
 
+    public function test_refund_in_both_currencies(): void
+    {
+        $omar = Customer::create(['name' => 'عمر']);
+        $this->post("/admin/customers/$omar->id/orders", ['details' => 'كيك', 'ordered_on' => '2026-12-05', 'amount' => '100', 'currency' => 'usd', 'paid_usd' => '100', 'paid_on' => '2026-12-05'])->assertSessionHasNoErrors();
+        $order = CustomerOrder::sole();
+        $numbers = function () {
+            [$usd, $lbp] = [$this->report('usd', '2026-12-01', '2026-12-31'), $this->report('lbp', '2026-12-01', '2026-12-31')];
+
+            return [$usd['refunds'], $usd['profit'], $usd['cash'], $lbp['profit'], $lbp['cash'], $usd['receivable']];
+        };
+        // 10 دولار + 900,000 ليرة (10 دولار)
+        $this->post("/admin/orders/$order->id/entries", ['kind' => 'refund_cash', 'amount' => '10', 'other_amount' => '900,000', 'rate' => '90,000', 'entry_date' => '2026-12-06'])->assertSessionHasNoErrors();
+        $this->assertEquals([20, 80, 90, 0, -900000, 0], $numbers());
+
+        // من صفحة المرتجعات، بلا زبون وبالليرة بس
+        $this->entry('usd', ['type' => 'refund', 'other_amount' => '450000', 'rate' => '90000', 'entry_date' => '2026-12-07']);
+        $this->assertEquals([25, 75, 90, 0, -1350000, 0], $numbers());
+        $this->get('/admin/accounts/usd/refund')->assertOk()->assertSee('أعدنا 450,000 ل.ل على سعر صرف 90,000');
+        $this->get('/admin/accounts/lbp')->assertOk()->assertSee('مرتجعات العملة الأخرى');
+
+        // التعديل: بيضل مرتجع نقدي
+        $entry = AccountEntry::where('received_amount', 450000)->sole();
+        $this->put("/admin/accounts/entries/$entry->id", ['amount' => '900000', 'rate' => '90000', 'reduces_debt' => 1, 'entry_date' => '2026-12-07'])->assertSessionHasNoErrors();
+        $this->assertFalse($entry->fresh()->reduces_debt);
+        $this->assertEquals([30, 70, 90, 0, -1800000, 0], $numbers());
+
+        // المخصوم من الدين ما بيمس أي صندوق
+        $this->post("/admin/orders/$order->id/entries", ['kind' => 'refund_debt', 'amount' => '5', 'entry_date' => '2026-12-08'])->assertSessionHasNoErrors();
+        $this->assertEquals([35, 65, 90, 0, -1800000, -5], $numbers());
+
+        $count = AccountEntry::count();
+        $this->post("/admin/orders/$order->id/entries", ['kind' => 'refund_cash', 'other_amount' => '900000', 'entry_date' => '2026-12-06'])->assertSessionHasErrors('rate');
+        $this->post('/admin/accounts/usd', ['type' => 'refund', 'entry_date' => '2026-12-06'])->assertSessionHasErrors('amount');
+        $this->assertSame($count, AccountEntry::count());
+    }
+
     public function test_money_text(): void
     {
         $this->assertSame('1500000', Money::parse('١٬٥٠٠٬٠٠٠'));

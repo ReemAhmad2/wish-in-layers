@@ -82,12 +82,12 @@ document.querySelectorAll('[data-mixed]').forEach(box=>{
   const f=box.closest('form').elements,out=box.querySelector('[data-equals]');
   const num=n=>+(f[n]?.value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'')||0,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
   const draw=()=>{
-    const kind=f.kind?.value||f.type?.value;box.hidden=box.disabled=!!kind&&kind!=='payment';
+    const kind=f.kind?.value||f.type?.value;box.hidden=box.disabled=!!kind&&!['payment','refund_cash','refund'].includes(kind)||!!f.reduces_debt?.checked;
     const order=box.dataset.mixed==='order',cur=order?f.currency.value:box.dataset.mixed,usd=cur==='usd';
     const same=order?num('paid_'+cur):num('amount'),other=order?num(usd?'paid_lbp':'paid_usd'):num('other_amount'),rate=num('rate');
     if(!other||!rate)return out.textContent='';
     const total=same+(usd?Math.round(other/rate*100)/100:Math.round(other*rate));
-    out.textContent='مجموع المدفوع: '+(usd?fmt(total)+' دولار':fmt(total)+' ليرة');
+    out.textContent='المجموع: '+(usd?fmt(total)+' دولار':fmt(total)+' ليرة');
   };
   box.closest('form').addEventListener('input',draw);box.closest('form').addEventListener('change',draw);draw();
 });
