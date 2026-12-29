@@ -68,7 +68,7 @@ function filter(){
 }
 if($('q')){$('q').oninput=$('show').onchange=filter;$('jump').onchange=e=>{const g=$(e.target.value);if(g){$('q').value=$('show').value='';filter();g.scrollIntoView({behavior:'smooth'})}e.target.value=''}}
 // عالموبايل القائمة بالعرض: منبيّن الصفحة المفتوحة
-document.querySelector('.side nav .on')?.scrollIntoView({block:'nearest',inline:'center'});
+document.querySelector('.links .on')?.scrollIntoView({block:'nearest',inline:'center'});
 // المبالغ: فواصل الآلاف بتنحط لحالها، حتى ما يضيع صفر بالليرة
 document.addEventListener('change',e=>{if(!e.target.matches('[data-money]'))return;const m=e.target.value.replace(/[,\s]/g,'').match(/^(\d+)(\.\d+)?$/);if(m&&/^\d+(\.\d+)?$|^\d{1,3}(,\d{3})+(\.\d+)?$/.test(e.target.value.trim()))e.target.value=m[1].replace(/\B(?=(\d{3})+$)/g,',')+(m[2]||'')});
 document.querySelector('[data-print]')?.addEventListener('click',()=>print());

@@ -1,4 +1,18 @@
 @props(['title', 'wide' => false])
+@php
+  $link = fn (string $label, string $name) => [$label, route("admin.$name.index"), request()->routeIs("admin.$name.*")];
+  $money = fn (string $label, string $currency) => [$label, route('admin.accounts.report', $currency), request()->route('currency') === $currency];
+  $menu = [
+    'المبيعات' => [$link('الطلبات', 'orders'), $link('الزبائن', 'customers')],
+    'الحسابات' => [$money('حسابات الدولار', 'usd'), $money('حسابات الليرة', 'lbp')],
+    'المنتجات' => [$link('الأصناف', 'products'), $link('الأقسام', 'categories'), $link('المواسم', 'seasons')],
+    'الموقع' => [
+      ...collect(config('site.content'))->map(fn ($item, $key) => [$item['title'], route('admin.content.edit', $key), request()->route('section') === $key])->values(),
+      $link('فريق العمل', 'team'), $link('آراء الزبائن', 'reviews'),
+    ],
+  ];
+  $area = collect($menu)->search(fn ($links) => collect($links)->contains(fn ($item) => $item[2]));
+@endphp
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -13,20 +27,21 @@
 <body>
 <aside class="side">
   <a class="brand" href="{{ route('admin.products.index') }}" dir="ltr">Wish in Layers</a>
-  <nav aria-label="القائمة">
-    <a href="{{ route('admin.products.index') }}" @class(['on' => request()->routeIs('admin.products.*')])>الأصناف</a>
-    <a href="{{ route('admin.categories.index') }}" @class(['on' => request()->routeIs('admin.categories.*')])>الأقسام</a>
-    <a href="{{ route('admin.seasons.index') }}" @class(['on' => request()->routeIs('admin.seasons.*')])>المواسم</a>
-    <a href="{{ route('admin.team.index') }}" @class(['on' => request()->routeIs('admin.team.*')])>فريق العمل</a>
-    <a href="{{ route('admin.reviews.index') }}" @class(['on' => request()->routeIs('admin.reviews.*')])>آراء الزبائن</a>
-    <a href="{{ route('admin.customers.index') }}" @class(['on' => request()->routeIs('admin.customers.*')])>الزبائن</a>
-    <h2>الطلبات والحسابات</h2>
-    <a href="{{ route('admin.orders.index') }}" @class(['on' => request()->routeIs('admin.orders.*')])>الطلبات</a>
-    <a href="{{ route('admin.accounts.report', 'usd') }}" @class(['on' => request()->route('currency') === 'usd'])>حسابات الدولار</a>
-    <a href="{{ route('admin.accounts.report', 'lbp') }}" @class(['on' => request()->route('currency') === 'lbp'])>حسابات الليرة</a>
-    <h2>محتوى الموقع</h2>
-    @foreach (config('site.content') as $key => $item)
-      <a href="{{ route('admin.content.edit', $key) }}" @class(['on' => request()->route('section') === $key])>{{ $item['title'] }}</a>
+  {{-- عالموبايل: المجموعات بسطر، وتحتها روابط المجموعة المفتوحة بس --}}
+  <nav class="areas" aria-label="أقسام اللوحة">
+    @foreach ($menu as $group => $links)
+      <a href="{{ $links[0][1] }}" @if ($group === $area) aria-current="true" @endif>{{ $group }}</a>
+    @endforeach
+  </nav>
+  <nav class="links" aria-label="القائمة">
+    @foreach ($menu as $group => $links)
+    {{-- الموقع أطول مجموعة وأقل استعمال، فبتضل مسكّرة لحد ما تنفتح --}}
+    <details @class(['here' => $group === $area]) @if ($group !== 'الموقع' || $group === $area) open @endif>
+      <summary>{{ $group }}</summary>
+      @foreach ($links as [$label, $url, $on])
+        <a href="{{ $url }}" @class(['on' => $on]) @if ($on) aria-current="page" @endif>{{ $label }}</a>
+      @endforeach
+    </details>
     @endforeach
   </nav>
   <div class="foot">

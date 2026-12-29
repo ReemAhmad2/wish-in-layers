@@ -169,6 +169,16 @@ class SiteTest extends TestCase
         $this->get('/admin/content/nope')->assertNotFound();
     }
 
+    public function test_sidebar_marks_the_open_page_and_keeps_its_title(): void
+    {
+        $pages = ['orders' => 'الطلبات', 'customers' => 'الزبائن', 'products' => 'الأصناف', 'reviews' => 'آراء الزبائن', 'content/hero' => 'أعلى الصفحة'];
+        foreach ($pages as $page => $title) {
+            $html = $this->admin()->get("/admin/$page")->assertOk()->assertSee("<h1>$title</h1>", false)->getContent();
+            $this->assertSame(1, substr_count($html, 'aria-current="page"'), $page);
+            $this->assertMatchesRegularExpression('/aria-current="page"\s*>'.$title.'</u', $html);
+        }
+    }
+
     public function test_availability_switches(): void
     {
         $cookie = Product::where('name->en', 'Classic cookies')->first();
