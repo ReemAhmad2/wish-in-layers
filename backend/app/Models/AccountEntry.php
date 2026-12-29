@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Money;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -16,7 +17,7 @@ class AccountEntry extends Model
         'charge' => 'دين سابق',
     ];
 
-    protected $fillable = ['type', 'currency', 'amount', 'entry_date', 'title', 'note', 'reduces_debt', 'customer_id', 'customer_order_id'];
+    protected $fillable = ['type', 'currency', 'amount', 'entry_date', 'title', 'note', 'reduces_debt', 'customer_id', 'customer_order_id', 'received_amount', 'received_currency', 'rate'];
 
     protected $attributes = ['reduces_debt' => false];
 
@@ -30,6 +31,13 @@ class AccountEntry extends Model
     public function order(): BelongsTo
     {
         return $this->belongsTo(CustomerOrder::class, 'customer_order_id');
+    }
+
+    /** "1,000,000 ل.ل على سعر 89,500" إذا اندفعت بغير عملة الدين. */
+    public function receivedText(): ?string
+    {
+        return $this->received_currency === null ? null
+            : 'قبضنا '.Money::format($this->received_amount, $this->received_currency).' على سعر صرف '.number_format($this->rate);
     }
 
     public function label(): string

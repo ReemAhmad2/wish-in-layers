@@ -27,7 +27,10 @@ class Accounts
 
         $cashRefunds = $this->sum($byType('refund')->where('reduces_debt', false));
         $total = $this->profit($orders, $entries);
-        $collected = $this->sum($byType('payment'));
+        // الصندوق حسب العملة اللي انقبضت فعلاً، مش عملة الدين
+        $foreign = $period->apply(AccountEntry::where('type', 'payment')->where('received_currency', $this->currency), 'entry_date')->get();
+        $collectedForeign = round((float) $foreign->sum(fn ($e) => (float) $e->received_amount), 2);
+        $collected = round($this->sum($byType('payment')->whereNull('received_currency')) + $collectedForeign, 2);
         $paidOut = round($cashRefunds + $total['expenses'] + $total['payroll'], 2);
 
         return [
@@ -40,6 +43,7 @@ class Accounts
             'expenseGroups' => $this->groups($byType('expense')),
             'payrollGroups' => $this->groups($byType('payroll')),
             'collected' => $collected,
+            'collectedForeign' => $collectedForeign,
             'paidOut' => $paidOut,
             'cash' => round($collected - $paidOut, 2),
             'receivable' => round($this->balances($period->to)->sum('balance'), 2),
@@ -92,7 +96,7 @@ class Accounts
             ->orWhere(fn ($q) => $q->where('type', 'refund')->where('reduces_debt', true))), 'entry_date')
             ->toBase()->map(fn ($entry) => [
                 'customer_id' => $entry->customer_id, 'date' => $entry->entry_date->format('Y-m-d'),
-                'label' => $entry->label(), 'note' => $entry->note,
+                'label' => $entry->label(), 'note' => implode(' - ', array_filter([$entry->receivedText(), $entry->note])),
                 'change' => (float) $entry->amount * ($entry->type === 'charge' ? 1 : -1),
             ]);
 

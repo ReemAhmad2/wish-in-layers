@@ -29,12 +29,12 @@
     <ul class="lines">
       @foreach ($order->entries as $entry)
       @php $month = \App\Support\Period::month($entry->entry_date)->query(); @endphp
-      <li><bdi>{{ $entry->entry_date->format('d/m/Y') }}</bdi> {{ $entry->label() }} <x-money :amount="$entry->amount" :currency="$entry->currency"/>
+      <li><bdi>{{ $entry->entry_date->format('d/m/Y') }}</bdi> {{ $entry->label() }} <x-money :amount="$entry->amount" :currency="$entry->currency"/>@if ($entry->received_currency) <small>({{ $entry->receivedText() }})</small>@endif
         <a href="{{ $entry->type === 'refund' ? route('admin.accounts.entries', [$entry->currency, 'refund', ...$month]) : route('admin.accounts.receivables', [$entry->currency, 'customer' => $entry->customer_id, ...$month]) }}#e{{ $entry->id }}">تعديل</a></li>
       @endforeach
     </ul>
     @endif
-    <form class="form" method="post" action="{{ route('admin.orders.entries', $order) }}">
+    <form class="form" data-pay method="post" action="{{ route('admin.orders.entries', $order) }}">
       @csrf <input type="hidden" name="_pay" value="{{ $order->id }}">
       <label>النوع<select name="kind">
         @foreach (['payment' => 'دفعة من الزبون', 'refund_cash' => 'مرتجع: أعدنا المبلغ نقداً', 'refund_debt' => 'مرتجع: خُصم من دين الزبون'] as $key => $label)
@@ -42,9 +42,10 @@
         @endforeach
       </select></label>
       <div class="cols">
-        <label>المبلغ ({{ Money::CURRENCIES[$order->currency] }})<input name="amount" inputmode="decimal" dir="ltr" autocomplete="off" data-money required value="{{ $paying ? old('amount') : '' }}"></label>
+        <label>المبلغ ({{ Money::CURRENCIES[$order->currency] }})<input name="amount" inputmode="decimal" dir="ltr" autocomplete="off" data-money value="{{ $paying ? old('amount') : '' }}"></label>
         <label>التاريخ<input type="date" name="entry_date" required value="{{ $paying ? old('entry_date') : today()->format('Y-m-d') }}"></label>
       </div>
+      @include('admin.accounts.mixed', ['currency' => $order->currency, 'val' => fn ($name, $default = '') => $paying ? old($name) : $default])
       <label>ملاحظة (اختياري)<input name="note" maxlength="500" value="{{ $paying ? old('note') : '' }}"></label>
       <button class="btn ghost">تسجيل</button>
     </form>

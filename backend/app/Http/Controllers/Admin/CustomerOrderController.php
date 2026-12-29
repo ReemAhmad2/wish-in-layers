@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\CustomerOrder;
 use App\Support\Images;
+use App\Support\MixedPayment;
 use App\Support\Money;
 use App\Support\OrderInput;
 use App\Support\Period;
@@ -32,6 +33,7 @@ class CustomerOrderController extends Controller
             ->when(isset(Money::CURRENCIES[$show]), fn ($query) => $query->where('currency', $show));
 
         return view('admin.orders.index', [
+            'rate' => MixedPayment::lastRate(),
             'q' => $q, 'show' => $show, 'from' => $from, 'to' => $to,
             'count' => (clone $query)->count(),
             'totals' => (clone $query)->whereNotNull('amount')->toBase()->groupBy('currency')
@@ -78,12 +80,11 @@ class CustomerOrderController extends Controller
     public function update(Request $request, CustomerOrder $order)
     {
         $data = $request->validate([...OrderInput::rules($request), 'image' => Images::RULES]);
-        unset($data['paid']);
         $currency = filled($data['amount'] ?? null) ? $data['currency'] : null;
         if ($currency !== $order->currency && $order->entries()->exists()) {
             throw ValidationException::withMessages(['currency' => 'لا يمكن تغيير عملة الطلب أو حذف سعره لأن عليه دفعات أو مرتجعات. احذفها أولاً من الحسابات.']);
         }
-        $this->save($request, $order, $data);
+        $this->save($request, $order, $data, pay: false);
 
         return back(fallback: route('admin.customers.edit', $order->customer_id))->with('ok', 'تم حفظ الطلب.');
     }
@@ -104,11 +105,13 @@ class CustomerOrderController extends Controller
         return $order->imageResponse();
     }
 
-    private function save(Request $request, CustomerOrder $order, array $data): void
+    private function save(Request $request, CustomerOrder $order, array $data, bool $pay = true): void
     {
         OrderInput::fill($order, $data);
         $order->takeImage($request);
         $order->save();
-        OrderInput::pay($order, $data);
+        if ($pay) {
+            OrderInput::pay($order, $data);
+        }
     }
 }

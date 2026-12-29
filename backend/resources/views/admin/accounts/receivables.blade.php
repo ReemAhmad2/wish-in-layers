@@ -36,7 +36,7 @@
 </section>
 @endif
 
-<form class="card form" method="post" action="{{ route('admin.accounts.store', $currency) }}">
+<form class="card form" data-pay method="post" action="{{ route('admin.accounts.store', $currency) }}">
   <h2>إضافة حركة</h2>
   @include('admin.accounts.form', ['entry' => null, 'type' => 'receivable'])
 </form>

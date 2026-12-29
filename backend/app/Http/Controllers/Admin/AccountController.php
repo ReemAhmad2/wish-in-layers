@@ -8,9 +8,11 @@ use App\Models\Customer;
 use App\Models\CustomerOrder;
 use App\Models\TeamMember;
 use App\Support\Accounts;
+use App\Support\MixedPayment;
 use App\Support\Money;
 use App\Support\Period;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class AccountController extends Controller
@@ -33,7 +35,7 @@ class AccountController extends Controller
         $balances = $accounts->balances(null, $customer);
 
         return view('admin.accounts.receivables', [
-            'currency' => $currency, 'period' => $period, 'customer' => $customer,
+            'currency' => $currency, 'period' => $period, 'customer' => $customer, 'rate' => MixedPayment::lastRate(),
             'balances' => $balances->where('balance', '!=', 0)->sortByDesc('balance'),
             'totals' => ['plus' => $balances->sum('plus'), 'minus' => $balances->sum('minus'), 'balance' => $balances->sum('balance')],
             'statement' => $customer ? $accounts->statement($customer) : null,
@@ -65,7 +67,16 @@ class AccountController extends Controller
     {
         $type = $request->validate(['type' => ['required', Rule::in(array_keys(AccountEntry::TYPES))]])['type'];
 
-        return $this->save($request, new AccountEntry(['type' => $type, 'currency' => $currency]));
+        $entry = new AccountEntry(['type' => $type, 'currency' => $currency]);
+        if ($type !== 'payment') {
+            return $this->save($request, $entry);
+        }
+
+        $data = $this->validatedPayment($request, $currency, ['customer_id' => ['required', 'integer', 'exists:customers,id']]);
+        $this->recordPayment($data, ['currency' => $currency, 'customer_id' => $data['customer_id']]);
+        $entry->fill(['entry_date' => $data['entry_date']]);
+
+        return $this->backTo($request, $entry, 'تم الحفظ بتاريخ '.$entry->entry_date->format('d/m/Y').'.');
     }
 
     public function update(Request $request, AccountEntry $entry)
@@ -87,14 +98,39 @@ class AccountController extends Controller
             return back()->with('bad', 'حدّد سعر الطلب أولاً، ثم سجّل الدفعة.');
         }
         $kind = $request->validate(['kind' => ['required', 'in:payment,refund_cash,refund_debt']])['kind'];
+        if ($kind === 'payment') {
+            $data = $this->validatedPayment($request, $order->currency);
+            $this->recordPayment($data, ['currency' => $order->currency, 'customer_id' => $order->customer_id, 'customer_order_id' => $order->id]);
+
+            return back()->with('ok', 'تم تسجيل الدفعة.');
+        }
         $data = $this->validated($request, $order->currency);
         $order->entries()->create([
-            'type' => $kind === 'payment' ? 'payment' : 'refund', 'reduces_debt' => $kind === 'refund_debt',
+            'type' => 'refund', 'reduces_debt' => $kind === 'refund_debt',
             'currency' => $order->currency, 'customer_id' => $order->customer_id,
             'amount' => $data['amount'], 'entry_date' => $data['entry_date'], 'note' => $data['note'] ?? null,
         ]);
 
-        return back()->with('ok', $kind === 'payment' ? 'تم تسجيل الدفعة.' : 'تم تسجيل المرتجع.');
+        return back()->with('ok', 'تم تسجيل المرتجع.');
+    }
+
+    /** دفعة بعملة الدين، أو بالعملة التانية، أو بالتنين سوا. */
+    private function validatedPayment(Request $request, string $currency, array $rules = []): array
+    {
+        $request->merge(array_map(Money::parse(...), $request->only(['other_amount', 'rate'])));
+
+        return $this->validated($request, $currency, [
+            'amount' => ['nullable', 'required_without:other_amount', ...Money::rules($currency)],
+            ...MixedPayment::rules($currency), ...$rules,
+        ]);
+    }
+
+    private function recordPayment(array $data, array $base): void
+    {
+        DB::transaction(fn () => MixedPayment::record(
+            [...$base, 'entry_date' => $data['entry_date'], 'note' => $data['note'] ?? null],
+            $data['amount'] ?? null, $data['other_amount'] ?? null, $data['rate'] ?? null,
+        ));
     }
 
     private function save(Request $request, AccountEntry $entry)
@@ -104,11 +140,20 @@ class AccountController extends Controller
         $picksCustomer = ! $named && ! $entry->customer_order_id;
         $needsCustomer = $entry->type !== 'refund' || $request->boolean('reduces_debt');
 
-        $data = $this->validated($request, $entry->currency, [
+        // دفعة انقبضت بغير عملة الدين: منعدّل المقبوض وسعر الصرف، والباقي بينحسب
+        $foreign = $entry->received_currency !== null;
+        if ($foreign) {
+            $request->merge(['rate' => Money::parse($request->input('rate'))]);
+        }
+        $data = $this->validated($request, $foreign ? $entry->received_currency : $entry->currency, [
+            ...($foreign ? ['rate' => ['required', ...array_slice(MixedPayment::rules($entry->currency)['rate'], 2)]] : []),
             ...($named ? ['title' => ['required', 'string', 'max:100']] : []),
             ...($picksCustomer ? ['customer_id' => [$needsCustomer ? 'required' : 'nullable', 'integer', 'exists:customers,id']] : []),
         ]);
         $entry->fill(['amount' => $data['amount'], 'entry_date' => $data['entry_date'], 'note' => $data['note'] ?? null]);
+        if ($foreign) {
+            $entry->fill(MixedPayment::attributes($data['amount'], $entry->currency, $data['rate'], 'amount'));
+        }
         if ($named) {
             $entry->title = trim($data['title']);
         }

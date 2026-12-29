@@ -25,7 +25,7 @@
 </section>
 
 <div class="stats">
-  <div class="stat"><span>قبضنا من الزبائن</span><x-money :amount="$r['collected']" :currency="$currency"/></div>
+  <div class="stat"><span>قبضنا من الزبائن</span><x-money :amount="$r['collected']" :currency="$currency"/>@if ($r['collectedForeign'] > 0)<small>منها <x-money :amount="$r['collectedForeign']" :currency="$currency"/> عن <a href="{{ route('admin.accounts.receivables', [\App\Support\Money::other($currency), ...$period->query()]) }}">حسابات العملة الأخرى</a></small>@endif</div>
   <div class="stat"><span>دفعنا نقداً</span><x-money :amount="$r['paidOut']" :currency="$currency"/><small>مصاريف ورواتب ومرتجعات</small></div>
   <div class="stat"><span>حركة الصندوق</span><x-money :amount="$r['cash']" :currency="$currency" tone/></div>
   <div class="stat"><span>ديون الزبائن</span><x-money :amount="$r['receivable']" :currency="$currency"/><small>حتى <bdi>{{ \Illuminate\Support\Carbon::parse($period->to)->format('d/m/Y') }}</bdi></small></div>

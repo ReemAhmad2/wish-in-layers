@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Support\Accounts;
 use App\Support\Images;
+use App\Support\MixedPayment;
 use App\Support\Money;
 use App\Support\OrderInput;
 use Illuminate\Http\Request;
@@ -58,7 +59,7 @@ class CustomerController extends Controller
     public function edit(Customer $customer)
     {
         return view('admin.customers.edit', [
-            'customer' => $customer->load('orders.entries'),
+            'customer' => $customer->load('orders.entries'), 'rate' => MixedPayment::lastRate(),
             'balances' => collect(Money::CURRENCIES)->map(fn ($label, $currency) => (new Accounts($currency))->balances(null, $customer)->first())->filter(),
         ]);
     }

@@ -7,6 +7,11 @@ class Money
 {
     public const CURRENCIES = ['usd' => 'دولار', 'lbp' => 'ليرة لبنانية'];
 
+    public static function other(string $currency): string
+    {
+        return $currency === 'usd' ? 'lbp' : 'usd';
+    }
+
     public static function format(float|string $amount, string $currency): string
     {
         $amount = round((float) $amount, 2);
